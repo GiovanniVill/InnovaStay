@@ -59,7 +59,6 @@ namespace UI
         {
             try
             {
-                // 1. Fetch Rooms Data from Database
                 var rooms = _roomController.GetAllRooms() ?? new List<RoomModel>();
 
                 int totalRooms = rooms.Count;
@@ -69,7 +68,6 @@ namespace UI
                 int deluxeCount = rooms.Count(r => r.RoomType != null && r.RoomType.IndexOf("Deluxe", StringComparison.OrdinalIgnoreCase) >= 0);
                 int suiteCount = rooms.Count(r => r.RoomType != null && r.RoomType.IndexOf("Suite", StringComparison.OrdinalIgnoreCase) >= 0);
 
-                // 2. Fetch Users Data from Database
                 var users = _userController.GetAllUsers() ?? new List<UserModel>();
                 int totalUsers = users.Count;
                 int activeUsers = users.Count(u => !u.IsLocked);
@@ -77,11 +75,9 @@ namespace UI
                 var allControls = GetAllControls(this).ToList();
                 var allLabels = allControls.OfType<Label>().ToList();
 
-                // 3. Update the Remaining 2 Top Metric Cards
                 UpdateCardMetrics(allLabels, "Total Rooms", $"{totalRooms} Rooms", $"{availableRooms} Available");
                 UpdateCardMetrics(allLabels, "Total Users", $"{totalUsers} Registered", $"{activeUsers} Active Accounts");
 
-                // 4. Update "Room Quick Breakdown" Card
                 UpdateRoomBreakdown(allLabels, singleCount, deluxeCount, suiteCount);
             }
             catch (Exception ex)
@@ -198,6 +194,11 @@ namespace UI
             LoadEmbeddedForm(new UserManagementForm());
         }
 
+        private void btnGuestManagement_Click(object? sender, EventArgs e)
+        {
+            LoadEmbeddedForm(new GuestManagementForm());
+        }
+
         private void btnLogOut_Click(object sender, EventArgs e)
         {
             var confirm = MessageBox.Show("Are you sure you want to log out?", "Logout", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
@@ -208,38 +209,6 @@ namespace UI
                 var loginForm = new LoginForm();
                 loginForm.FormClosed += (s, args) => this.Close();
                 loginForm.Show();
-            }
-        }
-
-        private void btnGuestManagement_Click(object? sender, EventArgs e)
-        {
-            Panel? targetPanel = this.Controls
-                .OfType<Panel>()
-                .FirstOrDefault(p => p.Dock == DockStyle.Fill);
-
-            if (targetPanel == null)
-            {
-                foreach (Control c in this.Controls)
-                {
-                    if (c is Panel p && p.Width > 400)
-                    {
-                        targetPanel = p;
-                        break;
-                    }
-                }
-            }
-
-            if (targetPanel != null)
-            {
-                targetPanel.Controls.Clear();
-                var guestMgmt = new GuestManagementForm
-                {
-                    TopLevel = false,
-                    FormBorderStyle = FormBorderStyle.None,
-                    Dock = DockStyle.Fill
-                };
-                targetPanel.Controls.Add(guestMgmt);
-                guestMgmt.Show();
             }
         }
     }

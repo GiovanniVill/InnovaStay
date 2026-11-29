@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Drawing;
 using System.Linq;
 using System.Reflection;
 using System.Windows.Forms;
@@ -824,16 +825,20 @@ namespace UI
                     ? $"{(int)remaining.TotalDays} day(s) and {remaining.Hours} hour(s)"
                     : $"{Math.Max(1, (int)Math.Ceiling(remaining.TotalMinutes))} minute(s)";
 
-                MessageBox.Show(
-                    $"Check-out is not yet due for Booking #{stay.BookingNoDisplay} ({stay.GuestName}).\n\n" +
-                    $"Scheduled Check-Out: {stay.CheckOutDate:MMM dd, yyyy hh:mm tt}\n" +
-                    $"Current Date & Time: {now:MMM dd, yyyy hh:mm tt}\n" +
-                    $"Time Remaining: {remainingText}",
-                    "Check-Out Date & Time Not Reached",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Warning);
-                return;
+                var confirmEarly = MessageBox.Show(
+                    $"Are you sure you want to check out? Your stay is still due until {stay.CheckOutDate:MMM dd, yyyy hh:mm tt} ({remainingText} remaining).\n\n" +
+                    $"Booking #{stay.BookingNoDisplay} ({stay.GuestName})",
+                    "Early Check-Out Confirmation",
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Question);
+
+                if (confirmEarly != DialogResult.Yes)
+                    return;
             }
+
+            int primaryReservationId = stay.PrimaryReservationId;
+            string guestName = stay.GuestName;
+            string roomsDisplay = stay.RoomsDisplay;
 
             foreach (var res in stay.Reservations)
             {
@@ -849,10 +854,53 @@ namespace UI
             RefreshArrivalsAndStays();
 
             MessageBox.Show(
-                $"Guest {stay.GuestName} has been checked out and Room(s) {stay.RoomsDisplay} are now Available.",
+                $"Guest {guestName} has been checked out and Room(s) {roomsDisplay} are now Available.\nOpening Billing / Payment...",
                 "Check-Out Complete",
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Information);
+
+            OpenBillingAfterCheckOut(primaryReservationId, guestName, stay.GuestId);
+        }
+
+        private void OpenBillingAfterCheckOut(int reservationId, string guestName, int guestId = 0)
+        {
+            var billingForm = new BillingForm();
+            billingForm.LoadStayForCheckOut(reservationId);
+
+            if (this.Parent is Panel hostPanel)
+            {
+                if (this.FindForm() is Form parentDashboard)
+                {
+                    foreach (Control c in parentDashboard.Controls)
+                    {
+                        if (c is Panel sidebar)
+                        {
+                            foreach (Button btn in sidebar.Controls.OfType<Button>())
+                            {
+                                if (btn.Text.Contains("Billing", StringComparison.OrdinalIgnoreCase))
+                                {
+                                    btn.BackColor = Color.FromArgb(26, 115, 72);
+                                }
+                                else if (btn.Text.Contains("Check-In", StringComparison.OrdinalIgnoreCase))
+                                {
+                                    btn.BackColor = Color.FromArgb(184, 172, 102);
+                                }
+                            }
+                        }
+                    }
+                }
+
+                hostPanel.Controls.Clear();
+                billingForm.TopLevel = false;
+                billingForm.FormBorderStyle = FormBorderStyle.None;
+                billingForm.Dock = DockStyle.Fill;
+                hostPanel.Controls.Add(billingForm);
+                billingForm.Show();
+                this.Close();
+                return;
+            }
+
+            billingForm.Show();
         }
 
         private decimal ResolveNightlyRateForReservation(ReservationModel res, Dictionary<int, RoomModel> roomLookup)

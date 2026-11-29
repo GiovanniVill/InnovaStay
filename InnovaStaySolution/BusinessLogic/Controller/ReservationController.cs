@@ -1,7 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Reflection;
 using BusinessLogic.Repository;
 using Model;
 
@@ -9,115 +7,72 @@ namespace BusinessLogic.Controller
 {
     public class ReservationController
     {
-        private readonly ReservationRepository _reservationRepository;
+        private readonly ReservationRepository _repository;
 
         public ReservationController()
         {
-            _reservationRepository = new ReservationRepository();
+            _repository = new ReservationRepository();
         }
 
-        public List<ReservationModel> GetAllReservations()
+        public ReservationController(ReservationRepository repository)
         {
-            var combined = new List<ReservationModel>();
-
-            // Pull from common repository methods if present
-            combined.AddRange(SafeCallListMethod("GetAllReservations"));
-            combined.AddRange(SafeCallListMethod("GetRecentReservations", 500));
-            combined.AddRange(SafeCallListMethod("GetActiveStays"));
-            combined.AddRange(SafeCallListMethod("GetPendingCheckIns"));
-
-            return combined
-                .GroupBy(r => r.ReservationId > 0 ? r.ReservationId : HashCode.Combine(r.GuestId, r.RoomId, r.CheckInDate, r.CheckOutDate))
-                .Select(g => g.First())
-                .ToList();
+            _repository = repository ?? new ReservationRepository();
         }
 
-        public List<ReservationModel> GetRecentReservations(int limit = 10)
+        public int CalculateBillableNights(DateTime checkInDate, DateTime checkOutDate)
         {
-            return _reservationRepository.GetRecentReservations(limit);
+            return ReservationRepository.CalculateBillableNights(checkInDate, checkOutDate);
         }
 
-        public List<ReservationModel> GetActiveStays()
+        public bool IsRoomAvailable(int roomId, DateTime checkInDate, DateTime checkOutDate, int? excludeReservationId = null)
         {
-            return _reservationRepository.GetActiveStays();
+            return _repository.IsRoomAvailable(roomId, checkInDate, checkOutDate, excludeReservationId);
         }
 
-        public List<ReservationModel> GetPendingCheckIns()
+        public (bool Success, string Message, int ReservationId) CreateReservation(ReservationModel model)
         {
-            return _reservationRepository.GetPendingCheckIns();
+            if (model == null)
+                return (false, "Reservation details are required.", 0);
+
+            // Same-day stays are allowed as long as CheckOutDate time is strictly after CheckInDate time
+            if (model.CheckOutDate <= model.CheckInDate)
+                return (false, "Check-out time must be later than check-in time.", 0);
+
+            if (!IsRoomAvailable(model.RoomId, model.CheckInDate, model.CheckOutDate))
+                return (false, "Selected room is already booked during that time window.", 0);
+
+            return _repository.CreateReservation(model);
         }
 
         public (bool Success, string Message) AddReservation(ReservationModel model)
         {
-            return CreateReservation(model);
+            var result = CreateReservation(model);
+            return (result.Success, result.Message);
         }
 
-        public (bool Success, string Message) CreateReservation(ReservationModel model)
+        public List<ReservationModel> GetRecentReservations(int limit = 500)
         {
-            if (model == null)
-                return (false, "Reservation details are missing.");
+            return _repository.GetRecentReservations(limit);
+        }
 
-            if (model.GuestId <= 0)
-                return (false, "Please select a valid guest.");
+        public List<ReservationModel> GetPendingCheckIns()
+        {
+            return _repository.GetPendingCheckIns();
+        }
 
-            if (model.RoomId <= 0)
-                return (false, "Please select a valid room.");
-
-            if (model.CheckOutDate.Date <= model.CheckInDate.Date)
-                return (false, "Check-out date must be later than check-in date.");
-
-            // Prevent duplicate / overlapping booking for the same room
-            var existingReservations = GetAllReservations();
-            bool hasConflict = existingReservations.Any(r =>
-                r.RoomId == model.RoomId &&
-                r.ReservationId != model.ReservationId &&
-                !string.Equals(r.Status, "Cancelled", StringComparison.OrdinalIgnoreCase) &&
-                !string.Equals(r.Status, "CheckedOut", StringComparison.OrdinalIgnoreCase) &&
-                r.CheckInDate.Date < model.CheckOutDate.Date &&
-                r.CheckOutDate.Date > model.CheckInDate.Date);
-
-            if (hasConflict)
-            {
-                string roomLabel = string.IsNullOrWhiteSpace(model.RoomNumber) ? $"Room ID {model.RoomId}" : $"Room {model.RoomNumber}";
-                return (false, $"{roomLabel} is already occupied or reserved for the selected dates.");
-            }
-
-            return _reservationRepository.CreateReservation(model);
+        public List<ReservationModel> GetActiveStays()
+        {
+            return _repository.GetActiveStays();
         }
 
         public (bool Success, string Message) CheckInGuest(int reservationId, int roomId)
         {
-            return _reservationRepository.ProcessCheckIn(reservationId, roomId);
+            return _repository.CheckInGuest(reservationId, roomId);
         }
 
         public (bool Success, string Message) CheckOutGuest(int reservationId, int roomId)
         {
-            return _reservationRepository.ProcessCheckOut(reservationId, roomId);
-        }
-
-        private List<ReservationModel> SafeCallListMethod(string methodName, params object[] args)
-        {
-            try
-            {
-                var method = typeof(ReservationRepository).GetMethod(
-                    methodName,
-                    BindingFlags.Public | BindingFlags.Instance,
-                    null,
-                    args.Select(a => a.GetType()).ToArray(),
-                    null);
-
-                if (method == null && args.Length == 0)
-                    method = typeof(ReservationRepository).GetMethod(methodName, BindingFlags.Public | BindingFlags.Instance, Type.EmptyTypes);
-
-                if (method?.Invoke(_reservationRepository, args.Length == 0 ? null : args) is IEnumerable<ReservationModel> list)
-                    return list.ToList();
-            }
-            catch
-            {
-                // Ignore optional method variants that don't exist in this repository
-            }
-
-            return new List<ReservationModel>();
+            return _repository.CheckOutGuest(reservationId, roomId);
         }
     }
 }
