@@ -46,11 +46,11 @@
             // lblTitle
             // 
             lblTitle.AutoSize = true;
-            lblTitle.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
+            lblTitle.Font = new Font("Segoe UI", 15.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblTitle.ForeColor = Color.FromArgb(20, 26, 40);
             lblTitle.Location = new Point(24, 20);
             lblTitle.Name = "lblTitle";
-            lblTitle.Size = new Size(104, 25);
+            lblTitle.Size = new Size(115, 30);
             lblTitle.TabIndex = 0;
             lblTitle.Text = "Edit Room";
             // 
@@ -190,7 +190,7 @@
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.White;
-            ClientSize = new Size(390, 345);
+            ClientSize = new Size(390, 358);
             Controls.Add(btnCancel);
             Controls.Add(btnSave);
             Controls.Add(cmbStatus);
