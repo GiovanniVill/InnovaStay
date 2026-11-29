@@ -18,18 +18,25 @@ namespace UI
         public EditUserForm(int userId, string username, string role)
         {
             InitializeComponent();
+
             _userController = new UserController();
+
             _userId = userId;
 
             txtUserId.Text = userId.ToString();
+
             txtUsername.Text = username;
 
             string normalizedRole = role.Replace(" ", "");
+
             cmbRole.SelectedItem = cmbRole.Items.Contains(normalizedRole) ? normalizedRole : "FrontDesk";
 
             btnSave.MouseEnter += (s, e) => btnSave.BackColor = OliveHover;
+
             btnSave.MouseLeave += (s, e) => btnSave.BackColor = OliveGold;
+
             btnCancel.MouseEnter += (s, e) => btnCancel.BackColor = NeutralHover;
+
             btnCancel.MouseLeave += (s, e) => btnCancel.BackColor = NeutralGray;
         }
 
@@ -38,7 +45,9 @@ namespace UI
            
         {
             string username = txtUsername.Text.Trim();
+
             string newPassword = txtPassword.Text.Trim();
+
             string role = cmbRole.SelectedItem?.ToString() ?? "Front Desk";
 
             if (string.IsNullOrWhiteSpace(username))
@@ -48,12 +57,15 @@ namespace UI
             }
 
             // Must pass newPassword as the 6th parameter
+
             var (success, errorMsg) = _userController.UpdateUser(_userId, username, username, role, "Active", newPassword);
 
             if (success)
             {
                 MessageBox.Show("User account updated successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
                 this.DialogResult = DialogResult.OK;
+
                 this.Close();
             }
             else
@@ -66,6 +78,7 @@ namespace UI
         private void btnCancel_Click(object sender, EventArgs e)
         {
             this.DialogResult = DialogResult.Cancel;
+
             this.Close();
         }
     }
