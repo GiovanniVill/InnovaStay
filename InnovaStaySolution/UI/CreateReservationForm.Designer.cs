@@ -82,7 +82,6 @@
             cmbRoom.Name = "cmbRoom";
             cmbRoom.Size = new Size(121, 23);
             cmbRoom.TabIndex = 6;
-            cmbRoom.SelectedIndexChanged += cmbRoom_SelectedIndexChanged;
             // 
             // btnConfirmReservation
             // 
