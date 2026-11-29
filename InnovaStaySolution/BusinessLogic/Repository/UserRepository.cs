@@ -32,6 +32,8 @@ namespace BusinessLogic.Repository
                     {
                         if (reader.Read())
                         {
+                            result.UserID = reader["UserID"] != DBNull.Value ? Convert.ToInt32(reader["UserID"]) : 0;
+                            result.FullName = reader["FullName"] != DBNull.Value ? reader["FullName"].ToString()! : username;
                             result.Status = reader["AuthStatus"] != DBNull.Value ? reader["AuthStatus"].ToString()! : "INVALID";
                             result.Role = reader["Role"] != DBNull.Value ? reader["Role"].ToString()! : string.Empty;
                             result.AttemptsLeft = reader["AttemptsLeft"] != DBNull.Value ? Convert.ToInt32(reader["AttemptsLeft"]) : 0;
