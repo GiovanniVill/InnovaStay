@@ -8,16 +8,21 @@ namespace BusinessLogic.Repository
 {
     public class UserRepository
     {
-        private readonly string _connectionString = @"Server=(localdb)\MSSQLLocalDB;Database=InnovaStayDB;Trusted_Connection=True;TrustServerCertificate=True;";
+        private readonly string _connectionString;
+
+        public UserRepository()
+            : this("Server=(localdb)\\MSSQLLocalDB;Database=InnovaStayDB;Trusted_Connection=True;TrustServerCertificate=True;")
+        {
+        }
+
+        public UserRepository(string connectionString)
+        {
+            _connectionString = connectionString;
+        }
 
         public AuthResult Authenticate(string username, string password)
         {
-            var result = new AuthResult
-            {
-                Status = "INVALID",
-                Role = string.Empty,
-                AttemptsLeft = 0
-            };
+            var result = new AuthResult();
 
             using (SqlConnection conn = new SqlConnection(_connectionString))
             {
@@ -32,9 +37,25 @@ namespace BusinessLogic.Repository
                     {
                         if (reader.Read())
                         {
-                            result.Status = reader["AuthStatus"] != DBNull.Value ? reader["AuthStatus"].ToString()! : "INVALID";
-                            result.Role = reader["Role"] != DBNull.Value ? reader["Role"].ToString()! : string.Empty;
-                            result.AttemptsLeft = reader["AttemptsLeft"] != DBNull.Value ? Convert.ToInt32(reader["AttemptsLeft"]) : 0;
+                            result.UserID = HasColumn(reader, "UserID") && reader["UserID"] != DBNull.Value
+                                ? Convert.ToInt32(reader["UserID"])
+                                : (HasColumn(reader, "Id") && reader["Id"] != DBNull.Value ? Convert.ToInt32(reader["Id"]) : 0);
+
+                            result.FullName = HasColumn(reader, "FullName") && reader["FullName"] != DBNull.Value
+                                ? reader["FullName"].ToString()!
+                                : username;
+
+                            result.Status = HasColumn(reader, "AuthStatus") && reader["AuthStatus"] != DBNull.Value
+                                ? reader["AuthStatus"].ToString()!
+                                : "INVALID";
+
+                            result.Role = HasColumn(reader, "Role") && reader["Role"] != DBNull.Value
+                                ? reader["Role"].ToString()!
+                                : string.Empty;
+
+                            result.AttemptsLeft = HasColumn(reader, "AttemptsLeft") && reader["AttemptsLeft"] != DBNull.Value
+                                ? Convert.ToInt32(reader["AttemptsLeft"])
+                                : 0;
                         }
                     }
                 }
@@ -45,7 +66,7 @@ namespace BusinessLogic.Repository
 
         public List<UserModel> GetAllUsersWithProfiles()
         {
-            var list = new List<UserModel>();
+            var users = new List<UserModel>();
 
             using (SqlConnection conn = new SqlConnection(_connectionString))
             {
@@ -53,126 +74,95 @@ namespace BusinessLogic.Repository
                 {
                     cmd.CommandType = CommandType.StoredProcedure;
                     conn.Open();
+
                     using (SqlDataReader reader = cmd.ExecuteReader())
                     {
-                        var cols = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-                        for (int i = 0; i < reader.FieldCount; i++)
-                        {
-                            cols.Add(reader.GetName(i));
-                        }
-
                         while (reader.Read())
                         {
-                            string username = cols.Contains("Username") && reader["Username"] != DBNull.Value
-                                ? reader["Username"].ToString()! : "";
-
-                            string fullName = cols.Contains("FullName") && reader["FullName"] != DBNull.Value
-                                ? reader["FullName"].ToString()! : username;
-
-                            int userId = cols.Contains("UserID") && reader["UserID"] != DBNull.Value
-                                ? Convert.ToInt32(reader["UserID"]) : 0;
-
-                            string role = cols.Contains("Role") && reader["Role"] != DBNull.Value
-                                ? reader["Role"].ToString()! : "FrontDesk";
-
-                            int failedAttempts = cols.Contains("FailedAttempts") && reader["FailedAttempts"] != DBNull.Value
-                                ? Convert.ToInt32(reader["FailedAttempts"]) : 0;
-
-                            bool isLocked = cols.Contains("IsLocked") && reader["IsLocked"] != DBNull.Value
-                                && Convert.ToBoolean(reader["IsLocked"]);
-
-                            DateTime createdAt = cols.Contains("CreatedAt") && reader["CreatedAt"] != DBNull.Value
-                                ? Convert.ToDateTime(reader["CreatedAt"]) : DateTime.Now;
-
-                            list.Add(new UserModel
+                            bool isLocked = false;
+                            if (HasColumn(reader, "IsLocked") && reader["IsLocked"] != DBNull.Value)
                             {
-                                UserID = userId,
-                                Username = username,
-                                FullName = fullName,
-                                Role = role,
-                                FailedAttempts = failedAttempts,
-                                IsLocked = isLocked,
-                                CreatedAt = createdAt
+                                isLocked = Convert.ToBoolean(reader["IsLocked"]);
+                            }
+                            else if (HasColumn(reader, "Status") && reader["Status"] != DBNull.Value)
+                            {
+                                isLocked = string.Equals(reader["Status"].ToString(), "Locked", StringComparison.OrdinalIgnoreCase);
+                            }
+
+                            users.Add(new UserModel
+                            {
+                                UserID = HasColumn(reader, "UserID") && reader["UserID"] != DBNull.Value
+                                    ? Convert.ToInt32(reader["UserID"])
+                                    : (HasColumn(reader, "Id") && reader["Id"] != DBNull.Value ? Convert.ToInt32(reader["Id"]) : 0),
+                                Username = HasColumn(reader, "Username") && reader["Username"] != DBNull.Value
+                                    ? reader["Username"].ToString()!
+                                    : string.Empty,
+                                FullName = HasColumn(reader, "FullName") && reader["FullName"] != DBNull.Value
+                                    ? reader["FullName"].ToString()!
+                                    : string.Empty,
+                                Role = HasColumn(reader, "Role") && reader["Role"] != DBNull.Value
+                                    ? reader["Role"].ToString()!
+                                    : string.Empty,
+                                IsLocked = isLocked
                             });
                         }
                     }
                 }
             }
 
-            return list;
+            return users;
         }
 
-        public (bool IsSuccess, string ErrorMessage) AddUser(UserModel user, string plainPassword)
+        public (bool IsSuccess, string ErrorMessage) AddUser(UserModel user, string password)
         {
             try
             {
                 using (SqlConnection conn = new SqlConnection(_connectionString))
+                using (SqlCommand cmd = new SqlCommand("spAddUser", conn))
                 {
-                    using (SqlCommand cmd = new SqlCommand("spAddUserWithProfile", conn))
-                    {
-                        cmd.CommandType = CommandType.StoredProcedure;
-                        cmd.Parameters.AddWithValue("@Username", user.Username);
-                        cmd.Parameters.AddWithValue("@PasswordHash", plainPassword);
-                        cmd.Parameters.AddWithValue("@FullName", user.FullName);
-                        cmd.Parameters.AddWithValue("@Role", user.Role);
-                        cmd.Parameters.AddWithValue("@IsLocked", user.IsLocked);
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.Parameters.AddWithValue("@Username", user.Username ?? string.Empty);
+                    cmd.Parameters.AddWithValue("@PasswordHash", password);
+                    cmd.Parameters.AddWithValue("@FullName", user.FullName ?? string.Empty);
+                    cmd.Parameters.AddWithValue("@Role", user.Role ?? string.Empty);
+                    cmd.Parameters.AddWithValue("@IsLocked", user.IsLocked);
 
-                        conn.Open();
-                        int rows = cmd.ExecuteNonQuery();
+                    conn.Open();
+                    cmd.ExecuteNonQuery();
+                }
 
-                        bool ok = (rows >= 1 || rows == -1);
-                        return (ok, string.Empty);
-                    }
-                }
-            }
-            catch (SqlException ex)
-            {
-                if (ex.Number == 2627 || ex.Number == 2601)
-                {
-                    return (false, $"Mayroon nang account na may username na '{user.Username}'. Pumili ng ibang username.");
-                }
-                return (false, $"Database error: {ex.Message}");
+                return (true, string.Empty);
             }
             catch (Exception ex)
             {
-                return (false, $"System error: {ex.Message}");
+                return (false, ex.Message);
             }
         }
 
-        public (bool IsSuccess, string ErrorMessage) UpdateUser(UserModel user, string? plainPassword = null)
+        public (bool IsSuccess, string ErrorMessage) UpdateUser(UserModel user, string? newPassword)
         {
             try
             {
                 using (SqlConnection conn = new SqlConnection(_connectionString))
+                using (SqlCommand cmd = new SqlCommand("spUpdateUserWithProfile", conn))
                 {
-                    using (SqlCommand cmd = new SqlCommand("spUpdateUserWithProfile", conn))
-                    {
-                        cmd.CommandType = CommandType.StoredProcedure;
-                        cmd.Parameters.AddWithValue("@UserID", user.UserID);
-                        cmd.Parameters.AddWithValue("@Username", user.Username);
-                        cmd.Parameters.AddWithValue("@FullName", user.FullName);
-                        cmd.Parameters.AddWithValue("@Role", user.Role);
-                        cmd.Parameters.AddWithValue("@IsLocked", user.IsLocked);
-                        cmd.Parameters.AddWithValue("@PasswordHash", string.IsNullOrWhiteSpace(plainPassword) ? DBNull.Value : plainPassword);
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.Parameters.AddWithValue("@UserID", user.UserID);
+                    cmd.Parameters.AddWithValue("@Username", user.Username ?? string.Empty);
+                    cmd.Parameters.AddWithValue("@FullName", user.FullName ?? string.Empty);
+                    cmd.Parameters.AddWithValue("@Role", user.Role ?? string.Empty);
+                    cmd.Parameters.AddWithValue("@IsLocked", user.IsLocked);
+                    cmd.Parameters.AddWithValue("@PasswordHash", (object?)newPassword ?? DBNull.Value);
 
-                        conn.Open();
-                        int rows = cmd.ExecuteNonQuery();
-                        bool ok = (rows >= 1 || rows == -1);
-                        return (ok, string.Empty);
-                    }
+                    conn.Open();
+                    cmd.ExecuteNonQuery();
                 }
-            }
-            catch (SqlException ex)
-            {
-                if (ex.Number == 2627 || ex.Number == 2601)
-                {
-                    return (false, $"Mayroon nang ibang account na gumagamit ng username na '{user.Username}'.");
-                }
-                return (false, $"Database error: {ex.Message}");
+
+                return (true, string.Empty);
             }
             catch (Exception ex)
             {
-                return (false, $"System error: {ex.Message}");
+                return (false, ex.Message);
             }
         }
 
@@ -181,23 +171,31 @@ namespace BusinessLogic.Repository
             try
             {
                 using (SqlConnection conn = new SqlConnection(_connectionString))
+                using (SqlCommand cmd = new SqlCommand("spDeleteUser", conn))
                 {
-                    using (SqlCommand cmd = new SqlCommand("spDeleteUser", conn))
-                    {
-                        cmd.CommandType = CommandType.StoredProcedure;
-                        cmd.Parameters.AddWithValue("@UserID", userId);
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.Parameters.AddWithValue("@UserID", userId);
 
-                        conn.Open();
-                        int rows = cmd.ExecuteNonQuery();
-                        bool ok = (rows >= 1 || rows == -1);
-                        return (ok, string.Empty);
-                    }
+                    conn.Open();
+                    cmd.ExecuteNonQuery();
                 }
+
+                return (true, string.Empty);
             }
             catch (Exception ex)
             {
-                return (false, $"Database error: {ex.Message}");
+                return (false, ex.Message);
             }
+        }
+
+        private static bool HasColumn(SqlDataReader reader, string columnName)
+        {
+            for (int i = 0; i < reader.FieldCount; i++)
+            {
+                if (string.Equals(reader.GetName(i), columnName, StringComparison.OrdinalIgnoreCase))
+                    return true;
+            }
+            return false;
         }
     }
 }

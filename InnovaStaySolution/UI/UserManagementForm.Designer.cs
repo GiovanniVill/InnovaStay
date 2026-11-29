@@ -29,69 +29,26 @@
             label3 = new Label();
             txtUsername = new MaskedTextBox();
             txtPassword = new MaskedTextBox();
+            label1 = new Label();
+            txtFullName = new MaskedTextBox();
             ((System.ComponentModel.ISupportInitialize)dgvUsers).BeginInit();
             panel1.SuspendLayout();
             SuspendLayout();
-            // 
-            // label3 (Username)
-            // 
-            label3.AutoSize = true;
-            label3.Location = new Point(11, 44);
-            label3.Name = "label3";
-            label3.Size = new Size(60, 15);
-            label3.TabIndex = 12;
-            label3.Text = "Username";
-            // 
-            // txtUsername
-            // 
-            txtUsername.Location = new Point(78, 41);
-            txtUsername.Margin = new Padding(3, 2, 3, 2);
-            txtUsername.Name = "txtUsername";
-            txtUsername.Size = new Size(201, 23);
-            txtUsername.TabIndex = 1;
-            // 
-            // label4 (Password)
-            // 
-            label4.AutoSize = true;
-            label4.Location = new Point(11, 84);
-            label4.Name = "label4";
-            label4.Size = new Size(57, 15);
-            label4.TabIndex = 13;
-            label4.Text = "Password";
-            // 
-            // txtPassword
-            // 
-            txtPassword.Location = new Point(78, 81);
-            txtPassword.Margin = new Padding(3, 2, 3, 2);
-            txtPassword.Name = "txtPassword";
-            txtPassword.Size = new Size(201, 23);
-            txtPassword.TabIndex = 2;
-            // 
-            // label6 (Role)
-            // 
-            label6.AutoSize = true;
-            label6.Location = new Point(14, 124);
-            label6.Name = "label6";
-            label6.Size = new Size(30, 15);
-            label6.TabIndex = 15;
-            label6.Text = "Role";
             // 
             // cmbRole
             // 
             cmbRole.FormattingEnabled = true;
             cmbRole.Items.AddRange(new object[] { "Admin", "Front Desk" });
-            cmbRole.Location = new Point(78, 121);
-            cmbRole.Margin = new Padding(3, 2, 3, 2);
+            cmbRole.Location = new Point(98, 161);
             cmbRole.Name = "cmbRole";
-            cmbRole.Size = new Size(201, 23);
+            cmbRole.Size = new Size(220, 28);
             cmbRole.TabIndex = 4;
             // 
             // btnAddUser
             // 
-            btnAddUser.Location = new Point(168, 228);
-            btnAddUser.Margin = new Padding(3, 2, 3, 2);
+            btnAddUser.Location = new Point(192, 304);
             btnAddUser.Name = "btnAddUser";
-            btnAddUser.Size = new Size(111, 35);
+            btnAddUser.Size = new Size(127, 47);
             btnAddUser.TabIndex = 6;
             btnAddUser.Text = "Add User";
             btnAddUser.UseVisualStyleBackColor = true;
@@ -99,10 +56,9 @@
             // 
             // btnUpdateUser
             // 
-            btnUpdateUser.Location = new Point(170, 284);
-            btnUpdateUser.Margin = new Padding(3, 2, 3, 2);
+            btnUpdateUser.Location = new Point(194, 379);
             btnUpdateUser.Name = "btnUpdateUser";
-            btnUpdateUser.Size = new Size(109, 35);
+            btnUpdateUser.Size = new Size(125, 47);
             btnUpdateUser.TabIndex = 7;
             btnUpdateUser.Text = "Update";
             btnUpdateUser.UseVisualStyleBackColor = true;
@@ -110,10 +66,9 @@
             // 
             // btnDeleteUser
             // 
-            btnDeleteUser.Location = new Point(168, 339);
-            btnDeleteUser.Margin = new Padding(3, 2, 3, 2);
+            btnDeleteUser.Location = new Point(192, 452);
             btnDeleteUser.Name = "btnDeleteUser";
-            btnDeleteUser.Size = new Size(110, 32);
+            btnDeleteUser.Size = new Size(126, 43);
             btnDeleteUser.TabIndex = 8;
             btnDeleteUser.Text = "Delete";
             btnDeleteUser.UseVisualStyleBackColor = true;
@@ -121,10 +76,9 @@
             // 
             // btnClearUser
             // 
-            btnClearUser.Location = new Point(168, 393);
-            btnClearUser.Margin = new Padding(3, 2, 3, 2);
+            btnClearUser.Location = new Point(192, 524);
             btnClearUser.Name = "btnClearUser";
-            btnClearUser.Size = new Size(109, 32);
+            btnClearUser.Size = new Size(125, 43);
             btnClearUser.TabIndex = 9;
             btnClearUser.Text = "Clear";
             btnClearUser.UseVisualStyleBackColor = true;
@@ -142,12 +96,32 @@
             dgvUsers.ReadOnly = true;
             dgvUsers.RowHeadersWidth = 51;
             dgvUsers.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvUsers.Size = new Size(1277, 666);
+            dgvUsers.Size = new Size(1459, 888);
             dgvUsers.TabIndex = 10;
             dgvUsers.CellClick += dgvUsers_CellClick;
             // 
+            // label4
+            // 
+            label4.AutoSize = true;
+            label4.Location = new Point(13, 112);
+            label4.Name = "label4";
+            label4.Size = new Size(70, 20);
+            label4.TabIndex = 13;
+            label4.Text = "Password";
+            // 
+            // label6
+            // 
+            label6.AutoSize = true;
+            label6.Location = new Point(16, 165);
+            label6.Name = "label6";
+            label6.Size = new Size(39, 20);
+            label6.TabIndex = 15;
+            label6.Text = "Role";
+            // 
             // panel1
             // 
+            panel1.Controls.Add(txtFullName);
+            panel1.Controls.Add(label1);
             panel1.Controls.Add(btnClearUser);
             panel1.Controls.Add(btnDeleteUser);
             panel1.Controls.Add(label6);
@@ -160,21 +134,60 @@
             panel1.Controls.Add(cmbRole);
             panel1.Dock = DockStyle.Left;
             panel1.Location = new Point(0, 0);
+            panel1.Margin = new Padding(3, 4, 3, 4);
             panel1.Name = "panel1";
-            panel1.Padding = new Padding(16, 20, 16, 20);
-            panel1.Size = new Size(300, 666);
+            panel1.Padding = new Padding(18, 27, 18, 27);
+            panel1.Size = new Size(343, 888);
             panel1.TabIndex = 17;
+            // 
+            // label3
+            // 
+            label3.AutoSize = true;
+            label3.Location = new Point(13, 59);
+            label3.Name = "label3";
+            label3.Size = new Size(75, 20);
+            label3.TabIndex = 12;
+            label3.Text = "Username";
+            // 
+            // txtUsername
+            // 
+            txtUsername.Location = new Point(98, 55);
+            txtUsername.Name = "txtUsername";
+            txtUsername.Size = new Size(220, 27);
+            txtUsername.TabIndex = 1;
+            // 
+            // txtPassword
+            // 
+            txtPassword.Location = new Point(98, 108);
+            txtPassword.Name = "txtPassword";
+            txtPassword.Size = new Size(220, 27);
+            txtPassword.TabIndex = 2;
+            // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.Location = new Point(16, 219);
+            label1.Name = "label1";
+            label1.Size = new Size(76, 20);
+            label1.TabIndex = 16;
+            label1.Text = "Full Name";
+            // 
+            // txtFullName
+            // 
+            txtFullName.Location = new Point(98, 216);
+            txtFullName.Name = "txtFullName";
+            txtFullName.Size = new Size(220, 27);
+            txtFullName.TabIndex = 17;
             // 
             // UserManagementForm
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.Beige;
-            ClientSize = new Size(1277, 666);
+            ClientSize = new Size(1459, 888);
             Controls.Add(panel1);
             Controls.Add(dgvUsers);
             FormBorderStyle = FormBorderStyle.None;
-            Margin = new Padding(3, 2, 3, 2);
             Name = "UserManagementForm";
             Text = "UserManagementForm";
             Load += UserManagementForm_Load;
@@ -198,5 +211,7 @@
         private Label label3;
         private MaskedTextBox txtUsername;
         private MaskedTextBox txtPassword;
+        private MaskedTextBox txtFullName;
+        private Label label1;
     }
 }

@@ -10,6 +10,8 @@
     [age]           INT            NULL,
     [date_of_birth] DATE           NULL,
     [middle_name]   NVARCHAR (50)  NULL,
+    [id_type]       NVARCHAR (80)  NULL,
+    [id_number]     NVARCHAR (100) NULL,
     PRIMARY KEY CLUSTERED ([guest_id] ASC),
     UNIQUE NONCLUSTERED ([email] ASC)
 );

@@ -71,8 +71,7 @@ namespace UI
                     string nameLower = c.Name.ToLower();
                     string textLower = c.Text.ToLower();
 
-                    if (nameLower.Contains("fullname") || textLower.Contains("full name") ||
-                        nameLower.Contains("status") || textLower == "status")
+                    if (nameLower.Contains("status") || textLower == "status")
                     {
                         c.Visible = false;
                     }
@@ -80,7 +79,7 @@ namespace UI
             }
 
             // 2. Input Fields
-            TextBoxBase[] textboxes = { txtUsername, txtPassword };
+            TextBoxBase[] textboxes = { txtFullName, txtUsername, txtPassword };
             foreach (var tb in textboxes.Where(t => t != null))
             {
                 tb.Font = new Font("Segoe UI", 10F);
@@ -252,6 +251,7 @@ namespace UI
             else
             {
                 var filtered = _allUsers.Where(u =>
+                    (!string.IsNullOrEmpty(u.FullName) && u.FullName.ToLower().Contains(query)) ||
                     (!string.IsNullOrEmpty(u.Username) && u.Username.ToLower().Contains(query)) ||
                     (!string.IsNullOrEmpty(u.Role) && u.Role.ToLower().Contains(query))
                 ).ToList();
@@ -271,7 +271,10 @@ namespace UI
                 dgvUsers.Columns["UserID"].Visible = false;
 
             if (dgvUsers.Columns.Contains("FullName"))
-                dgvUsers.Columns["FullName"].Visible = false;
+            {
+                dgvUsers.Columns["FullName"].Visible = true;
+                dgvUsers.Columns["FullName"].HeaderText = "Full Name";
+            }
 
             if (dgvUsers.Columns.Contains("IsLocked"))
                 dgvUsers.Columns["IsLocked"].Visible = false;
@@ -301,6 +304,7 @@ namespace UI
         private void ResetForm()
         {
             _selectedUserId = 0;
+            if (txtFullName != null) txtFullName.Clear();
             if (txtUsername != null) txtUsername.Clear();
             if (txtPassword != null) txtPassword.Clear();
             if (cmbRole != null && cmbRole.Items.Count > 1) cmbRole.SelectedIndex = 1;
@@ -329,6 +333,7 @@ namespace UI
             var selectedUser = row.DataBoundItem as UserModel;
             _selectedUserId = selectedUser?.UserID ?? Convert.ToInt32(row.Cells["UserID"].Value);
 
+            if (txtFullName != null) txtFullName.Text = selectedUser?.FullName ?? row.Cells["FullName"]?.Value?.ToString() ?? "";
             if (txtUsername != null) txtUsername.Text = selectedUser?.Username ?? row.Cells["Username"]?.Value?.ToString() ?? "";
             if (txtPassword != null) txtPassword.Text = "";
 
@@ -345,18 +350,19 @@ namespace UI
 
         public void btnAddUser_Click(object sender, EventArgs e)
         {
+            string fullName = txtFullName?.Text.Trim() ?? "";
             string username = txtUsername?.Text.Trim() ?? "";
             string password = txtPassword?.Text.Trim() ?? "";
             string role = cmbRole?.SelectedItem?.ToString() ?? "FrontDesk";
 
-            if (string.IsNullOrWhiteSpace(username) || string.IsNullOrWhiteSpace(password))
+            if (string.IsNullOrWhiteSpace(fullName) || string.IsNullOrWhiteSpace(username) || string.IsNullOrWhiteSpace(password))
             {
-                MessageBox.Show("Username and Password are required to create a new user account.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Full Name, Username, and Password are required to create a new user account.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
             // Defaults fullName to username and status to "Active"
-            var (success, errorMsg) = _userController.AddUser(username, password, username, role, "Active");
+            var (success, errorMsg) = _userController.AddUser(username, password, fullName, role, "Active");
 
             if (success)
             {

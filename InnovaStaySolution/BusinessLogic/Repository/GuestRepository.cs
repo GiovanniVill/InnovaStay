@@ -10,68 +10,156 @@ namespace BusinessLogic.Repository
     {
         private readonly string _connectionString = @"Server=(localdb)\MSSQLLocalDB;Database=InnovaStayDB;Trusted_Connection=True;TrustServerCertificate=True;";
 
-        private static void EnsureGuestIdColumns(SqlConnection conn)
+        public GuestRepository()
         {
-            using var alterCmd = new SqlCommand(@"
-                IF COL_LENGTH('dbo.tbl_Guests', 'id_type') IS NULL
-                    ALTER TABLE dbo.tbl_Guests ADD [id_type] NVARCHAR(80) NULL;
-                IF COL_LENGTH('dbo.tbl_Guests', 'id_number') IS NULL
-                    ALTER TABLE dbo.tbl_Guests ADD [id_number] NVARCHAR(100) NULL;", conn);
-            alterCmd.ExecuteNonQuery();
         }
 
-        private static void SaveGuestIdFields(SqlConnection conn, int guestId, string? idType, string? idNumber)
+        public GuestRepository(string connectionString)
         {
-            if (guestId <= 0) return;
+            if (!string.IsNullOrWhiteSpace(connectionString))
+                _connectionString = connectionString;
+        }
 
-            EnsureGuestIdColumns(conn);
+        public DataTable GetAllGuestInventory(string search = "")
+        {
+            var dt = new DataTable();
 
-            using var cmd = new SqlCommand(@"
-                UPDATE dbo.tbl_Guests
-                SET [id_type] = CASE WHEN @IdType IS NOT NULL AND LTRIM(RTRIM(@IdType)) <> '' THEN @IdType ELSE [id_type] END,
-                    [id_number] = CASE WHEN @IdNumber IS NOT NULL AND LTRIM(RTRIM(@IdNumber)) <> '' THEN @IdNumber ELSE [id_number] END,
-                    [updated_at] = GETDATE()
-                WHERE [guest_id] = @GuestId;", conn);
+            const string query = @"
+                SELECT
+                    g.guest_id AS [Guest ID],
+                    ISNULL(NULLIF(LTRIM(RTRIM(CONCAT(g.first_name, ' ', g.middle_name, ' ', g.last_name))), ''), 'Guest #' + CAST(g.guest_id AS NVARCHAR)) AS [Guest Name],
+                    g.phone_number AS [Contact],
+                    g.email AS [Email],
+                    ISNULL(g.address, '') AS [Address],
+                    ISNULL(g.age, 0) AS [Age],
+                    g.date_of_birth AS [Date of Birth],
+                    COUNT(r.ReservationId) AS [Total Stays],
+                    ISNULL(MAX(rm.room_number), 'None') AS [Room],
+                    ISNULL(MAX(rm.room_type), 'None') AS [Room Type],
+                    MAX(r.CheckInDate) AS [Check-In],
+                    MAX(r.CheckOutDate) AS [Check-Out],
+                    ISNULL(SUM(r.TotalAmount), 0) AS [Total],
+                    ISNULL(MAX(r.Status), 'Registered') AS [Status]
+                FROM dbo.tbl_Guests g
+                LEFT JOIN dbo.Reservations r ON g.guest_id = r.GuestId
+                LEFT JOIN dbo.tbl_Rooms rm ON r.RoomId = rm.room_id
+                WHERE (@Search = ''
+                       OR g.first_name LIKE '%' + @Search + '%'
+                       OR g.middle_name LIKE '%' + @Search + '%'
+                       OR g.last_name LIKE '%' + @Search + '%'
+                       OR g.phone_number LIKE '%' + @Search + '%'
+                       OR g.email LIKE '%' + @Search + '%'
+                       OR CAST(g.guest_id AS NVARCHAR(20)) LIKE '%' + @Search + '%')
+                GROUP BY
+                    g.guest_id,
+                    g.first_name,
+                    g.middle_name,
+                    g.last_name,
+                    g.phone_number,
+                    g.email,
+                    g.address,
+                    g.age,
+                    g.date_of_birth
+                ORDER BY g.guest_id DESC;";
 
-            cmd.Parameters.Add("@IdType", SqlDbType.NVarChar, 80).Value =
-                string.IsNullOrWhiteSpace(idType) ? (object)DBNull.Value : idType.Trim();
-            cmd.Parameters.Add("@IdNumber", SqlDbType.NVarChar, 100).Value =
-                string.IsNullOrWhiteSpace(idNumber) ? (object)DBNull.Value : idNumber.Trim();
-            cmd.Parameters.Add("@GuestId", SqlDbType.Int).Value = guestId;
-            cmd.ExecuteNonQuery();
+            using var conn = new SqlConnection(_connectionString);
+            using var cmd = new SqlCommand(query, conn);
+            cmd.Parameters.Add("@Search", SqlDbType.NVarChar, 150).Value = search?.Trim() ?? string.Empty;
+
+            using var adapter = new SqlDataAdapter(cmd);
+            adapter.Fill(dt);
+
+            return dt;
+        }
+
+        public List<GuestModel> GetAllGuests()
+        {
+            var list = new List<GuestModel>();
+
+            const string query = @"
+                SELECT
+                    guest_id,
+                    first_name,
+                    middle_name,
+                    last_name,
+                    email,
+                    phone_number,
+                    address,
+                    age,
+                    date_of_birth,
+                    id_type,
+                    id_number,
+                    created_at,
+                    updated_at
+                FROM dbo.tbl_Guests
+                ORDER BY guest_id DESC;";
+
+            using var conn = new SqlConnection(_connectionString);
+            using var cmd = new SqlCommand(query, conn);
+            conn.Open();
+
+            using var reader = cmd.ExecuteReader();
+            while (reader.Read())
+            {
+                list.Add(new GuestModel
+                {
+                    GuestId = reader["guest_id"] != DBNull.Value ? Convert.ToInt32(reader["guest_id"]) : 0,
+                    FirstName = reader["first_name"] != DBNull.Value ? reader["first_name"].ToString() ?? string.Empty : string.Empty,
+                    MiddleName = reader["middle_name"] != DBNull.Value ? reader["middle_name"].ToString() ?? string.Empty : string.Empty,
+                    LastName = reader["last_name"] != DBNull.Value ? reader["last_name"].ToString() ?? string.Empty : string.Empty,
+                    Email = reader["email"] != DBNull.Value ? reader["email"].ToString() ?? string.Empty : string.Empty,
+                    PhoneNumber = reader["phone_number"] != DBNull.Value ? reader["phone_number"].ToString() ?? string.Empty : string.Empty,
+                    Address = reader["address"] != DBNull.Value ? reader["address"].ToString() ?? string.Empty : string.Empty,
+                    Age = reader["age"] != DBNull.Value ? Convert.ToInt32(reader["age"]) : 0,
+                    DateOfBirth = reader["date_of_birth"] != DBNull.Value ? Convert.ToDateTime(reader["date_of_birth"]) : null,
+                    IdType = reader["id_type"] != DBNull.Value ? reader["id_type"].ToString() ?? string.Empty : string.Empty,
+                    IdNumber = reader["id_number"] != DBNull.Value ? reader["id_number"].ToString() ?? string.Empty : string.Empty,
+                    CreatedAt = reader["created_at"] != DBNull.Value ? Convert.ToDateTime(reader["created_at"]) : DateTime.MinValue,
+                    UpdatedAt = reader["updated_at"] != DBNull.Value ? Convert.ToDateTime(reader["updated_at"]) : DateTime.MinValue
+                });
+            }
+
+            return list;
         }
 
         public bool AddGuest(GuestModel guest, out string errorMessage)
         {
             errorMessage = string.Empty;
+
             try
             {
+                const string sql = @"
+                    INSERT INTO dbo.tbl_Guests (
+                        first_name, middle_name, last_name, email, phone_number,
+                        address, age, date_of_birth, id_type, id_number, created_at, updated_at
+                    )
+                    VALUES (
+                        @FirstName, @MiddleName, @LastName, @Email, @PhoneNumber,
+                        @Address, @Age, @DateOfBirth, @IdType, @IdNumber, GETDATE(), GETDATE()
+                    );";
+
                 using var conn = new SqlConnection(_connectionString);
+                using var cmd = new SqlCommand(sql, conn);
+                cmd.Parameters.Add("@FirstName", SqlDbType.NVarChar, 50).Value = guest.FirstName.Trim();
+                cmd.Parameters.Add("@MiddleName", SqlDbType.NVarChar, 50).Value = guest.MiddleName.Trim();
+                cmd.Parameters.Add("@LastName", SqlDbType.NVarChar, 50).Value = guest.LastName.Trim();
+                cmd.Parameters.Add("@Email", SqlDbType.NVarChar, 100).Value = guest.Email.Trim();
+                cmd.Parameters.Add("@PhoneNumber", SqlDbType.NVarChar, 20).Value = guest.PhoneNumber.Trim();
+                cmd.Parameters.Add("@Address", SqlDbType.NVarChar, 255).Value = guest.Address.Trim();
+                cmd.Parameters.Add("@Age", SqlDbType.Int).Value = guest.Age;
+                cmd.Parameters.Add("@DateOfBirth", SqlDbType.Date).Value = (object?)guest.DateOfBirth?.Date ?? DBNull.Value;
+                cmd.Parameters.Add("@IdType", SqlDbType.NVarChar, 80).Value = guest.IdType.Trim();
+                cmd.Parameters.Add("@IdNumber", SqlDbType.NVarChar, 100).Value = guest.IdNumber.Trim();
+
                 conn.Open();
-                EnsureGuestIdColumns(conn);
-
-                using var cmd = new SqlCommand("sp_Guest_CRUD", conn);
-                cmd.CommandType = CommandType.StoredProcedure;
-                cmd.Parameters.AddWithValue("@Action", "INSERT");
-                cmd.Parameters.AddWithValue("@first_name", guest.FirstName ?? (object)DBNull.Value);
-                cmd.Parameters.AddWithValue("@middle_name", string.IsNullOrWhiteSpace(guest.MiddleName) ? (object)DBNull.Value : guest.MiddleName);
-                cmd.Parameters.AddWithValue("@last_name", guest.LastName ?? (object)DBNull.Value);
-                cmd.Parameters.AddWithValue("@email", guest.Email ?? (object)DBNull.Value);
-                cmd.Parameters.AddWithValue("@phone_number", guest.PhoneNumber ?? (object)DBNull.Value);
-                cmd.Parameters.AddWithValue("@address", guest.Address ?? (object)DBNull.Value);
-                cmd.Parameters.AddWithValue("@age", guest.Age > 0 ? guest.Age : (object)DBNull.Value);
-                cmd.Parameters.AddWithValue("@date_of_birth", guest.DateOfBirth.HasValue ? guest.DateOfBirth.Value.Date : (object)DBNull.Value);
-
-                object result = cmd.ExecuteScalar();
-                if (result != null && decimal.TryParse(result.ToString(), out decimal newId) && newId > 0)
+                int rows = cmd.ExecuteNonQuery();
+                if (rows <= 0)
                 {
-                    guest.GuestId = Convert.ToInt32(newId);
-                    SaveGuestIdFields(conn, guest.GuestId, guest.IdType, guest.IdNumber);
-                    return true;
+                    errorMessage = "No guest row was inserted.";
+                    return false;
                 }
 
-                errorMessage = "Failed to retrieve new guest ID.";
-                return false;
+                return true;
             }
             catch (Exception ex)
             {
@@ -80,100 +168,49 @@ namespace BusinessLogic.Repository
             }
         }
 
-        public List<GuestModel> GetAllGuests()
-        {
-            var list = new List<GuestModel>();
-
-            using var conn = new SqlConnection(_connectionString);
-            conn.Open();
-
-            using var cmd = new SqlCommand("sp_Guest_CRUD", conn);
-            cmd.CommandType = CommandType.StoredProcedure;
-            cmd.Parameters.AddWithValue("@Action", "SELECT_ALL");
-
-            using var reader = cmd.ExecuteReader();
-            var cols = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-            for (int i = 0; i < reader.FieldCount; i++)
-                cols.Add(reader.GetName(i));
-
-            while (reader.Read())
-            {
-                list.Add(new GuestModel
-                {
-                    GuestId = Convert.ToInt32(reader["guest_id"]),
-                    FirstName = reader["first_name"].ToString() ?? string.Empty,
-                    MiddleName = cols.Contains("middle_name") && reader["middle_name"] != DBNull.Value ? reader["middle_name"].ToString() ?? string.Empty : string.Empty,
-                    LastName = reader["last_name"].ToString() ?? string.Empty,
-                    Email = reader["email"] != DBNull.Value ? reader["email"].ToString() ?? string.Empty : string.Empty,
-                    PhoneNumber = reader["phone_number"] != DBNull.Value ? reader["phone_number"].ToString() ?? string.Empty : string.Empty,
-                    Address = reader["address"] != DBNull.Value ? reader["address"].ToString() ?? string.Empty : string.Empty,
-                    Age = cols.Contains("age") && reader["age"] != DBNull.Value ? Convert.ToInt32(reader["age"]) : 0,
-                    DateOfBirth = cols.Contains("date_of_birth") && reader["date_of_birth"] != DBNull.Value ? Convert.ToDateTime(reader["date_of_birth"]) : (DateTime?)null,
-                    IdType = cols.Contains("id_type") && reader["id_type"] != DBNull.Value ? reader["id_type"].ToString() ?? string.Empty : string.Empty,
-                    IdNumber = cols.Contains("id_number") && reader["id_number"] != DBNull.Value ? reader["id_number"].ToString() ?? string.Empty : string.Empty,
-                    CreatedAt = reader["created_at"] != DBNull.Value ? Convert.ToDateTime(reader["created_at"]) : DateTime.MinValue,
-                    UpdatedAt = reader["updated_at"] != DBNull.Value ? Convert.ToDateTime(reader["updated_at"]) : DateTime.MinValue
-                });
-            }
-
-            reader.Close();
-
-            // Also read id_type and id_number directly from dbo.tbl_Guests in case sp_Guest_CRUD SELECT_ALL doesn't include those columns
-            try
-            {
-                var idMap = new Dictionary<int, (string IdType, string IdNumber)>();
-                using var idCmd = new SqlCommand(
-                    "SELECT [guest_id], [id_type], [id_number] FROM dbo.tbl_Guests;",
-                    conn);
-                using var idReader = idCmd.ExecuteReader();
-                while (idReader.Read())
-                {
-                    int gid = Convert.ToInt32(idReader["guest_id"]);
-                    string iType = idReader["id_type"] != DBNull.Value ? idReader["id_type"].ToString() ?? string.Empty : string.Empty;
-                    string iNum = idReader["id_number"] != DBNull.Value ? idReader["id_number"].ToString() ?? string.Empty : string.Empty;
-                    idMap[gid] = (iType, iNum);
-                }
-
-                foreach (var g in list)
-                {
-                    if (idMap.TryGetValue(g.GuestId, out var pair))
-                    {
-                        if (!string.IsNullOrWhiteSpace(pair.IdType)) g.IdType = pair.IdType;
-                        if (!string.IsNullOrWhiteSpace(pair.IdNumber)) g.IdNumber = pair.IdNumber;
-                    }
-                }
-            }
-            catch
-            {
-                // Ignore if columns are not yet created
-            }
-
-            return list;
-        }
-
         public bool UpdateGuest(GuestModel guest, out string errorMessage)
         {
             errorMessage = string.Empty;
+
             try
             {
+                const string sql = @"
+                    UPDATE dbo.tbl_Guests
+                    SET first_name = @FirstName,
+                        middle_name = @MiddleName,
+                        last_name = @LastName,
+                        email = @Email,
+                        phone_number = @PhoneNumber,
+                        address = @Address,
+                        age = @Age,
+                        date_of_birth = @DateOfBirth,
+                        id_type = @IdType,
+                        id_number = @IdNumber,
+                        updated_at = GETDATE()
+                    WHERE guest_id = @GuestId;";
+
                 using var conn = new SqlConnection(_connectionString);
+                using var cmd = new SqlCommand(sql, conn);
+                cmd.Parameters.Add("@GuestId", SqlDbType.Int).Value = guest.GuestId;
+                cmd.Parameters.Add("@FirstName", SqlDbType.NVarChar, 50).Value = guest.FirstName.Trim();
+                cmd.Parameters.Add("@MiddleName", SqlDbType.NVarChar, 50).Value = guest.MiddleName.Trim();
+                cmd.Parameters.Add("@LastName", SqlDbType.NVarChar, 50).Value = guest.LastName.Trim();
+                cmd.Parameters.Add("@Email", SqlDbType.NVarChar, 100).Value = guest.Email.Trim();
+                cmd.Parameters.Add("@PhoneNumber", SqlDbType.NVarChar, 20).Value = guest.PhoneNumber.Trim();
+                cmd.Parameters.Add("@Address", SqlDbType.NVarChar, 255).Value = guest.Address.Trim();
+                cmd.Parameters.Add("@Age", SqlDbType.Int).Value = guest.Age;
+                cmd.Parameters.Add("@DateOfBirth", SqlDbType.Date).Value = (object?)guest.DateOfBirth?.Date ?? DBNull.Value;
+                cmd.Parameters.Add("@IdType", SqlDbType.NVarChar, 80).Value = guest.IdType.Trim();
+                cmd.Parameters.Add("@IdNumber", SqlDbType.NVarChar, 100).Value = guest.IdNumber.Trim();
+
                 conn.Open();
+                int rows = cmd.ExecuteNonQuery();
+                if (rows <= 0)
+                {
+                    errorMessage = "No guest row was updated.";
+                    return false;
+                }
 
-                using var cmd = new SqlCommand("sp_Guest_CRUD", conn);
-                cmd.CommandType = CommandType.StoredProcedure;
-                cmd.Parameters.AddWithValue("@Action", "UPDATE");
-                cmd.Parameters.AddWithValue("@guest_id", guest.GuestId);
-                cmd.Parameters.AddWithValue("@first_name", guest.FirstName ?? (object)DBNull.Value);
-                cmd.Parameters.AddWithValue("@middle_name", string.IsNullOrWhiteSpace(guest.MiddleName) ? (object)DBNull.Value : guest.MiddleName);
-                cmd.Parameters.AddWithValue("@last_name", guest.LastName ?? (object)DBNull.Value);
-                cmd.Parameters.AddWithValue("@email", guest.Email ?? (object)DBNull.Value);
-                cmd.Parameters.AddWithValue("@phone_number", guest.PhoneNumber ?? (object)DBNull.Value);
-                cmd.Parameters.AddWithValue("@address", guest.Address ?? (object)DBNull.Value);
-                cmd.Parameters.AddWithValue("@age", guest.Age > 0 ? guest.Age : (object)DBNull.Value);
-                cmd.Parameters.AddWithValue("@date_of_birth", guest.DateOfBirth.HasValue ? guest.DateOfBirth.Value.Date : (object)DBNull.Value);
-
-                cmd.ExecuteNonQuery();
-                SaveGuestIdFields(conn, guest.GuestId, guest.IdType, guest.IdNumber);
                 return true;
             }
             catch (Exception ex)
@@ -186,16 +223,23 @@ namespace BusinessLogic.Repository
         public bool DeleteGuest(int guestId, out string errorMessage)
         {
             errorMessage = string.Empty;
+
             try
             {
+                const string sql = "DELETE FROM dbo.tbl_Guests WHERE guest_id = @GuestId;";
+
                 using var conn = new SqlConnection(_connectionString);
-                using var cmd = new SqlCommand("sp_Guest_CRUD", conn);
-                cmd.CommandType = CommandType.StoredProcedure;
-                cmd.Parameters.AddWithValue("@Action", "DELETE");
-                cmd.Parameters.AddWithValue("@guest_id", guestId);
+                using var cmd = new SqlCommand(sql, conn);
+                cmd.Parameters.Add("@GuestId", SqlDbType.Int).Value = guestId;
 
                 conn.Open();
-                cmd.ExecuteNonQuery();
+                int rows = cmd.ExecuteNonQuery();
+                if (rows <= 0)
+                {
+                    errorMessage = "No guest row was deleted.";
+                    return false;
+                }
+
                 return true;
             }
             catch (Exception ex)

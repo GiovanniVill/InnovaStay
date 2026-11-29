@@ -38,5 +38,6 @@ namespace Model
         public decimal GrandTotal { get; set; }
         public decimal ChangeDue { get; set; }
         public decimal BalanceRemaining { get; set; }
+        public string CashierName { get; set; } = string.Empty;
     }
 }

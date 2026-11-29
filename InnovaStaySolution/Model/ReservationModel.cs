@@ -4,6 +4,11 @@ namespace Model
 {
     public class ReservationModel
     {
+        public int Adults { get; set; }
+        public int Children { get; set; }
+        public int TotalGuests { get; set; }
+        public string PaymentMethod { get; set; } = string.Empty;
+        public string SpecialRequests { get; set; } = string.Empty;
         public int ReservationId { get; set; }
         public int GuestId { get; set; }
         public int RoomId { get; set; }
