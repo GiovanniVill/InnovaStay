@@ -21,10 +21,22 @@ namespace UI
         private void PopulateFullRoomDetails()
         {
             string type = string.IsNullOrWhiteSpace(_room.RoomType) ? "Single" : _room.RoomType;
-            int beds = Math.Max(1, _room.BedCount);
-            string bedType = string.IsNullOrWhiteSpace(_room.BedType) ? "Single Bed" : _room.BedType;
-            int cap = Math.Max(1, _room.Capacity);
             var (area, view, breakfast, packageInc, amenities) = RoomMaintenanceForm.GetRoomTierDetails(type);
+            var (resolvedBedSetup, resolvedMaxGuests, resolvedDescription) = RoomMaintenanceForm.ResolveRoomSpecs(_room);
+
+            int beds = _room.BedCount > 1
+                ? _room.BedCount
+                : (resolvedBedSetup.Length > 0 && char.IsDigit(resolvedBedSetup[0]) ? resolvedBedSetup[0] - '0' : 1);
+
+            string bedType = !string.IsNullOrWhiteSpace(_room.BedType)
+                ? _room.BedType
+                : resolvedBedSetup.Contains("King", StringComparison.OrdinalIgnoreCase)
+                    ? "King Bed"
+                    : resolvedBedSetup.Contains("Queen", StringComparison.OrdinalIgnoreCase)
+                        ? "Queen Bed"
+                        : "Single Bed";
+
+            int cap = _room.Capacity > 1 ? _room.Capacity : resolvedMaxGuests;
 
             Text = $"{type} Room #{_room.RoomNumber} — Full Details";
             lblRoomTitle.Text = $"{type} Room  •  #{_room.RoomNumber}";
@@ -48,7 +60,7 @@ namespace UI
 
             lblDescriptionVal.Text = !string.IsNullOrWhiteSpace(_room.Description)
                 ? _room.Description
-                : $"{area} {type} Room featuring {view}, {beds} {bedType}{plural}, and comfortable accommodations for up to {cap} {(cap == 1 ? "guest" : "guests")}.";
+                : resolvedDescription;
 
             lblInclusionsVal.Text = $"☕ {breakfast}     •     ♥ {packageInc}";
 
@@ -128,4 +140,4 @@ namespace UI
             Close();
         }
     }
-}
+}   

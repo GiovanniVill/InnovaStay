@@ -25,15 +25,11 @@ namespace UI
         private int _checkedOutToday = 0;
         private int _availableCount = 0;
 
-        // InnovaStay Theme Colors
-        private readonly Color DeepNavy = Color.FromArgb(20, 26, 40);
-        private readonly Color OliveGold = Color.FromArgb(184, 172, 102);
-        private readonly Color OliveDark = Color.FromArgb(145, 134, 75);
-        private readonly Color BorderColor = Color.FromArgb(228, 231, 236);
-        private readonly Color TextDark = Color.FromArgb(28, 34, 46);
-        private readonly Color TextMuted = Color.FromArgb(115, 122, 134);
-        private readonly Color StatusGreen = Color.FromArgb(46, 125, 50);
-        private readonly Color DangerRed = Color.FromArgb(220, 53, 69);
+        private static readonly Color SidePanelNavy = Color.FromArgb(20, 26, 40);
+        private static readonly Color NavOliveGold = Color.FromArgb(184, 172, 102);
+        private static readonly Color NavCheckInGreen = Color.FromArgb(34, 110, 68);
+        private static readonly Color NavLogoutRed = Color.FromArgb(180, 55, 45);
+        private static readonly Color NavSubtleText = Color.FromArgb(195, 200, 212);
 
         public FrontDeskDashboardForm()
         {
@@ -49,7 +45,80 @@ namespace UI
         private void FrontDeskDashboardForm_Load(object sender, EventArgs e)
         {
             this.WindowState = FormWindowState.Maximized;
+            StyleSidePanel();
+            this.Resize += (s, ev) => StyleSidePanel();
             RefreshAllDatabaseData();
+        }
+
+        private void StyleSidePanel()
+        {
+            Control? sidePanel = this.Controls.Find("pnlSidebar", true).FirstOrDefault()
+                              ?? this.Controls.Find("pnlSideMenu", true).FirstOrDefault()
+                              ?? this.Controls.Find("panel1", true).FirstOrDefault();
+
+            if (sidePanel == null)
+            {
+                sidePanel = this.Controls
+                    .OfType<Panel>()
+                    .Where(p => p != pnlDashboardWorkspace && p != panelMainContent && p != pnlRingCanvas)
+                    .OrderBy(p => p.Width)
+                    .FirstOrDefault();
+            }
+
+            if (sidePanel == null) return;
+
+            sidePanel.BackColor = SidePanelNavy;
+
+            foreach (Control c in sidePanel.Controls)
+            {
+                if (c is Label lbl)
+                {
+                    if (lbl.Text.Contains("INNOVASTAY", StringComparison.OrdinalIgnoreCase))
+                        lbl.ForeColor = Color.White;
+                    else
+                        lbl.ForeColor = NavSubtleText;
+                }
+            }
+
+            int btnWidth = Math.Max(140, sidePanel.ClientSize.Width - 28);
+            int y = 115;
+
+            void ApplyNavButtonStyle(Button? btn, Color backColor, bool isLogout = false)
+            {
+                if (btn == null) return;
+                btn.UseVisualStyleBackColor = false;
+                btn.FlatStyle = FlatStyle.Flat;
+                btn.FlatAppearance.BorderSize = 0;
+                btn.BackColor = backColor;
+                btn.ForeColor = Color.White;
+                btn.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+                btn.Size = new Size(btnWidth, 42);
+                btn.Cursor = Cursors.Hand;
+
+                if (isLogout)
+                {
+                    btn.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+                    btn.Location = new Point(14, Math.Max(y + 40, sidePanel.ClientSize.Height - 62));
+                }
+                else
+                {
+                    btn.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+                    btn.Location = new Point(14, y);
+                    y += 52;
+                }
+            }
+
+            Button? btnDash = this.Controls.Find("btnDashboard", true).FirstOrDefault() as Button;
+            Button? btnBill = (this.Controls.Find("btnBilling", true).FirstOrDefault()
+                           ?? this.Controls.Find("btnBillingPayment", true).FirstOrDefault()) as Button;
+            Button? btnCheck = this.Controls.Find("btnCheckInOut", true).FirstOrDefault() as Button;
+            Button? btnOut = (this.Controls.Find("btnLogout", true).FirstOrDefault()
+                          ?? this.Controls.Find("btnLogOut", true).FirstOrDefault()) as Button;
+
+            ApplyNavButtonStyle(btnDash, NavOliveGold);
+            ApplyNavButtonStyle(btnBill, NavOliveGold);
+            ApplyNavButtonStyle(btnCheck, NavCheckInGreen);
+            ApplyNavButtonStyle(btnOut, NavLogoutRed, isLogout: true);
         }
 
         public void RefreshAllDatabaseData()
@@ -73,7 +142,7 @@ namespace UI
                     string.Equals(r.Status, "Checked-Out", StringComparison.OrdinalIgnoreCase) &&
                     r.CheckOutDate.Date == DateTime.Today);
 
-                // 3. Populate Live Check-In / Out Grid
+                // 3. Populate Live Active Stays Grid
                 dgvActivity.Rows.Clear();
                 foreach (var res in _liveReservations)
                 {
@@ -181,41 +250,17 @@ namespace UI
 
         private void btnDashboard_Click(object sender, EventArgs e)
         {
-            if (activeForm != null)
-            {
-                var temp = activeForm;
-                activeForm = null;
-                temp.Close();
-            }
-
-            pnlDashboardWorkspace.Visible = true;
-            pnlDashboardWorkspace.BringToFront();
-            RefreshAllDatabaseData();
+            ShowDashboardWorkspace();
         }
 
-        private void btnCreateRes_Click(object sender, EventArgs e)
+        private void btnBilling_Click(object sender, EventArgs e)
         {
-            OpenChildForm(new CreateReservationForm());
+            OpenChildForm(new BillingForm());
         }
 
-        private void btnGuestManagement_Click(object sender, EventArgs e)
+        private void btnCheckInOut_Click(object sender, EventArgs e)
         {
-            OpenChildForm(new GuestManagementForm());
-        }
-
-        private void btnBP_Click(object sender, EventArgs e)
-        {
-            OpenChildForm(new CheckOutForm());
-        }
-
-        private void btnCheckIn_Click(object sender, EventArgs e)
-        {
-            OpenChildForm(new CheckInForm());
-        }
-
-        private void btnOut_Click(object sender, EventArgs e)
-        {
-            OpenChildForm(new CheckOutForm());
+            OpenChildForm(new CheckInOutForm(0));
         }
 
         private void btnLogout_Click(object sender, EventArgs e)
@@ -243,11 +288,6 @@ namespace UI
             pnlDashboardWorkspace.Visible = true;
             pnlDashboardWorkspace.BringToFront();
             RefreshAllDatabaseData();
-        }
-
-        private void btnBilling_Click(object sender, EventArgs e)
-        {
-            OpenChildForm(new BillingForm());
         }
     }
 }

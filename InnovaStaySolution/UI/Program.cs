@@ -9,25 +9,7 @@ namespace UI
         static void Main()
         {
             ApplicationConfiguration.Initialize();
-
-            while (true)
-            {
-                using var loginForm = new LoginForm();
-                DialogResult loginResult = loginForm.ShowDialog();
-
-                if (loginResult != DialogResult.OK)
-                {
-                    break;
-                }
-
-                string role = LoginForm.LoggedInRole ?? "FrontDesk";
-
-                Form mainDashboard = role.Equals("Admin", StringComparison.OrdinalIgnoreCase)
-                    ? new AdminDashboardForm()
-                    : new FrontDeskDashboardForm();
-
-                Application.Run(mainDashboard);
-            }
+            Application.Run(new LandingForm());
         }
     }
 }

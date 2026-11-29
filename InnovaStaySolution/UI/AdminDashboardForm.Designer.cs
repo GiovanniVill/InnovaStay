@@ -44,6 +44,7 @@
             lblSingleCount = new Label();
             lblSingleName = new Label();
             lblBreakdownTitle = new Label();
+            btnGuestManagement = new Button();
             pnlSidebar.SuspendLayout();
             pnlContentHost.SuspendLayout();
             pnlMainDashboard.SuspendLayout();
@@ -55,6 +56,7 @@
             // pnlSidebar
             // 
             pnlSidebar.BackColor = Color.FromArgb(238, 236, 203);
+            pnlSidebar.Controls.Add(btnGuestManagement);
             pnlSidebar.Controls.Add(lblBrandSubtitle);
             pnlSidebar.Controls.Add(lblBrand);
             pnlSidebar.Controls.Add(btnDashboard);
@@ -227,7 +229,7 @@
             lblCardRoomsVal.ForeColor = Color.FromArgb(20, 26, 40);
             lblCardRoomsVal.Location = new Point(14, 36);
             lblCardRoomsVal.Name = "lblCardRoomsVal";
-            lblCardRoomsVal.Size = new Size(40, 31);
+            lblCardRoomsVal.Size = new Size(41, 31);
             lblCardRoomsVal.TabIndex = 1;
             lblCardRoomsVal.Text = "---";
             // 
@@ -238,7 +240,7 @@
             lblCardRoomsTitle.ForeColor = Color.FromArgb(115, 122, 134);
             lblCardRoomsTitle.Location = new Point(16, 12);
             lblCardRoomsTitle.Name = "lblCardRoomsTitle";
-            lblCardRoomsTitle.Size = new Size(79, 17);
+            lblCardRoomsTitle.Size = new Size(81, 17);
             lblCardRoomsTitle.TabIndex = 0;
             lblCardRoomsTitle.Text = "Total Rooms";
             // 
@@ -273,7 +275,7 @@
             lblCardUsersVal.ForeColor = Color.FromArgb(20, 26, 40);
             lblCardUsersVal.Location = new Point(14, 36);
             lblCardUsersVal.Name = "lblCardUsersVal";
-            lblCardUsersVal.Size = new Size(40, 31);
+            lblCardUsersVal.Size = new Size(41, 31);
             lblCardUsersVal.TabIndex = 1;
             lblCardUsersVal.Text = "---";
             // 
@@ -284,7 +286,7 @@
             lblCardUsersTitle.ForeColor = Color.FromArgb(115, 122, 134);
             lblCardUsersTitle.Location = new Point(16, 12);
             lblCardUsersTitle.Name = "lblCardUsersTitle";
-            lblCardUsersTitle.Size = new Size(108, 17);
+            lblCardUsersTitle.Size = new Size(112, 17);
             lblCardUsersTitle.TabIndex = 0;
             lblCardUsersTitle.Text = "Total Users / Staff";
             // 
@@ -313,7 +315,7 @@
             lblSuiteCount.ForeColor = Color.FromArgb(145, 134, 75);
             lblSuiteCount.Location = new Point(920, 132);
             lblSuiteCount.Name = "lblSuiteCount";
-            lblSuiteCount.Size = new Size(25, 19);
+            lblSuiteCount.Size = new Size(27, 19);
             lblSuiteCount.TabIndex = 6;
             lblSuiteCount.Text = "---";
             // 
@@ -324,7 +326,7 @@
             lblSuiteName.ForeColor = Color.FromArgb(28, 34, 46);
             lblSuiteName.Location = new Point(18, 132);
             lblSuiteName.Name = "lblSuiteName";
-            lblSuiteName.Size = new Size(44, 19);
+            lblSuiteName.Size = new Size(45, 19);
             lblSuiteName.TabIndex = 5;
             lblSuiteName.Text = "Suites";
             // 
@@ -336,7 +338,7 @@
             lblDoubleCount.ForeColor = Color.FromArgb(145, 134, 75);
             lblDoubleCount.Location = new Point(920, 94);
             lblDoubleCount.Name = "lblDoubleCount";
-            lblDoubleCount.Size = new Size(25, 19);
+            lblDoubleCount.Size = new Size(27, 19);
             lblDoubleCount.TabIndex = 4;
             lblDoubleCount.Text = "---";
             // 
@@ -359,7 +361,7 @@
             lblSingleCount.ForeColor = Color.FromArgb(145, 134, 75);
             lblSingleCount.Location = new Point(920, 56);
             lblSingleCount.Name = "lblSingleCount";
-            lblSingleCount.Size = new Size(25, 19);
+            lblSingleCount.Size = new Size(27, 19);
             lblSingleCount.TabIndex = 2;
             lblSingleCount.Text = "---";
             // 
@@ -370,7 +372,7 @@
             lblSingleName.ForeColor = Color.FromArgb(28, 34, 46);
             lblSingleName.Location = new Point(18, 56);
             lblSingleName.Name = "lblSingleName";
-            lblSingleName.Size = new Size(92, 19);
+            lblSingleName.Size = new Size(91, 19);
             lblSingleName.TabIndex = 1;
             lblSingleName.Text = "Single Rooms";
             // 
@@ -381,9 +383,24 @@
             lblBreakdownTitle.ForeColor = Color.FromArgb(20, 26, 40);
             lblBreakdownTitle.Location = new Point(18, 16);
             lblBreakdownTitle.Name = "lblBreakdownTitle";
-            lblBreakdownTitle.Size = new Size(194, 21);
+            lblBreakdownTitle.Size = new Size(193, 21);
             lblBreakdownTitle.TabIndex = 0;
             lblBreakdownTitle.Text = "Room Quick Breakdown";
+            // 
+            // btnGuestManagement
+            // 
+            btnGuestManagement.BackColor = Color.FromArgb(184, 172, 102);
+            btnGuestManagement.FlatAppearance.BorderSize = 0;
+            btnGuestManagement.FlatStyle = FlatStyle.Flat;
+            btnGuestManagement.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            btnGuestManagement.ForeColor = Color.White;
+            btnGuestManagement.Location = new Point(18, 262);
+            btnGuestManagement.Name = "btnGuestManagement";
+            btnGuestManagement.Size = new Size(184, 42);
+            btnGuestManagement.TabIndex = 6;
+            btnGuestManagement.Text = "Guest Management";
+            btnGuestManagement.UseVisualStyleBackColor = false;
+            btnGuestManagement.Click += btnGuestManagement_Click;
             // 
             // AdminDashboardForm
             // 
@@ -440,5 +457,6 @@
         private System.Windows.Forms.Label lblDoubleCount;
         private System.Windows.Forms.Label lblSuiteName;
         private System.Windows.Forms.Label lblSuiteCount;
+        private Button btnGuestManagement;
     }
 }

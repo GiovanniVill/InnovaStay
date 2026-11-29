@@ -210,5 +210,37 @@ namespace UI
                 loginForm.Show();
             }
         }
+
+        private void btnGuestManagement_Click(object? sender, EventArgs e)
+        {
+            Panel? targetPanel = this.Controls
+                .OfType<Panel>()
+                .FirstOrDefault(p => p.Dock == DockStyle.Fill);
+
+            if (targetPanel == null)
+            {
+                foreach (Control c in this.Controls)
+                {
+                    if (c is Panel p && p.Width > 400)
+                    {
+                        targetPanel = p;
+                        break;
+                    }
+                }
+            }
+
+            if (targetPanel != null)
+            {
+                targetPanel.Controls.Clear();
+                var guestMgmt = new GuestManagementForm
+                {
+                    TopLevel = false,
+                    FormBorderStyle = FormBorderStyle.None,
+                    Dock = DockStyle.Fill
+                };
+                targetPanel.Controls.Add(guestMgmt);
+                guestMgmt.Show();
+            }
+        }
     }
 }

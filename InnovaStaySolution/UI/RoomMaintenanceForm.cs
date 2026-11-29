@@ -54,6 +54,44 @@ namespace UI
         private static readonly SolidBrush OccFgBrush = new SolidBrush(Color.FromArgb(190, 45, 55));
         private static readonly Pen BorderPen = new Pen(Color.FromArgb(222, 226, 232), 1f);
 
+        public static (string BedSetup, int MaxGuests, string Description) ResolveRoomSpecs(RoomModel room)
+        {
+            string type = string.IsNullOrWhiteSpace(room.RoomType) ? "Single" : room.RoomType.Trim();
+            var (area, view, _, _, _) = GetRoomTierDetails(type);
+
+            int capacity = room.Capacity;
+            string bedSetup;
+
+            if (type.Equals("Suite", StringComparison.OrdinalIgnoreCase))
+            {
+                int beds = capacity > 1 ? Math.Max(1, capacity / 3) : (room.PricePerNight >= 10000m ? 2 : 1);
+                if (capacity <= 1) capacity = beds * 3;
+                bedSetup = beds == 1 ? "1 King Bed" : $"{beds} King Beds";
+            }
+            else if (type.Equals("Deluxe", StringComparison.OrdinalIgnoreCase))
+            {
+                int beds = capacity > 1
+                    ? Math.Max(1, capacity / 2)
+                    : (room.PricePerNight >= 9000m ? 4 : room.PricePerNight >= 6000m ? 2 : 1);
+                if (capacity <= 1) capacity = beds * 2;
+                bedSetup = beds == 1 ? "1 Queen Bed" : $"{beds} Queen Beds";
+            }
+            else
+            {
+                int beds = capacity > 1 ? capacity : (room.PricePerNight >= 3200m ? 2 : 1);
+                if (capacity <= 1) capacity = beds;
+                bedSetup = beds == 1 ? "1 Single Bed" : $"{beds} Single Beds";
+            }
+
+            int children = type.Equals("Single", StringComparison.OrdinalIgnoreCase) ? 0 : Math.Max(1, capacity / 2);
+            string fitText = children > 0
+                ? $"Fits {capacity} adult(s) and {children} child{(children > 1 ? "ren" : "")}, suitable for your stay"
+                : $"Fits {capacity} adult(s), suitable for your stay";
+
+            string description = $"{area} {type} Room ({view}, Non-smoking) • {bedSetup} • {fitText}";
+            return (bedSetup, capacity, description);
+        }
+
         public RoomMaintenanceForm()
         {
             InitializeComponent();

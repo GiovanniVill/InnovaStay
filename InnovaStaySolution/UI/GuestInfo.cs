@@ -1,40 +1,52 @@
-﻿using System;
-using System.Windows.Forms;
-using Model;
+﻿using System.Windows.Forms;
 
 namespace UI
 {
     public partial class GuestInfo : Form
     {
-        private readonly GuestModel? _guest;
-
         public GuestInfo()
         {
             InitializeComponent();
         }
 
-        public GuestInfo(GuestModel guest) : this()
+        public GuestInfo(
+            string guestId,
+            string fullName,
+            string address,
+            string email,
+            string contact,
+            string age,
+            string dateOfBirth,
+            string room,
+            string roomType,
+            string checkIn,
+            string checkOut,
+            string total,
+            string paidOnline,
+            string balance,
+            string paymentInfo,
+            string status) : this()
         {
-            _guest = guest;
-            PopulateGuestDetails();
-        }
+            lblHeaderTitle.Text = string.IsNullOrWhiteSpace(guestId) || guestId == "—"
+                ? "Guest Information"
+                : $"Guest Information  •  ID #{guestId}";
 
-        private void PopulateGuestDetails()
-        {
-            if (_guest == null) return;
+            lblFullName.Text = string.IsNullOrWhiteSpace(fullName) ? "---" : fullName;
+            lblAddress.Text = string.IsNullOrWhiteSpace(address) ? "---" : address;
+            lblEmail.Text = string.IsNullOrWhiteSpace(email) ? "---" : email;
+            lblContact.Text = string.IsNullOrWhiteSpace(contact) ? "---" : contact;
+            lblAge.Text = string.IsNullOrWhiteSpace(age) ? "---" : age;
+            lblDOB.Text = string.IsNullOrWhiteSpace(dateOfBirth) ? "---" : dateOfBirth;
 
-            string fullName = !string.IsNullOrWhiteSpace(_guest.FullName)
-                ? _guest.FullName
-                : $"{_guest.FirstName} {_guest.LastName}".Trim();
+            string roomDisplay = string.IsNullOrWhiteSpace(roomType) ? room : $"{room} ({roomType})";
+            lblRoomValue.Text = string.IsNullOrWhiteSpace(roomDisplay) ? "---" : roomDisplay;
 
-            lblFullName.Text = string.IsNullOrWhiteSpace(fullName) ? "N/A" : fullName;
-            lblAddress.Text = string.IsNullOrWhiteSpace(_guest.Address) ? "N/A" : _guest.Address;
-            lblEmail.Text = string.IsNullOrWhiteSpace(_guest.Email) ? "N/A" : _guest.Email;
-            lblContact.Text = string.IsNullOrWhiteSpace(_guest.PhoneNumber) ? "N/A" : _guest.PhoneNumber;
-            lblAge.Text = _guest.Age > 0 ? _guest.Age.ToString() : "N/A";
-            lblDOB.Text = _guest.DateOfBirth.HasValue
-                ? _guest.DateOfBirth.Value.ToString("MMMM dd, yyyy")
-                : "N/A";
+            string statusSuffix = string.IsNullOrWhiteSpace(status) ? "" : $"  [{status}]";
+            lblStayValue.Text = $"{checkIn}  →  {checkOut}{statusSuffix}";
+
+            lblPaymentValue.Text =
+                $"Total: {total}  |  Paid: {paidOnline}\n" +
+                $"Balance: {balance}  ({paymentInfo})";
         }
     }
 }
