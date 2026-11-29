@@ -28,77 +28,101 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
-            lblTitle = new System.Windows.Forms.Label();
-            dgvCheckIn = new System.Windows.Forms.DataGridView();
-            colResId = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            colGuest = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            colRoom = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            colType = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            colCheckIn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            colCheckOut = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            colTotal = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            colStatus = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            colRoomId = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            btnConfirmCheckIn = new System.Windows.Forms.Button();
-            btnClose = new System.Windows.Forms.Button();
+            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
+            lblTitle = new Label();
+            dgvCheckIn = new DataGridView();
+            btnConfirmCheckIn = new Button();
+            btnClose = new Button();
+            colGuest = new DataGridViewTextBoxColumn();
+            colRoom = new DataGridViewTextBoxColumn();
+            colType = new DataGridViewTextBoxColumn();
+            colCheckIn = new DataGridViewTextBoxColumn();
+            colCheckOut = new DataGridViewTextBoxColumn();
+            colTotal = new DataGridViewTextBoxColumn();
+            colStatus = new DataGridViewTextBoxColumn();
+            colRoomId = new DataGridViewTextBoxColumn();
             ((System.ComponentModel.ISupportInitialize)dgvCheckIn).BeginInit();
             SuspendLayout();
             // 
             // lblTitle
             // 
             lblTitle.AutoSize = true;
-            lblTitle.Font = new System.Drawing.Font("Segoe UI", 16F, System.Drawing.FontStyle.Bold);
-            lblTitle.ForeColor = System.Drawing.Color.FromArgb(20, 26, 40);
-            lblTitle.Location = new System.Drawing.Point(25, 20);
+            lblTitle.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
+            lblTitle.ForeColor = Color.FromArgb(20, 26, 40);
+            lblTitle.Location = new Point(25, 20);
             lblTitle.Name = "lblTitle";
-            lblTitle.Size = new System.Drawing.Size(248, 30);
+            lblTitle.Size = new Size(254, 30);
             lblTitle.TabIndex = 0;
             lblTitle.Text = "Process Guest Check-In";
             // 
             // dgvCheckIn
             // 
             dgvCheckIn.AllowUserToAddRows = false;
-            dgvCheckIn.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
-            dgvCheckIn.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
-            dgvCheckIn.BackgroundColor = System.Drawing.Color.White;
-            dgvCheckIn.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle1.BackColor = System.Drawing.Color.FromArgb(20, 26, 40);
-            dataGridViewCellStyle1.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
-            dataGridViewCellStyle1.ForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle1.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle1.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            dgvCheckIn.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            dgvCheckIn.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvCheckIn.BackgroundColor = Color.White;
+            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle1.BackColor = Color.FromArgb(20, 26, 40);
+            dataGridViewCellStyle1.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            dataGridViewCellStyle1.ForeColor = Color.White;
+            dataGridViewCellStyle1.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
             dgvCheckIn.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             dgvCheckIn.ColumnHeadersHeight = 36;
-            dgvCheckIn.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] { colResId, colGuest, colRoom, colType, colCheckIn, colCheckOut, colTotal, colStatus, colRoomId });
-            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle2.BackColor = System.Drawing.SystemColors.Window;
-            dataGridViewCellStyle2.Font = new System.Drawing.Font("Segoe UI", 9F);
-            dataGridViewCellStyle2.ForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle2.SelectionBackColor = System.Drawing.Color.FromArgb(46, 125, 50);
-            dataGridViewCellStyle2.SelectionForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            dgvCheckIn.Columns.AddRange(new DataGridViewColumn[] { colGuest, colRoom, colType, colCheckIn, colCheckOut, colTotal, colStatus, colRoomId });
+            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.BackColor = SystemColors.Window;
+            dataGridViewCellStyle2.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle2.ForeColor = SystemColors.ControlText;
+            dataGridViewCellStyle2.SelectionBackColor = Color.FromArgb(46, 125, 50);
+            dataGridViewCellStyle2.SelectionForeColor = Color.White;
+            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.False;
             dgvCheckIn.DefaultCellStyle = dataGridViewCellStyle2;
             dgvCheckIn.EnableHeadersVisualStyles = false;
-            dgvCheckIn.Location = new System.Drawing.Point(25, 70);
+            dgvCheckIn.Location = new Point(25, 70);
             dgvCheckIn.MultiSelect = false;
             dgvCheckIn.Name = "dgvCheckIn";
             dgvCheckIn.ReadOnly = true;
             dgvCheckIn.RowHeadersVisible = false;
             dgvCheckIn.RowTemplate.Height = 32;
-            dgvCheckIn.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            dgvCheckIn.Size = new System.Drawing.Size(1035, 480);
+            dgvCheckIn.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgvCheckIn.Size = new Size(1035, 480);
             dgvCheckIn.TabIndex = 1;
             // 
-            // colResId
+            // btnConfirmCheckIn
             // 
-            colResId.FillWeight = 50F;
-            colResId.HeaderText = "Res #";
-            colResId.Name = "colResId";
-            colResId.ReadOnly = true;
+            btnConfirmCheckIn.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            btnConfirmCheckIn.BackColor = Color.FromArgb(46, 125, 50);
+            btnConfirmCheckIn.Cursor = Cursors.Hand;
+            btnConfirmCheckIn.FlatAppearance.BorderSize = 0;
+            btnConfirmCheckIn.FlatStyle = FlatStyle.Flat;
+            btnConfirmCheckIn.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            btnConfirmCheckIn.ForeColor = Color.White;
+            btnConfirmCheckIn.Location = new Point(780, 565);
+            btnConfirmCheckIn.Name = "btnConfirmCheckIn";
+            btnConfirmCheckIn.Size = new Size(160, 36);
+            btnConfirmCheckIn.TabIndex = 2;
+            btnConfirmCheckIn.Text = "Confirm Check-In";
+            btnConfirmCheckIn.UseVisualStyleBackColor = false;
+            btnConfirmCheckIn.Click += btnConfirmCheckIn_Click;
+            // 
+            // btnClose
+            // 
+            btnClose.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            btnClose.BackColor = Color.White;
+            btnClose.Cursor = Cursors.Hand;
+            btnClose.FlatStyle = FlatStyle.Flat;
+            btnClose.Font = new Font("Segoe UI", 9F);
+            btnClose.ForeColor = Color.FromArgb(20, 26, 40);
+            btnClose.Location = new Point(950, 565);
+            btnClose.Name = "btnClose";
+            btnClose.Size = new Size(110, 36);
+            btnClose.TabIndex = 3;
+            btnClose.Text = "Close";
+            btnClose.UseVisualStyleBackColor = false;
+            btnClose.Click += btnClose_Click;
             // 
             // colGuest
             // 
@@ -156,45 +180,12 @@
             colRoomId.ReadOnly = true;
             colRoomId.Visible = false;
             // 
-            // btnConfirmCheckIn
-            // 
-            btnConfirmCheckIn.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right;
-            btnConfirmCheckIn.BackColor = System.Drawing.Color.FromArgb(46, 125, 50);
-            btnConfirmCheckIn.Cursor = System.Windows.Forms.Cursors.Hand;
-            btnConfirmCheckIn.FlatAppearance.BorderSize = 0;
-            btnConfirmCheckIn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            btnConfirmCheckIn.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            btnConfirmCheckIn.ForeColor = System.Drawing.Color.White;
-            btnConfirmCheckIn.Location = new System.Drawing.Point(780, 565);
-            btnConfirmCheckIn.Name = "btnConfirmCheckIn";
-            btnConfirmCheckIn.Size = new System.Drawing.Size(160, 36);
-            btnConfirmCheckIn.TabIndex = 2;
-            btnConfirmCheckIn.Text = "Confirm Check-In";
-            btnConfirmCheckIn.UseVisualStyleBackColor = false;
-            btnConfirmCheckIn.Click += btnConfirmCheckIn_Click;
-            // 
-            // btnClose
-            // 
-            btnClose.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right;
-            btnClose.BackColor = System.Drawing.Color.White;
-            btnClose.Cursor = System.Windows.Forms.Cursors.Hand;
-            btnClose.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            btnClose.Font = new System.Drawing.Font("Segoe UI", 9F);
-            btnClose.ForeColor = System.Drawing.Color.FromArgb(20, 26, 40);
-            btnClose.Location = new System.Drawing.Point(950, 565);
-            btnClose.Name = "btnClose";
-            btnClose.Size = new System.Drawing.Size(110, 36);
-            btnClose.TabIndex = 3;
-            btnClose.Text = "Close";
-            btnClose.UseVisualStyleBackColor = false;
-            btnClose.Click += btnClose_Click;
-            // 
             // CheckInForm
             // 
-            AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
-            AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            BackColor = System.Drawing.Color.White;
-            ClientSize = new System.Drawing.Size(1100, 650);
+            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleMode = AutoScaleMode.Font;
+            BackColor = Color.White;
+            ClientSize = new Size(1100, 650);
             Controls.Add(btnClose);
             Controls.Add(btnConfirmCheckIn);
             Controls.Add(dgvCheckIn);

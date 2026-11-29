@@ -45,9 +45,9 @@
             label1.BackColor = Color.Transparent;
             label1.Font = new Font("Segoe UI Black", 36F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label1.ForeColor = Color.Cornsilk;
-            label1.Location = new Point(58, 34);
+            label1.Location = new Point(96, 38);
             label1.Name = "label1";
-            label1.Size = new Size(657, 81);
+            label1.Size = new Size(527, 65);
             label1.TabIndex = 0;
             label1.Text = "INNOVASTAY HOTEL";
             label1.TextAlign = ContentAlignment.MiddleCenter;
@@ -57,7 +57,7 @@
             lblEmptyF.BackColor = Color.Cornsilk;
             lblEmptyF.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblEmptyF.ForeColor = Color.FromArgb(220, 38, 38);
-            lblEmptyF.Location = new Point(12, 565);
+            lblEmptyF.Location = new Point(287, 495);
             lblEmptyF.Name = "lblEmptyF";
             lblEmptyF.Size = new Size(175, 37);
             lblEmptyF.TabIndex = 9;
@@ -69,11 +69,11 @@
             // 
             label2.AutoSize = true;
             label2.BackColor = Color.Transparent;
-            label2.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label2.Font = new Font("Segoe UI", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
             label2.ForeColor = Color.White;
             label2.Location = new Point(191, 103);
             label2.Name = "label2";
-            label2.Size = new Size(362, 28);
+            label2.Size = new Size(343, 25);
             label2.TabIndex = 11;
             label2.Text = "SIGN IN TO ACCESS YOUR DASHBOARD";
             label2.TextAlign = ContentAlignment.MiddleCenter;
@@ -86,7 +86,7 @@
             txtPassword.Location = new Point(191, 343);
             txtPassword.Name = "txtPassword";
             txtPassword.PasswordChar = '*';
-            txtPassword.Size = new Size(364, 32);
+            txtPassword.Size = new Size(364, 27);
             txtPassword.TabIndex = 7;
             txtPassword.UseSystemPasswordChar = true;
             // 
@@ -94,11 +94,11 @@
             // 
             label4.AutoSize = true;
             label4.BackColor = Color.Transparent;
-            label4.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label4.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold);
             label4.ForeColor = Color.White;
             label4.Location = new Point(333, 320);
             label4.Name = "label4";
-            label4.Size = new Size(73, 20);
+            label4.Size = new Size(79, 21);
             label4.TabIndex = 5;
             label4.Text = "Password";
             // 
@@ -121,11 +121,11 @@
             // 
             label3.AutoSize = true;
             label3.BackColor = Color.Transparent;
-            label3.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label3.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold);
             label3.ForeColor = Color.Transparent;
-            label3.Location = new Point(328, 232);
+            label3.Location = new Point(333, 231);
             label3.Name = "label3";
-            label3.Size = new Size(78, 20);
+            label3.Size = new Size(83, 21);
             label3.TabIndex = 3;
             label3.Text = "Username";
             // 
@@ -143,7 +143,7 @@
             // LoginForm
             // 
             AcceptButton = btnLogin;
-            AutoScaleDimensions = new SizeF(9F, 20F);
+            AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(241, 245, 249);
             BackgroundImage = Properties.Resources.Elegant_Hotel_Lobby;
