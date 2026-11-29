@@ -30,6 +30,7 @@ namespace UI
             WireHoverEffects();
 
             btnEditGuest.Click -= btnEditGuest_Click;
+
             btnEditGuest.Click += btnEditGuest_Click;
         }
 
@@ -43,14 +44,19 @@ namespace UI
             var allControls = GetAllControls(this).ToList();
 
             _txtAgeControl = allControls
+
                 .OfType<TextBox>()
                 .FirstOrDefault(t => t.Name.IndexOf("age", StringComparison.OrdinalIgnoreCase) >= 0);
 
             _dtpDobControl = allControls
+
                 .OfType<DateTimePicker>()
                 .FirstOrDefault(d =>
+
                     d.Name.IndexOf("dob", StringComparison.OrdinalIgnoreCase) >= 0 ||
+
                     d.Name.IndexOf("birth", StringComparison.OrdinalIgnoreCase) >= 0)
+
                 ?? allControls.OfType<DateTimePicker>().FirstOrDefault();
 
             if (_dtpDobControl != null)
@@ -60,6 +66,7 @@ namespace UI
                     if (_txtAgeControl != null)
                     {
                         int calculatedAge = CalculateAge(_dtpDobControl.Value.Date);
+
                         _txtAgeControl.Text = calculatedAge > 0 ? calculatedAge.ToString() : string.Empty;
                     }
                 };
@@ -71,7 +78,9 @@ namespace UI
             foreach (Control c in root.Controls)
             {
                 yield return c;
+
                 foreach (Control child in GetAllControls(c))
+
                     yield return child;
             }
         }
@@ -79,28 +88,36 @@ namespace UI
         private int CalculateAge(DateTime birthDate)
         {
             DateTime today = DateTime.Today;
+
             int age = today.Year - birthDate.Year;
+
             if (birthDate.Date > today.AddYears(-age)) age--;
+
             return Math.Max(0, age);
         }
 
         private void WireHoverEffects()
         {
             Button[] oliveBtns = { btnAddGuest, btnEditGuest, btnViewGuest, btnClearSearch };
+
             foreach (var btn in oliveBtns)
             {
                 btn.MouseEnter += (s, e) => btn.BackColor = OliveHover;
+
                 btn.MouseLeave += (s, e) => btn.BackColor = OliveGold;
             }
 
             btnDeleteGuest.MouseEnter += (s, e) => btnDeleteGuest.BackColor = DangerHover;
+
             btnDeleteGuest.MouseLeave += (s, e) => btnDeleteGuest.BackColor = DangerRed;
         }
 
         private void RefreshGridAndInputs()
         {
             _allGuests = _guestController.GetAllGuests() ?? new List<GuestModel>();
+
             ApplySearchFilter();
+
             ResetToAutomatedDefaults();
         }
 
@@ -111,18 +128,26 @@ namespace UI
             if (string.IsNullOrEmpty(query))
             {
                 dgvGuests.DataSource = null;
+
                 dgvGuests.DataSource = _allGuests;
             }
             else
             {
                 var filtered = _allGuests.Where(g =>
                     (g.FirstName != null && g.FirstName.ToLower().Contains(query)) ||
+
                     (g.MiddleName != null && g.MiddleName.ToLower().Contains(query)) ||
+
                     (g.LastName != null && g.LastName.ToLower().Contains(query)) ||
+
                     (g.FullName != null && g.FullName.ToLower().Contains(query)) ||
+
                     (g.PhoneNumber != null && g.PhoneNumber.ToLower().Contains(query)) ||
+
                     (g.Address != null && g.Address.ToLower().Contains(query)) ||
+
                     (g.Email != null && g.Email.ToLower().Contains(query))
+
                 ).ToList();
 
                 dgvGuests.DataSource = null;
@@ -131,12 +156,18 @@ namespace UI
 
             if (dgvGuests.Columns.Contains("DateOfBirth"))
             {
+
                 dgvGuests.Columns["DateOfBirth"].HeaderText = "Date of Birth";
+
                 dgvGuests.Columns["DateOfBirth"].DefaultCellStyle.Format = "MM/dd/yyyy";
+
             }
             if (dgvGuests.Columns.Contains("CreatedAt"))
+
                 dgvGuests.Columns["CreatedAt"].DefaultCellStyle.Format = "MM/dd/yyyy hh:mm tt";
+
             if (dgvGuests.Columns.Contains("UpdatedAt"))
+
                 dgvGuests.Columns["UpdatedAt"].DefaultCellStyle.Format = "MM/dd/yyyy hh:mm tt";
         }
 
