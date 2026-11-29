@@ -13,6 +13,7 @@ namespace UI
         private readonly PrintDocument _printDocument = new PrintDocument();
         private readonly Button _btnPrintReceipt = new Button();
         private readonly Label _lblReceiptNumber = new Label();
+        private readonly Label _lblCashierName = new Label();
 
         private ReceiptData _receiptData = new ReceiptData();
 
@@ -30,12 +31,12 @@ namespace UI
 
         private void InitializeRuntimeControls()
         {
-            _lblReceiptNumber.AutoSize = true;
-            _lblReceiptNumber.Font = new Font("Sitka Heading", 10.5F, FontStyle.Bold);
-            _lblReceiptNumber.Location = new Point(26, 63);
-            _lblReceiptNumber.Name = "lblReceiptNumber";
-            _lblReceiptNumber.Text = "Receipt #: -";
-            Controls.Add(_lblReceiptNumber);
+            _lblCashierName.AutoSize = true;
+            _lblCashierName.Font = new Font("Sitka Heading", 9.5F, FontStyle.Regular);
+            _lblCashierName.Location = new Point(26, 83);
+            _lblCashierName.Name = "lblCashierName";
+            _lblCashierName.Text = "Cashier: -";
+            Controls.Add(_lblCashierName);
 
             _btnPrintReceipt.Text = "Print Receipt";
             _btnPrintReceipt.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
@@ -56,6 +57,10 @@ namespace UI
             _receiptData = data ?? new ReceiptData();
 
             _lblReceiptNumber.Text = $"Receipt #: {_receiptData.ReceiptNumber}";
+            string cashier = !string.IsNullOrWhiteSpace(_receiptData.CashierName)
+    ? _receiptData.CashierName
+    : LoginForm.LoggedInFullName;
+            _lblCashierName.Text = $"Cashier: {(string.IsNullOrWhiteSpace(cashier) ? "Front Desk" : cashier)}";
             lblIssuedTo.Text = string.IsNullOrWhiteSpace(_receiptData.GuestName) ? "-" : _receiptData.GuestName;
             lblIssuedDate.Text = _receiptData.IssuedDate.ToString("yyyy-MM-dd HH:mm");
 
@@ -128,6 +133,11 @@ namespace UI
             y += 14;
 
             g.DrawString($"Issued To: {_receiptData.GuestName}", bodyFont, Brushes.Black, left, y);
+            y += 20;
+            string printedCashier = !string.IsNullOrWhiteSpace(_receiptData.CashierName)
+                ? _receiptData.CashierName
+                : LoginForm.LoggedInFullName;
+            g.DrawString($"Cashier / Processed By: {(string.IsNullOrWhiteSpace(printedCashier) ? "Front Desk" : printedCashier)}", bodyFont, Brushes.Black, left, y);
             y += 20;
             g.DrawString($"Hotel: {_receiptData.HotelName}", bodyFont, Brushes.Black, left, y);
             y += 20;

@@ -1,4 +1,5 @@
-﻿CREATE PROCEDURE spGetAllUsersWithProfiles
+﻿-- 1. Sa spGetAllUsersWithProfiles.sql: I-join lang ang UserProfiles para makuha ang totoong FullName
+CREATE PROCEDURE spGetAllUsersWithProfiles
 AS
 BEGIN
     SET NOCOUNT ON;
@@ -13,41 +14,15 @@ BEGIN
         CAST(0 AS BIT) AS IsLocked,
         u.CreatedAt,
         u.CreatedAt AS UpdatedAt,
-        u.Username AS FullName,
+        ISNULL(up.FullName, u.Username) AS FullName,
         '' AS Email,
         '' AS PhoneNumber
-    FROM dbo.Users u;
+    FROM dbo.Users u
+    LEFT JOIN dbo.UserProfiles up ON u.UserID = up.UserID;
 END
 GO
 
-CREATE PROCEDURE [dbo].[spAddUserWithProfile]
-    @Username VARCHAR(50),
-    @PasswordHash VARCHAR(255),
-    @FullName VARCHAR(100),
-    @Role VARCHAR(20),
-    @IsLocked BIT
-AS
-BEGIN
-    SET NOCOUNT ON;
-    BEGIN TRANSACTION;
-    BEGIN TRY
-        INSERT INTO dbo.Users (Username, PasswordHash, Role, FailedAttempts, IsLocked, CreatedAt)
-        VALUES (@Username, @PasswordHash, @Role, 0, @IsLocked, GETDATE());
-
-        DECLARE @NewUserID INT = SCOPE_IDENTITY();
-
-        INSERT INTO dbo.UserProfiles (UserID, FullName, CreatedAt)
-        VALUES (@NewUserID, @FullName, GETDATE());
-
-        COMMIT TRANSACTION;
-    END TRY
-    BEGIN CATCH
-        ROLLBACK TRANSACTION;
-        THROW;
-    END CATCH
-END;
-GO
-
+-- 2. Sa spUpdateUserWithProfile.sql: Idagdag ang UPDATE/INSERT sa dbo.UserProfiles sa ibaba ng UPDATE dbo.Users
 CREATE PROCEDURE dbo.spUpdateUserWithProfile
     @UserID INT,
     @Username NVARCHAR(50),
@@ -82,14 +57,14 @@ BEGIN
                            ELSE PasswordHash 
                        END
     WHERE UserID = @UserID;
-END
-GO
 
-CREATE PROCEDURE [dbo].[spDeleteUser]
-    @UserID INT
-AS
-BEGIN
-    SET NOCOUNT ON;
-    DELETE FROM dbo.Users WHERE UserID = @UserID;
-END;
+    -- Idagdag ito para ma-save din ang FullName update:
+    IF @FullName IS NOT NULL AND LTRIM(RTRIM(@FullName)) <> ''
+    BEGIN
+        IF EXISTS (SELECT 1 FROM dbo.UserProfiles WHERE UserID = @UserID)
+            UPDATE dbo.UserProfiles SET FullName = @FullName WHERE UserID = @UserID;
+        ELSE
+            INSERT INTO dbo.UserProfiles (UserID, FullName, CreatedAt) VALUES (@UserID, @FullName, GETDATE());
+    END
+END
 GO

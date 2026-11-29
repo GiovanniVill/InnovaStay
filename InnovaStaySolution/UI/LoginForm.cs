@@ -12,6 +12,8 @@ namespace UI
 
         // Static property accessed by Program.cs
         public static string LoggedInRole { get; set; } = "FrontDesk";
+        public static int LoggedInUserID { get; set; } = 0;
+        public static string LoggedInFullName { get; set; } = string.Empty;
 
         public LoginForm()
         {
@@ -44,6 +46,8 @@ namespace UI
                     string.Equals(role, "FrontDesk", StringComparison.OrdinalIgnoreCase))
                 {
                     LoggedInRole = role;
+                    LoggedInUserID = result.UserID;
+                    LoggedInFullName = !string.IsNullOrWhiteSpace(result.FullName) ? result.FullName : username;
 
                     if (this.Modal)
                     {

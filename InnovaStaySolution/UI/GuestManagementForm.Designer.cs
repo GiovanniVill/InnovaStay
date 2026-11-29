@@ -28,10 +28,14 @@
         /// </summary>
         private void InitializeComponent()
         {
-            DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle5 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle6 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
             pnlLeftSidebar = new Panel();
+            dtpDOB = new DateTimePicker();
+            label2 = new Label();
+            label1 = new Label();
+            txtAge = new TextBox();
             btnDeleteGuest = new Button();
             btnViewGuest = new Button();
             btnEditGuest = new Button();
@@ -57,10 +61,6 @@
             txtSearch = new TextBox();
             lblSearch = new Label();
             lblDirectoryTitle = new Label();
-            txtAge = new TextBox();
-            label1 = new Label();
-            label2 = new Label();
-            dtpDOB = new DateTimePicker();
             pnlLeftSidebar.SuspendLayout();
             pnlRightContent.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvGuests).BeginInit();
@@ -97,9 +97,46 @@
             pnlLeftSidebar.Location = new Point(0, 0);
             pnlLeftSidebar.Name = "pnlLeftSidebar";
             pnlLeftSidebar.Padding = new Padding(18, 16, 18, 16);
-            pnlLeftSidebar.Size = new Size(340, 650);
+            pnlLeftSidebar.Size = new Size(340, 730);
             pnlLeftSidebar.TabIndex = 0;
             pnlLeftSidebar.Click += pnlLeftSidebar_Click;
+            // 
+            // dtpDOB
+            // 
+            dtpDOB.Location = new Point(110, 343);
+            dtpDOB.Name = "dtpDOB";
+            dtpDOB.Size = new Size(208, 29);
+            dtpDOB.TabIndex = 21;
+            // 
+            // label2
+            // 
+            label2.AutoSize = true;
+            label2.Font = new Font("Segoe UI", 8.8F, FontStyle.Bold);
+            label2.ForeColor = Color.FromArgb(60, 60, 50);
+            label2.Location = new Point(120, 325);
+            label2.Name = "label2";
+            label2.Size = new Size(104, 20);
+            label2.TabIndex = 20;
+            label2.Text = "Date of Birth:";
+            // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.Font = new Font("Segoe UI", 8.8F, FontStyle.Bold);
+            label1.ForeColor = Color.FromArgb(60, 60, 50);
+            label1.Location = new Point(21, 325);
+            label1.Name = "label1";
+            label1.Size = new Size(41, 20);
+            label1.TabIndex = 19;
+            label1.Text = "Age:";
+            // 
+            // txtAge
+            // 
+            txtAge.Location = new Point(18, 343);
+            txtAge.Name = "txtAge";
+            txtAge.PlaceholderText = "Age";
+            txtAge.Size = new Size(86, 29);
+            txtAge.TabIndex = 18;
             // 
             // btnDeleteGuest
             // 
@@ -172,7 +209,7 @@
             txtProvince.Location = new Point(222, 286);
             txtProvince.Name = "txtProvince";
             txtProvince.PlaceholderText = "Province";
-            txtProvince.Size = new Size(96, 23);
+            txtProvince.Size = new Size(96, 27);
             txtProvince.TabIndex = 13;
             // 
             // txtMunicipality
@@ -182,7 +219,7 @@
             txtMunicipality.Location = new Point(120, 286);
             txtMunicipality.Name = "txtMunicipality";
             txtMunicipality.PlaceholderText = "Municipality";
-            txtMunicipality.Size = new Size(96, 23);
+            txtMunicipality.Size = new Size(96, 27);
             txtMunicipality.TabIndex = 12;
             // 
             // txtBarangay
@@ -192,7 +229,7 @@
             txtBarangay.Location = new Point(18, 286);
             txtBarangay.Name = "txtBarangay";
             txtBarangay.PlaceholderText = "Barangay";
-            txtBarangay.Size = new Size(96, 23);
+            txtBarangay.Size = new Size(96, 27);
             txtBarangay.TabIndex = 11;
             // 
             // lblAddress
@@ -202,7 +239,7 @@
             lblAddress.ForeColor = Color.FromArgb(60, 60, 50);
             lblAddress.Location = new Point(18, 265);
             lblAddress.Name = "lblAddress";
-            lblAddress.Size = new Size(242, 15);
+            lblAddress.Size = new Size(312, 20);
             lblAddress.TabIndex = 10;
             lblAddress.Text = "Address (Barangay, Municipality, Province):";
             // 
@@ -213,7 +250,7 @@
             txtEmail.Location = new Point(18, 226);
             txtEmail.Name = "txtEmail";
             txtEmail.PlaceholderText = "guest@email.com";
-            txtEmail.Size = new Size(300, 24);
+            txtEmail.Size = new Size(300, 29);
             txtEmail.TabIndex = 9;
             // 
             // lblEmail
@@ -223,7 +260,7 @@
             lblEmail.ForeColor = Color.FromArgb(60, 60, 50);
             lblEmail.Location = new Point(18, 205);
             lblEmail.Name = "lblEmail";
-            lblEmail.Size = new Size(86, 15);
+            lblEmail.Size = new Size(112, 20);
             lblEmail.TabIndex = 8;
             lblEmail.Text = "Email Address:";
             // 
@@ -234,7 +271,7 @@
             txtContact.Location = new Point(18, 166);
             txtContact.Name = "txtContact";
             txtContact.PlaceholderText = "09XXXXXXXXX";
-            txtContact.Size = new Size(300, 24);
+            txtContact.Size = new Size(300, 29);
             txtContact.TabIndex = 7;
             // 
             // lblContact
@@ -244,7 +281,7 @@
             lblContact.ForeColor = Color.FromArgb(60, 60, 50);
             lblContact.Location = new Point(18, 145);
             lblContact.Name = "lblContact";
-            lblContact.Size = new Size(102, 15);
+            lblContact.Size = new Size(130, 20);
             lblContact.TabIndex = 6;
             lblContact.Text = "Contact Number:";
             // 
@@ -255,7 +292,7 @@
             txtMiddleName.Location = new Point(222, 106);
             txtMiddleName.Name = "txtMiddleName";
             txtMiddleName.PlaceholderText = "Middle Name";
-            txtMiddleName.Size = new Size(96, 23);
+            txtMiddleName.Size = new Size(96, 27);
             txtMiddleName.TabIndex = 5;
             // 
             // txtFirstName
@@ -265,7 +302,7 @@
             txtFirstName.Location = new Point(120, 106);
             txtFirstName.Name = "txtFirstName";
             txtFirstName.PlaceholderText = "First Name";
-            txtFirstName.Size = new Size(96, 23);
+            txtFirstName.Size = new Size(96, 27);
             txtFirstName.TabIndex = 4;
             // 
             // txtLastName
@@ -275,7 +312,7 @@
             txtLastName.Location = new Point(18, 106);
             txtLastName.Name = "txtLastName";
             txtLastName.PlaceholderText = "Last Name";
-            txtLastName.Size = new Size(96, 23);
+            txtLastName.Size = new Size(96, 27);
             txtLastName.TabIndex = 3;
             // 
             // lblFullName
@@ -285,7 +322,7 @@
             lblFullName.ForeColor = Color.FromArgb(60, 60, 50);
             lblFullName.Location = new Point(18, 85);
             lblFullName.Name = "lblFullName";
-            lblFullName.Size = new Size(172, 15);
+            lblFullName.Size = new Size(224, 20);
             lblFullName.TabIndex = 2;
             lblFullName.Text = "Full Name (Last, First, Middle):";
             // 
@@ -297,7 +334,7 @@
             txtGuestId.Location = new Point(18, 46);
             txtGuestId.Name = "txtGuestId";
             txtGuestId.ReadOnly = true;
-            txtGuestId.Size = new Size(300, 24);
+            txtGuestId.Size = new Size(300, 29);
             txtGuestId.TabIndex = 1;
             txtGuestId.Text = "(Auto-Generated)";
             // 
@@ -308,7 +345,7 @@
             lblGuestId.ForeColor = Color.FromArgb(60, 60, 50);
             lblGuestId.Location = new Point(18, 25);
             lblGuestId.Name = "lblGuestId";
-            lblGuestId.Size = new Size(133, 15);
+            lblGuestId.Size = new Size(170, 20);
             lblGuestId.TabIndex = 0;
             lblGuestId.Text = "Guest ID (Automated):";
             // 
@@ -320,7 +357,7 @@
             pnlRightContent.Dock = DockStyle.Fill;
             pnlRightContent.Location = new Point(340, 0);
             pnlRightContent.Name = "pnlRightContent";
-            pnlRightContent.Size = new Size(780, 650);
+            pnlRightContent.Size = new Size(1013, 730);
             pnlRightContent.TabIndex = 1;
             // 
             // dgvGuests
@@ -328,32 +365,32 @@
             dgvGuests.AllowUserToAddRows = false;
             dgvGuests.AllowUserToDeleteRows = false;
             dgvGuests.AllowUserToResizeRows = false;
-            dataGridViewCellStyle4.BackColor = Color.FromArgb(250, 250, 246);
-            dataGridViewCellStyle4.SelectionBackColor = Color.FromArgb(226, 222, 190);
-            dataGridViewCellStyle4.SelectionForeColor = Color.FromArgb(20, 26, 40);
-            dgvGuests.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle4;
+            dataGridViewCellStyle1.BackColor = Color.FromArgb(250, 250, 246);
+            dataGridViewCellStyle1.SelectionBackColor = Color.FromArgb(226, 222, 190);
+            dataGridViewCellStyle1.SelectionForeColor = Color.FromArgb(20, 26, 40);
+            dgvGuests.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
             dgvGuests.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvGuests.BackgroundColor = Color.White;
             dgvGuests.BorderStyle = BorderStyle.None;
             dgvGuests.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
             dgvGuests.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
-            dataGridViewCellStyle5.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle5.BackColor = Color.FromArgb(20, 26, 40);
-            dataGridViewCellStyle5.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-            dataGridViewCellStyle5.ForeColor = Color.White;
-            dataGridViewCellStyle5.SelectionBackColor = Color.FromArgb(20, 26, 40);
-            dataGridViewCellStyle5.SelectionForeColor = Color.White;
-            dataGridViewCellStyle5.WrapMode = DataGridViewTriState.True;
-            dgvGuests.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle5;
+            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.BackColor = Color.FromArgb(20, 26, 40);
+            dataGridViewCellStyle2.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            dataGridViewCellStyle2.ForeColor = Color.White;
+            dataGridViewCellStyle2.SelectionBackColor = Color.FromArgb(20, 26, 40);
+            dataGridViewCellStyle2.SelectionForeColor = Color.White;
+            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
+            dgvGuests.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             dgvGuests.ColumnHeadersHeight = 38;
-            dataGridViewCellStyle6.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle6.BackColor = SystemColors.Window;
-            dataGridViewCellStyle6.Font = new Font("Segoe UI", 9.5F);
-            dataGridViewCellStyle6.ForeColor = Color.FromArgb(40, 40, 40);
-            dataGridViewCellStyle6.SelectionBackColor = Color.FromArgb(226, 222, 190);
-            dataGridViewCellStyle6.SelectionForeColor = Color.FromArgb(20, 26, 40);
-            dataGridViewCellStyle6.WrapMode = DataGridViewTriState.False;
-            dgvGuests.DefaultCellStyle = dataGridViewCellStyle6;
+            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle3.BackColor = SystemColors.Window;
+            dataGridViewCellStyle3.Font = new Font("Segoe UI", 9.5F);
+            dataGridViewCellStyle3.ForeColor = Color.FromArgb(40, 40, 40);
+            dataGridViewCellStyle3.SelectionBackColor = Color.FromArgb(226, 222, 190);
+            dataGridViewCellStyle3.SelectionForeColor = Color.FromArgb(20, 26, 40);
+            dataGridViewCellStyle3.WrapMode = DataGridViewTriState.False;
+            dgvGuests.DefaultCellStyle = dataGridViewCellStyle3;
             dgvGuests.Dock = DockStyle.Fill;
             dgvGuests.EnableHeadersVisualStyles = false;
             dgvGuests.GridColor = Color.FromArgb(230, 233, 236);
@@ -362,9 +399,10 @@
             dgvGuests.Name = "dgvGuests";
             dgvGuests.ReadOnly = true;
             dgvGuests.RowHeadersVisible = false;
+            dgvGuests.RowHeadersWidth = 51;
             dgvGuests.RowTemplate.Height = 36;
             dgvGuests.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvGuests.Size = new Size(780, 604);
+            dgvGuests.Size = new Size(1013, 684);
             dgvGuests.TabIndex = 1;
             dgvGuests.CellClick += dgvGuests_CellClick;
             dgvGuests.MouseDown += dgvGuests_MouseDown;
@@ -379,7 +417,7 @@
             pnlHeaderBar.Dock = DockStyle.Top;
             pnlHeaderBar.Location = new Point(0, 0);
             pnlHeaderBar.Name = "pnlHeaderBar";
-            pnlHeaderBar.Size = new Size(780, 46);
+            pnlHeaderBar.Size = new Size(1013, 46);
             pnlHeaderBar.TabIndex = 0;
             // 
             // btnClearSearch
@@ -391,7 +429,7 @@
             btnClearSearch.FlatStyle = FlatStyle.Flat;
             btnClearSearch.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             btnClearSearch.ForeColor = Color.White;
-            btnClearSearch.Location = new Point(699, 10);
+            btnClearSearch.Location = new Point(932, 10);
             btnClearSearch.Name = "btnClearSearch";
             btnClearSearch.Size = new Size(65, 26);
             btnClearSearch.TabIndex = 3;
@@ -404,10 +442,10 @@
             txtSearch.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             txtSearch.BorderStyle = BorderStyle.FixedSingle;
             txtSearch.Font = new Font("Segoe UI", 9.5F);
-            txtSearch.Location = new Point(463, 10);
+            txtSearch.Location = new Point(696, 10);
             txtSearch.Name = "txtSearch";
             txtSearch.PlaceholderText = "Name, contact, address...";
-            txtSearch.Size = new Size(230, 24);
+            txtSearch.Size = new Size(230, 29);
             txtSearch.TabIndex = 2;
             txtSearch.TextChanged += txtSearch_TextChanged;
             // 
@@ -417,9 +455,9 @@
             lblSearch.AutoSize = true;
             lblSearch.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             lblSearch.ForeColor = Color.FromArgb(20, 26, 40);
-            lblSearch.Location = new Point(407, 14);
+            lblSearch.Location = new Point(640, 14);
             lblSearch.Name = "lblSearch";
-            lblSearch.Size = new Size(48, 15);
+            lblSearch.Size = new Size(59, 20);
             lblSearch.TabIndex = 1;
             lblSearch.Text = "Search:";
             // 
@@ -430,53 +468,16 @@
             lblDirectoryTitle.ForeColor = Color.FromArgb(20, 26, 40);
             lblDirectoryTitle.Location = new Point(16, 12);
             lblDirectoryTitle.Name = "lblDirectoryTitle";
-            lblDirectoryTitle.Size = new Size(159, 21);
+            lblDirectoryTitle.Size = new Size(201, 28);
             lblDirectoryTitle.TabIndex = 0;
             lblDirectoryTitle.Text = "Guest Directory List";
             // 
-            // txtAge
-            // 
-            txtAge.Location = new Point(18, 343);
-            txtAge.Name = "txtAge";
-            txtAge.PlaceholderText = "Age";
-            txtAge.Size = new Size(86, 24);
-            txtAge.TabIndex = 18;
-            // 
-            // label1
-            // 
-            label1.AutoSize = true;
-            label1.Font = new Font("Segoe UI", 8.8F, FontStyle.Bold);
-            label1.ForeColor = Color.FromArgb(60, 60, 50);
-            label1.Location = new Point(21, 325);
-            label1.Name = "label1";
-            label1.Size = new Size(32, 15);
-            label1.TabIndex = 19;
-            label1.Text = "Age:";
-            // 
-            // label2
-            // 
-            label2.AutoSize = true;
-            label2.Font = new Font("Segoe UI", 8.8F, FontStyle.Bold);
-            label2.ForeColor = Color.FromArgb(60, 60, 50);
-            label2.Location = new Point(120, 325);
-            label2.Name = "label2";
-            label2.Size = new Size(83, 15);
-            label2.TabIndex = 20;
-            label2.Text = "Date of Birth:";
-            // 
-            // dtpDOB
-            // 
-            dtpDOB.Location = new Point(110, 343);
-            dtpDOB.Name = "dtpDOB";
-            dtpDOB.Size = new Size(208, 24);
-            dtpDOB.TabIndex = 21;
-            // 
             // GuestManagementForm
             // 
-            AutoScaleDimensions = new SizeF(7F, 17F);
+            AutoScaleDimensions = new SizeF(9F, 21F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(238, 236, 203);
-            ClientSize = new Size(1120, 650);
+            ClientSize = new Size(1353, 730);
             Controls.Add(pnlRightContent);
             Controls.Add(pnlLeftSidebar);
             Font = new Font("Segoe UI", 9.5F);

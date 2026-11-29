@@ -129,6 +129,7 @@ namespace UI
                     var stay = new ReceiptData
                     {
                         GuestName = string.IsNullOrWhiteSpace(res.GuestName) ? $"Guest #{res.GuestId}" : res.GuestName,
+                        CashierName = LoginForm.LoggedInFullName,
                         BillingAddress = "Nasugbu, Batangas",
                         HotelName = "InnovaStay Hotel",
                         RoomType = roomLabel,
