@@ -25,8 +25,11 @@ namespace UI
         public CreateReservationForm()
         {
             InitializeComponent();
+
             _guestController = new GuestController();
+
             _roomController = new RoomController();
+
             _reservationController = new ReservationController();
 
             ApplyModernTheme();
@@ -35,15 +38,20 @@ namespace UI
         private void ApplyModernTheme()
         {
             this.BackColor = FormBg;
+
             this.Font = new Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point);
 
             // Container card centered within the panel
             var cardPanel = new Panel
             {
                 Name = "pnlCard",
+
                 BackColor = CardBg,
+
                 Size = new Size(620, 480),
+
                 Location = new Point((this.ClientSize.Width - 620) / 2, Math.Max(20, (this.ClientSize.Height - 480) / 2)),
+
                 Anchor = AnchorStyles.None
             };
 
@@ -166,18 +174,31 @@ namespace UI
 
             // Assemble controls into the card
             cardPanel.Controls.Add(lblTitle);
+
             cardPanel.Controls.Add(lblSubtitle);
+
             cardPanel.Controls.Add(label3);
+
             cardPanel.Controls.Add(cmbGuest);
+
             cardPanel.Controls.Add(label4);
+
             cardPanel.Controls.Add(cmbRoom);
+
             cardPanel.Controls.Add(label5);
+
             cardPanel.Controls.Add(dtpCheckIn);
+
             cardPanel.Controls.Add(label6);
+
             cardPanel.Controls.Add(dtpCheckOut);
+
             cardPanel.Controls.Add(label1);
+
             cardPanel.Controls.Add(lblTotalAmount);
+
             cardPanel.Controls.Add(btnCancel);
+
             cardPanel.Controls.Add(btnConfirmReservation);
 
             this.Controls.Clear();
@@ -187,7 +208,9 @@ namespace UI
             this.Resize += (s, e) =>
             {
                 cardPanel.Location = new Point(
+
                     Math.Max(20, (this.ClientSize.Width - cardPanel.Width) / 2),
+
                     Math.Max(20, (this.ClientSize.Height - cardPanel.Height) / 2)
                 );
             };
@@ -196,10 +219,13 @@ namespace UI
         private void CreateReservationForm_Load_1(object sender, EventArgs e)
         {
             dtpCheckIn.Value = DateTime.Today;
+
             dtpCheckOut.Value = DateTime.Today.AddDays(1);
 
             LoadGuests();
+
             LoadAvailableRooms();
+
             CalculateTotal();
         }
 
@@ -208,23 +234,30 @@ namespace UI
             try
             {
                 var guests = _guestController.GetAllGuests();
+
                 cmbGuest.DataSource = null;
+
                 cmbGuest.DataSource = guests;
 
                 if (typeof(GuestModel).GetProperty("FullName") != null)
+
                 {
                     cmbGuest.DisplayMember = "FullName";
                 }
+
                 else if (typeof(GuestModel).GetProperty("Name") != null)
+
                 {
                     cmbGuest.DisplayMember = "Name";
                 }
                 else if (typeof(GuestModel).GetProperty("FirstName") != null)
+
                 {
                     cmbGuest.DisplayMember = "FirstName";
                 }
 
                 cmbGuest.ValueMember = "GuestId";
+
                 cmbGuest.SelectedIndex = -1;
             }
             catch (Exception ex)
@@ -240,10 +273,15 @@ namespace UI
                 var availableRooms = _roomController.GetAvailableRoomsByDates(dtpCheckIn.Value.Date, dtpCheckOut.Value.Date);
 
                 cmbRoom.DataSource = null;
+
                 cmbRoom.DataSource = availableRooms;
+
                 cmbRoom.DisplayMember = "RoomNumber";
+
                 cmbRoom.ValueMember = "RoomId";
+
                 cmbRoom.SelectedIndex = -1;
+
                 _selectedRoomRate = 0m;
             }
             catch (Exception ex)
@@ -273,21 +311,25 @@ namespace UI
                 dtpCheckOut.Value = dtpCheckIn.Value.AddDays(1);
             }
             LoadAvailableRooms();
+
             CalculateTotal();
         }
 
         private void dtpCheckOut_ValueChanged(object? sender, EventArgs e)
         {
             LoadAvailableRooms();
+
             CalculateTotal();
         }
 
         private void CalculateTotal()
         {
             int nights = (dtpCheckOut.Value.Date - dtpCheckIn.Value.Date).Days;
+
             if (nights <= 0) nights = 1;
 
             decimal total = nights * _selectedRoomRate;
+
             lblTotalAmount.Text = $"PHP {total:N2}  ({nights} {(nights == 1 ? "night" : "nights")})";
         }
 
@@ -296,39 +338,51 @@ namespace UI
             if (cmbGuest.SelectedValue == null)
             {
                 MessageBox.Show("Please select a guest.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+
                 return;
             }
 
             if (cmbRoom.SelectedValue == null)
             {
                 MessageBox.Show("Please select an available room.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+
                 return;
             }
 
             int nights = (dtpCheckOut.Value.Date - dtpCheckIn.Value.Date).Days;
+
             if (nights <= 0)
             {
                 MessageBox.Show("Check-out date must be after check-in date.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+
                 return;
             }
 
             var reservation = new ReservationModel
             {
                 GuestId = Convert.ToInt32(cmbGuest.SelectedValue),
+
                 RoomId = Convert.ToInt32(cmbRoom.SelectedValue),
+
                 CheckInDate = dtpCheckIn.Value.Date,
+
                 CheckOutDate = dtpCheckOut.Value.Date,
+
                 TotalAmount = nights * _selectedRoomRate,
+
                 Status = "Confirmed"
             };
 
             var (success, message) = _reservationController.AddReservation(reservation);
+
             MessageBox.Show(message, success ? "Success" : "Error", MessageBoxButtons.OK,
+
                 success ? MessageBoxIcon.Information : MessageBoxIcon.Warning);
 
             if (success)
             {
                 this.DialogResult = DialogResult.OK;
+
                 this.Close();
             }
         }
