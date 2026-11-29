@@ -2,15 +2,8 @@
 {
     partial class RoomMaintenanceForm
     {
-        /// <summary>
-        /// Required designer variable.
-        /// </summary>
         private System.ComponentModel.IContainer components = null;
 
-        /// <summary>
-        /// Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
@@ -22,232 +15,403 @@
 
         #region Windows Form Designer generated code
 
-        /// <summary>
-        /// Required method for Designer support - do not modify
-        /// the contents of this method with the code editor.
-        /// </summary>
         private void InitializeComponent()
         {
-            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
-            label2 = new Label();
-            label3 = new Label();
-            label5 = new Label();
-            txtRoomRate = new TextBox();
+            pnlLeft = new Panel();
+            lblRoomType = new Label();
             cmbRoomType = new ComboBox();
-            cmbRate = new ComboBox();
+            lblRoomRate = new Label();
+            txtRoomRate = new TextBox();
+            lblBedType = new Label();
+            cmbBedType = new ComboBox();
+            lblBedCount = new Label();
+            nudBedCount = new NumericUpDown();
+            lblCapacity = new Label();
+            txtCapacity = new TextBox();
             btnAddRoom = new Button();
             btnEditRoom = new Button();
-            btnViewRoom = new Button();
-            backgroundWorker1 = new System.ComponentModel.BackgroundWorker();
-            pnlInputCard = new Panel();
-            pnlGridCard = new Panel();
+            pnlRight = new Panel();
+            pnlHeader = new Panel();
+            lblInventoryTitle = new Label();
+            lblSearch = new Label();
+            txtSearchRooms = new TextBox();
+            btnClearSearchRooms = new Button();
             dgvRooms = new DataGridView();
-            pnlInputCard.SuspendLayout();
-            pnlGridCard.SuspendLayout();
+            colOverview = new DataGridViewTextBoxColumn();
+            colInclusions = new DataGridViewTextBoxColumn();
+            colPrice = new DataGridViewTextBoxColumn();
+            System.Windows.Forms.DataGridViewCellStyle headerCellStyle = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle defaultCellStyle = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle altCellStyle = new System.Windows.Forms.DataGridViewCellStyle();
+            pnlLeft.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)nudBedCount).BeginInit();
+            pnlRight.SuspendLayout();
+            pnlHeader.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvRooms).BeginInit();
             SuspendLayout();
             // 
-            // label2
+            // pnlLeft
             // 
-            label2.AutoSize = true;
-            label2.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label2.ForeColor = Color.FromArgb(71, 85, 105);
-            label2.Location = new Point(12, 21);
-            label2.Name = "label2";
-            label2.Size = new Size(69, 15);
-            label2.TabIndex = 2;
-            label2.Text = "Room Type:";
+            pnlLeft.BackColor = Color.FromArgb(238, 236, 203);
+            pnlLeft.Controls.Add(lblRoomType);
+            pnlLeft.Controls.Add(cmbRoomType);
+            pnlLeft.Controls.Add(lblRoomRate);
+            pnlLeft.Controls.Add(txtRoomRate);
+            pnlLeft.Controls.Add(lblBedType);
+            pnlLeft.Controls.Add(cmbBedType);
+            pnlLeft.Controls.Add(lblBedCount);
+            pnlLeft.Controls.Add(nudBedCount);
+            pnlLeft.Controls.Add(lblCapacity);
+            pnlLeft.Controls.Add(txtCapacity);
+            pnlLeft.Controls.Add(btnAddRoom);
+            pnlLeft.Controls.Add(btnEditRoom);
+            pnlLeft.Dock = DockStyle.Left;
+            pnlLeft.Location = new Point(0, 0);
+            pnlLeft.Name = "pnlLeft";
+            pnlLeft.Size = new Size(300, 720);
+            pnlLeft.TabIndex = 0;
             // 
-            // label3
+            // lblRoomType
             // 
-            label3.AutoSize = true;
-            label3.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label3.ForeColor = Color.FromArgb(71, 85, 105);
-            label3.Location = new Point(13, 76);
-            label3.Name = "label3";
-            label3.Size = new Size(68, 15);
-            label3.TabIndex = 4;
-            label3.Text = "Room Rate:";
-            // 
-            // label5
-            // 
-            label5.AutoSize = true;
-            label5.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label5.ForeColor = Color.FromArgb(15, 23, 42);
-            label5.Location = new Point(15, 15);
-            label5.Name = "label5";
-            label5.Size = new Size(164, 21);
-            label5.TabIndex = 0;
-            label5.Text = "Room Inventory List";
-            // 
-            // txtRoomRate
-            // 
-            txtRoomRate.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            txtRoomRate.Location = new Point(12, 94);
-            txtRoomRate.Multiline = true;
-            txtRoomRate.Name = "txtRoomRate";
-            txtRoomRate.Size = new Size(303, 33);
-            txtRoomRate.TabIndex = 5;
+            lblRoomType.AutoSize = true;
+            lblRoomType.Font = new Font("Segoe UI", 9.5F, FontStyle.Regular);
+            lblRoomType.ForeColor = Color.FromArgb(40, 40, 40);
+            lblRoomType.Location = new Point(22, 26);
+            lblRoomType.Name = "lblRoomType";
+            lblRoomType.Size = new Size(73, 17);
+            lblRoomType.TabIndex = 0;
+            lblRoomType.Text = "Room Type:";
             // 
             // cmbRoomType
             // 
-            cmbRoomType.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            cmbRoomType.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbRoomType.FlatStyle = FlatStyle.Flat;
+            cmbRoomType.Font = new Font("Segoe UI", 10F);
             cmbRoomType.FormattingEnabled = true;
             cmbRoomType.Items.AddRange(new object[] { "Single", "Deluxe", "Suite" });
-            cmbRoomType.Location = new Point(12, 39);
+            cmbRoomType.Location = new Point(22, 48);
             cmbRoomType.Name = "cmbRoomType";
-            cmbRoomType.Size = new Size(303, 25);
-            cmbRoomType.TabIndex = 3;
+            cmbRoomType.Size = new Size(254, 25);
+            cmbRoomType.TabIndex = 1;
             // 
-            // cmbRate
+            // lblRoomRate
             // 
-            cmbRate.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            cmbRate.FormattingEnabled = true;
-            cmbRate.Items.AddRange(new object[] { "P1.500", "P2.500", "P3.500" });
-            cmbRate.Location = new Point(12, 119);
-            cmbRate.Name = "cmbRate";
-            cmbRate.Size = new Size(303, 25);
-            cmbRate.TabIndex = 4;
-            cmbRate.SelectedIndexChanged += cmbRate_SelectedIndexChanged;
+            lblRoomRate.AutoSize = true;
+            lblRoomRate.Font = new Font("Segoe UI", 9.5F, FontStyle.Regular);
+            lblRoomRate.ForeColor = Color.FromArgb(40, 40, 40);
+            lblRoomRate.Location = new Point(22, 88);
+            lblRoomRate.Name = "lblRoomRate";
+            lblRoomRate.Size = new Size(71, 17);
+            lblRoomRate.TabIndex = 2;
+            lblRoomRate.Text = "Room Rate:";
+            // 
+            // txtRoomRate
+            // 
+            txtRoomRate.BorderStyle = BorderStyle.FixedSingle;
+            txtRoomRate.Font = new Font("Segoe UI", 10F);
+            txtRoomRate.Location = new Point(22, 110);
+            txtRoomRate.Name = "txtRoomRate";
+            txtRoomRate.Size = new Size(254, 25);
+            txtRoomRate.TabIndex = 3;
+            txtRoomRate.Text = "2500.00";
+            // 
+            // lblBedType
+            // 
+            lblBedType.AutoSize = true;
+            lblBedType.Font = new Font("Segoe UI", 9.5F, FontStyle.Regular);
+            lblBedType.ForeColor = Color.FromArgb(40, 40, 40);
+            lblBedType.Location = new Point(22, 150);
+            lblBedType.Name = "lblBedType";
+            lblBedType.Size = new Size(61, 17);
+            lblBedType.TabIndex = 4;
+            lblBedType.Text = "Bed Type:";
+            // 
+            // cmbBedType
+            // 
+            cmbBedType.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbBedType.FlatStyle = FlatStyle.Flat;
+            cmbBedType.Font = new Font("Segoe UI", 10F);
+            cmbBedType.FormattingEnabled = true;
+            cmbBedType.Items.AddRange(new object[] { "Single Bed", "Queen Bed", "King Bed" });
+            cmbBedType.Location = new Point(22, 172);
+            cmbBedType.Name = "cmbBedType";
+            cmbBedType.Size = new Size(254, 25);
+            cmbBedType.TabIndex = 5;
+            // 
+            // lblBedCount
+            // 
+            lblBedCount.AutoSize = true;
+            lblBedCount.Font = new Font("Segoe UI", 9.5F, FontStyle.Regular);
+            lblBedCount.ForeColor = Color.FromArgb(40, 40, 40);
+            lblBedCount.Location = new Point(22, 212);
+            lblBedCount.Name = "lblBedCount";
+            lblBedCount.Size = new Size(88, 17);
+            lblBedCount.TabIndex = 6;
+            lblBedCount.Text = "Beds (Max 2):";
+            // 
+            // nudBedCount
+            // 
+            nudBedCount.BorderStyle = BorderStyle.FixedSingle;
+            nudBedCount.Font = new Font("Segoe UI", 10F);
+            nudBedCount.Location = new Point(22, 234);
+            nudBedCount.Maximum = new decimal(new int[] { 2, 0, 0, 0 });
+            nudBedCount.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
+            nudBedCount.Name = "nudBedCount";
+            nudBedCount.Size = new Size(118, 25);
+            nudBedCount.TabIndex = 7;
+            nudBedCount.Value = new decimal(new int[] { 1, 0, 0, 0 });
+            // 
+            // lblCapacity
+            // 
+            lblCapacity.AutoSize = true;
+            lblCapacity.Font = new Font("Segoe UI", 9.5F, FontStyle.Regular);
+            lblCapacity.ForeColor = Color.FromArgb(40, 40, 40);
+            lblCapacity.Location = new Point(154, 212);
+            lblCapacity.Name = "lblCapacity";
+            lblCapacity.Size = new Size(97, 17);
+            lblCapacity.TabIndex = 8;
+            lblCapacity.Text = "Guest Capacity:";
+            // 
+            // txtCapacity
+            // 
+            txtCapacity.BackColor = Color.FromArgb(245, 245, 240);
+            txtCapacity.BorderStyle = BorderStyle.FixedSingle;
+            txtCapacity.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            txtCapacity.Location = new Point(154, 234);
+            txtCapacity.Name = "txtCapacity";
+            txtCapacity.ReadOnly = true;
+            txtCapacity.Size = new Size(122, 25);
+            txtCapacity.TabIndex = 9;
+            txtCapacity.TabStop = false;
+            txtCapacity.Text = "1 Guest";
             // 
             // btnAddRoom
             // 
-            btnAddRoom.BackColor = Color.DarkKhaki;
+            btnAddRoom.BackColor = Color.FromArgb(184, 172, 102);
+            btnAddRoom.Cursor = Cursors.Hand;
+            btnAddRoom.FlatAppearance.BorderSize = 0;
+            btnAddRoom.FlatAppearance.MouseOverBackColor = Color.FromArgb(160, 150, 85);
             btnAddRoom.FlatStyle = FlatStyle.Flat;
-            btnAddRoom.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            btnAddRoom.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
             btnAddRoom.ForeColor = Color.White;
-            btnAddRoom.Location = new Point(12, 311);
+            btnAddRoom.Location = new Point(22, 290);
             btnAddRoom.Name = "btnAddRoom";
-            btnAddRoom.Size = new Size(126, 41);
-            btnAddRoom.TabIndex = 8;
+            btnAddRoom.Size = new Size(120, 38);
+            btnAddRoom.TabIndex = 10;
             btnAddRoom.Text = "Add Room";
             btnAddRoom.UseVisualStyleBackColor = false;
             btnAddRoom.Click += btnAddRoom_Click_1;
             // 
             // btnEditRoom
             // 
-            btnEditRoom.BackColor = Color.DarkKhaki;
+            btnEditRoom.BackColor = Color.FromArgb(184, 172, 102);
+            btnEditRoom.Cursor = Cursors.Hand;
+            btnEditRoom.FlatAppearance.BorderSize = 0;
+            btnEditRoom.FlatAppearance.MouseOverBackColor = Color.FromArgb(160, 150, 85);
             btnEditRoom.FlatStyle = FlatStyle.Flat;
-            btnEditRoom.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            btnEditRoom.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
             btnEditRoom.ForeColor = Color.White;
-            btnEditRoom.Location = new Point(187, 311);
+            btnEditRoom.Location = new Point(156, 290);
             btnEditRoom.Name = "btnEditRoom";
-            btnEditRoom.Size = new Size(128, 41);
-            btnEditRoom.TabIndex = 9;
+            btnEditRoom.Size = new Size(120, 38);
+            btnEditRoom.TabIndex = 11;
             btnEditRoom.Text = "Edit Room";
             btnEditRoom.UseVisualStyleBackColor = false;
             btnEditRoom.Click += btnEditRoom_Click_1;
             // 
-            // btnViewRoom
+            // pnlRight
             // 
-            btnViewRoom.BackColor = Color.DarkKhaki;
-            btnViewRoom.FlatStyle = FlatStyle.Flat;
-            btnViewRoom.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnViewRoom.ForeColor = Color.White;
-            btnViewRoom.Location = new Point(12, 382);
-            btnViewRoom.Name = "btnViewRoom";
-            btnViewRoom.Size = new Size(126, 41);
-            btnViewRoom.TabIndex = 10;
-            btnViewRoom.Text = "View Room";
-            btnViewRoom.UseVisualStyleBackColor = false;
-            btnViewRoom.Click += btnViewRoom_Click_1;
+            pnlRight.BackColor = Color.White;
+            pnlRight.Controls.Add(dgvRooms);
+            pnlRight.Controls.Add(pnlHeader);
+            pnlRight.Dock = DockStyle.Fill;
+            pnlRight.Location = new Point(300, 0);
+            pnlRight.Name = "pnlRight";
+            pnlRight.Size = new Size(920, 720);
+            pnlRight.TabIndex = 1;
             // 
-            // pnlInputCard
+            // pnlHeader
             // 
-            pnlInputCard.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            pnlInputCard.BackColor = Color.Beige;
-            pnlInputCard.BorderStyle = BorderStyle.FixedSingle;
-            pnlInputCard.Controls.Add(label2);
-            pnlInputCard.Controls.Add(cmbRoomType);
-            pnlInputCard.Controls.Add(label3);
-            pnlInputCard.Controls.Add(txtRoomRate);
-            pnlInputCard.Controls.Add(btnAddRoom);
-            pnlInputCard.Controls.Add(btnEditRoom);
-            pnlInputCard.Controls.Add(btnViewRoom);
-            pnlInputCard.Location = new Point(15, 15);
-            pnlInputCard.Name = "pnlInputCard";
-            pnlInputCard.Size = new Size(458, 818);
-            pnlInputCard.TabIndex = 12;
+            pnlHeader.BackColor = Color.FromArgb(195, 198, 202);
+            pnlHeader.Controls.Add(lblInventoryTitle);
+            pnlHeader.Controls.Add(lblSearch);
+            pnlHeader.Controls.Add(txtSearchRooms);
+            pnlHeader.Controls.Add(btnClearSearchRooms);
+            pnlHeader.Dock = DockStyle.Top;
+            pnlHeader.Location = new Point(0, 0);
+            pnlHeader.Name = "pnlHeader";
+            pnlHeader.Size = new Size(920, 44);
+            pnlHeader.TabIndex = 0;
             // 
-            // pnlGridCard
+            // lblInventoryTitle
             // 
-            pnlGridCard.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            pnlGridCard.BackColor = Color.Silver;
-            pnlGridCard.BorderStyle = BorderStyle.FixedSingle;
-            pnlGridCard.Controls.Add(dgvRooms);
-            pnlGridCard.Controls.Add(label5);
-            pnlGridCard.Location = new Point(360, 15);
-            pnlGridCard.Name = "pnlGridCard";
-            pnlGridCard.Size = new Size(756, 818);
-            pnlGridCard.TabIndex = 13;
+            lblInventoryTitle.AutoSize = true;
+            lblInventoryTitle.Font = new Font("Segoe UI", 11.5F, FontStyle.Bold);
+            lblInventoryTitle.ForeColor = Color.FromArgb(20, 26, 40);
+            lblInventoryTitle.Location = new Point(14, 11);
+            lblInventoryTitle.Name = "lblInventoryTitle";
+            lblInventoryTitle.Size = new Size(158, 20);
+            lblInventoryTitle.TabIndex = 0;
+            lblInventoryTitle.Text = "Room Inventory List";
+            // 
+            // lblSearch
+            // 
+            lblSearch.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            lblSearch.AutoSize = true;
+            lblSearch.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            lblSearch.ForeColor = Color.FromArgb(20, 26, 40);
+            lblSearch.Location = new Point(544, 13);
+            lblSearch.Name = "lblSearch";
+            lblSearch.Size = new Size(47, 15);
+            lblSearch.TabIndex = 1;
+            lblSearch.Text = "Search:";
+            // 
+            // txtSearchRooms
+            // 
+            txtSearchRooms.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            txtSearchRooms.BorderStyle = BorderStyle.FixedSingle;
+            txtSearchRooms.Font = new Font("Segoe UI", 9.5F);
+            txtSearchRooms.Location = new Point(602, 9);
+            txtSearchRooms.Name = "txtSearchRooms";
+            txtSearchRooms.PlaceholderText = "Room #, type, status...";
+            txtSearchRooms.Size = new Size(230, 24);
+            txtSearchRooms.TabIndex = 2;
+            // 
+            // btnClearSearchRooms
+            // 
+            btnClearSearchRooms.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnClearSearchRooms.BackColor = Color.FromArgb(184, 172, 102);
+            btnClearSearchRooms.Cursor = Cursors.Hand;
+            btnClearSearchRooms.FlatAppearance.BorderSize = 0;
+            btnClearSearchRooms.FlatAppearance.MouseOverBackColor = Color.FromArgb(160, 150, 85);
+            btnClearSearchRooms.FlatStyle = FlatStyle.Flat;
+            btnClearSearchRooms.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            btnClearSearchRooms.ForeColor = Color.White;
+            btnClearSearchRooms.Location = new Point(840, 9);
+            btnClearSearchRooms.Name = "btnClearSearchRooms";
+            btnClearSearchRooms.Size = new Size(65, 26);
+            btnClearSearchRooms.TabIndex = 3;
+            btnClearSearchRooms.Text = "Clear";
+            btnClearSearchRooms.UseVisualStyleBackColor = false;
             // 
             // dgvRooms
             // 
-            dgvRooms.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            dgvRooms.AllowUserToAddRows = false;
+            dgvRooms.AllowUserToDeleteRows = false;
+            dgvRooms.AllowUserToResizeColumns = false;
+            dgvRooms.AllowUserToResizeRows = false;
+            altCellStyle.BackColor = Color.FromArgb(250, 250, 246);
+            altCellStyle.SelectionBackColor = Color.FromArgb(238, 236, 203);
+            altCellStyle.SelectionForeColor = Color.FromArgb(20, 26, 40);
+            dgvRooms.AlternatingRowsDefaultCellStyle = altCellStyle;
+            dgvRooms.AutoGenerateColumns = false;
             dgvRooms.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            dgvRooms.BackgroundColor = Color.White;
+            dgvRooms.BackgroundColor = Color.FromArgb(245, 246, 248);
             dgvRooms.BorderStyle = BorderStyle.None;
-            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle1.BackColor = Color.FromArgb(241, 245, 249);
-            dataGridViewCellStyle1.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            dataGridViewCellStyle1.ForeColor = Color.FromArgb(51, 65, 85);
-            dataGridViewCellStyle1.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
-            dgvRooms.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
+            dgvRooms.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
+            dgvRooms.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
+            headerCellStyle.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            headerCellStyle.BackColor = Color.FromArgb(20, 26, 40);
+            headerCellStyle.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            headerCellStyle.ForeColor = Color.White;
+            headerCellStyle.SelectionBackColor = Color.FromArgb(20, 26, 40);
+            headerCellStyle.SelectionForeColor = Color.White;
+            headerCellStyle.WrapMode = DataGridViewTriState.True;
+            dgvRooms.ColumnHeadersDefaultCellStyle = headerCellStyle;
             dgvRooms.ColumnHeadersHeight = 38;
-            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle2.BackColor = SystemColors.Window;
-            dataGridViewCellStyle2.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            dataGridViewCellStyle2.ForeColor = SystemColors.ControlText;
-            dataGridViewCellStyle2.SelectionBackColor = Color.FromArgb(224, 231, 255);
-            dataGridViewCellStyle2.SelectionForeColor = Color.FromArgb(15, 23, 42);
-            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.False;
-            dgvRooms.DefaultCellStyle = dataGridViewCellStyle2;
+            dgvRooms.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            dgvRooms.Columns.AddRange(new DataGridViewColumn[] { colOverview, colInclusions, colPrice });
+            defaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            defaultCellStyle.BackColor = Color.White;
+            defaultCellStyle.Font = new Font("Segoe UI", 9.5F);
+            defaultCellStyle.ForeColor = Color.FromArgb(40, 40, 40);
+            defaultCellStyle.SelectionBackColor = Color.FromArgb(238, 236, 203);
+            defaultCellStyle.SelectionForeColor = Color.FromArgb(20, 26, 40);
+            defaultCellStyle.WrapMode = DataGridViewTriState.False;
+            dgvRooms.DefaultCellStyle = defaultCellStyle;
+            dgvRooms.Dock = DockStyle.Fill;
             dgvRooms.EnableHeadersVisualStyles = false;
-            dgvRooms.Location = new Point(3, 61);
+            dgvRooms.GridColor = Color.FromArgb(222, 226, 232);
+            dgvRooms.Location = new Point(0, 44);
+            dgvRooms.MultiSelect = false;
             dgvRooms.Name = "dgvRooms";
-            dgvRooms.RowHeadersWidth = 51;
-            dgvRooms.RowTemplate.Height = 30;
-            dgvRooms.Size = new Size(748, 592);
+            dgvRooms.ReadOnly = true;
+            dgvRooms.RowHeadersVisible = false;
+            dgvRooms.RowTemplate.Height = 185;
+            dgvRooms.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgvRooms.Size = new Size(920, 676);
             dgvRooms.TabIndex = 1;
+            // 
+            // colOverview
+            // 
+            colOverview.FillWeight = 44F;
+            colOverview.HeaderText = "Room Type & Facilities";
+            colOverview.Name = "colOverview";
+            colOverview.ReadOnly = true;
+            colOverview.SortMode = DataGridViewColumnSortMode.NotSortable;
+            // 
+            // colInclusions
+            // 
+            colInclusions.FillWeight = 37F;
+            colInclusions.HeaderText = "Recommended Configuration & Inclusions";
+            colInclusions.Name = "colInclusions";
+            colInclusions.ReadOnly = true;
+            colInclusions.SortMode = DataGridViewColumnSortMode.NotSortable;
+            // 
+            // colPrice
+            // 
+            colPrice.FillWeight = 19F;
+            colPrice.HeaderText = "Price per Night";
+            colPrice.Name = "colPrice";
+            colPrice.ReadOnly = true;
+            colPrice.SortMode = DataGridViewColumnSortMode.NotSortable;
             // 
             // RoomMaintenanceForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackColor = Color.White;
-            ClientSize = new Size(1128, 858);
-            Controls.Add(pnlGridCard);
-            Controls.Add(pnlInputCard);
-            Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            BackColor = Color.FromArgb(238, 236, 203);
+            ClientSize = new Size(1220, 720);
+            Controls.Add(pnlRight);
+            Controls.Add(pnlLeft);
             FormBorderStyle = FormBorderStyle.None;
-            MinimizeBox = false;
             Name = "RoomMaintenanceForm";
-            Text = "Admin - Room Maintenance";
+            Text = "RoomMaintenanceForm";
             Load += DesignRoomMaintenanceForm_Load_1;
-            pnlInputCard.ResumeLayout(false);
-            pnlInputCard.PerformLayout();
-            pnlGridCard.ResumeLayout(false);
-            pnlGridCard.PerformLayout();
+            pnlLeft.ResumeLayout(false);
+            pnlLeft.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)nudBedCount).EndInit();
+            pnlRight.ResumeLayout(false);
+            pnlHeader.ResumeLayout(false);
+            pnlHeader.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)dgvRooms).EndInit();
             ResumeLayout(false);
         }
 
         #endregion
-        private Label label2;
+
+        private Panel pnlLeft;
+        private Label lblRoomType;
+        private ComboBox cmbRoomType;
+        private Label lblRoomRate;
         private TextBox txtRoomRate;
-        private Label label3;
-        private Label label5;
+        private Label lblBedType;
+        private ComboBox cmbBedType;
+        private Label lblBedCount;
+        private NumericUpDown nudBedCount;
+        private Label lblCapacity;
+        private TextBox txtCapacity;
         private Button btnAddRoom;
         private Button btnEditRoom;
-        private Button btnViewRoom;
-        private System.ComponentModel.BackgroundWorker backgroundWorker1;
-        private Panel pnlInputCard;
-        private Panel pnlGridCard;
+        private Panel pnlRight;
+        private Panel pnlHeader;
+        private Label lblInventoryTitle;
+        private Label lblSearch;
+        private TextBox txtSearchRooms;
+        private Button btnClearSearchRooms;
         private DataGridView dgvRooms;
-        private ComboBox cmbRoomType;
-        private ComboBox cmbRate;
+        private DataGridViewTextBoxColumn colOverview;
+        private DataGridViewTextBoxColumn colInclusions;
+        private DataGridViewTextBoxColumn colPrice;
     }
 }

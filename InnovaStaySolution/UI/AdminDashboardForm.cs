@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
 using BusinessLogic.Controller;
@@ -65,9 +64,6 @@ namespace UI
 
                 int totalRooms = rooms.Count;
                 int availableRooms = rooms.Count(r => string.Equals(r.Status, "Available", StringComparison.OrdinalIgnoreCase));
-                int reservedRooms = rooms.Count(r => string.Equals(r.Status, "Reserved", StringComparison.OrdinalIgnoreCase)
-                                                  || string.Equals(r.Status, "Occupied", StringComparison.OrdinalIgnoreCase));
-                decimal totalRevenue = rooms.Sum(r => r.PricePerNight);
 
                 int singleCount = rooms.Count(r => r.RoomType != null && r.RoomType.IndexOf("Single", StringComparison.OrdinalIgnoreCase) >= 0);
                 int deluxeCount = rooms.Count(r => r.RoomType != null && r.RoomType.IndexOf("Deluxe", StringComparison.OrdinalIgnoreCase) >= 0);
@@ -81,40 +77,12 @@ namespace UI
                 var allControls = GetAllControls(this).ToList();
                 var allLabels = allControls.OfType<Label>().ToList();
 
-                // 3. Update the 3 Top Metric Cards by Card Headers
+                // 3. Update the Remaining 2 Top Metric Cards
                 UpdateCardMetrics(allLabels, "Total Rooms", $"{totalRooms} Rooms", $"{availableRooms} Available");
                 UpdateCardMetrics(allLabels, "Total Users", $"{totalUsers} Registered", $"{activeUsers} Active Accounts");
-                UpdateCardMetrics(allLabels, "Revenue", $"PHP {totalRevenue:N2}", $"{reservedRooms} Booked / Reserved");
 
                 // 4. Update "Room Quick Breakdown" Card
                 UpdateRoomBreakdown(allLabels, singleCount, deluxeCount, suiteCount);
-
-                // 5. Bind User / Staff Accounts Table
-                var userGrid = allControls.OfType<DataGridView>().FirstOrDefault();
-                if (userGrid != null)
-                {
-                    if (userGrid.Columns.Count >= 4)
-                    {
-                        userGrid.Rows.Clear();
-                        foreach (var u in users)
-                        {
-                            string status = u.IsLocked ? "Locked" : "Active";
-                            userGrid.Rows.Add(u.UserID, u.Username, u.Role, status, u.CreatedAt.ToString("g"));
-                        }
-                    }
-                    else
-                    {
-                        userGrid.AutoGenerateColumns = true;
-                        userGrid.DataSource = users.Select(u => new
-                        {
-                            UserID = u.UserID,
-                            Username = u.Username,
-                            Role = u.Role,
-                            Status = u.IsLocked ? "Locked" : "Active",
-                            CreatedAt = u.CreatedAt.ToString("g")
-                        }).ToList();
-                    }
-                }
             }
             catch (Exception ex)
             {

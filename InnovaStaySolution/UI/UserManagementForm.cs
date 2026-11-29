@@ -80,18 +80,11 @@ namespace UI
             }
 
             // 2. Input Fields
-            TextBoxBase[] textboxes = { txtUserId, txtUsername, txtPassword };
+            TextBoxBase[] textboxes = { txtUsername, txtPassword };
             foreach (var tb in textboxes.Where(t => t != null))
             {
                 tb.Font = new Font("Segoe UI", 10F);
                 tb.BorderStyle = BorderStyle.FixedSingle;
-            }
-
-            if (txtUserId != null)
-            {
-                txtUserId.ReadOnly = true;
-                txtUserId.UseSystemPasswordChar = false;
-                txtUserId.BackColor = Color.FromArgb(245, 245, 240);
             }
 
             if (txtPassword != null)
@@ -274,6 +267,9 @@ namespace UI
         {
             if (dgvUsers == null || dgvUsers.Columns.Count == 0) return;
 
+            if (dgvUsers.Columns.Contains("UserID"))
+                dgvUsers.Columns["UserID"].Visible = false;
+
             if (dgvUsers.Columns.Contains("FullName"))
                 dgvUsers.Columns["FullName"].Visible = false;
 
@@ -305,7 +301,6 @@ namespace UI
         private void ResetForm()
         {
             _selectedUserId = 0;
-            if (txtUserId != null) txtUserId.Text = "(Auto)";
             if (txtUsername != null) txtUsername.Clear();
             if (txtPassword != null) txtPassword.Clear();
             if (cmbRole != null && cmbRole.Items.Count > 1) cmbRole.SelectedIndex = 1;
@@ -331,15 +326,15 @@ namespace UI
             if (e.RowIndex < 0 || dgvUsers == null) return;
 
             var row = dgvUsers.Rows[e.RowIndex];
-            _selectedUserId = Convert.ToInt32(row.Cells["UserID"].Value);
+            var selectedUser = row.DataBoundItem as UserModel;
+            _selectedUserId = selectedUser?.UserID ?? Convert.ToInt32(row.Cells["UserID"].Value);
 
-            if (txtUserId != null) txtUserId.Text = _selectedUserId.ToString();
-            if (txtUsername != null) txtUsername.Text = row.Cells["Username"]?.Value?.ToString() ?? "";
+            if (txtUsername != null) txtUsername.Text = selectedUser?.Username ?? row.Cells["Username"]?.Value?.ToString() ?? "";
             if (txtPassword != null) txtPassword.Text = "";
 
             if (cmbRole != null)
             {
-                string r = row.Cells["Role"]?.Value?.ToString() ?? "";
+                string r = selectedUser?.Role ?? row.Cells["Role"]?.Value?.ToString() ?? "";
                 cmbRole.SelectedItem = r.Replace(" ", "");
             }
 

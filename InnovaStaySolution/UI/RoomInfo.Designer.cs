@@ -2,15 +2,8 @@
 {
     partial class RoomInfo
     {
-        /// <summary>
-        /// Required designer variable.
-        /// </summary>
         private System.ComponentModel.IContainer components = null;
 
-        /// <summary>
-        /// Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
@@ -22,282 +15,327 @@
 
         #region Windows Form Designer generated code
 
-        /// <summary>
-        /// Required method for Designer support - do not modify
-        /// the contents of this method with the code editor.
-        /// </summary>
         private void InitializeComponent()
         {
-            lblRoomStatus = new Label();
-            lblRoomRate = new Label();
-            lblRoomType = new Label();
-            lblRoomNumber = new Label();
-            label4 = new Label();
-            label3 = new Label();
-            label2 = new Label();
-            label1 = new Label();
-            label5 = new Label();
-            lblRoomNo = new Label();
-            lblType = new Label();
-            lblRate = new Label();
-            lblStatus = new Label();
-            label9 = new Label();
-            lblBedCount = new Label();
-            label6 = new Label();
-            lblRoomSize = new Label();
-            label7 = new Label();
-            lblRoomCapacity = new Label();
+            pnlBanner = new Panel();
+            pbRoomPhoto = new PictureBox();
+            pnlHeaderBar = new Panel();
+            lblRoomTitle = new Label();
+            lblStatusBadge = new Label();
+            lblPriceTag = new Label();
+            pnlDetails = new Panel();
+            lblOverviewHeading = new Label();
+            lblRoomNumberVal = new Label();
+            lblRoomTypeVal = new Label();
+            lblRoomSizeVal = new Label();
+            lblBedConfigVal = new Label();
+            lblCapacityVal = new Label();
+            lblViewPolicyVal = new Label();
+            lblDescriptionHeading = new Label();
+            lblDescriptionVal = new Label();
+            lblAmenitiesHeading = new Label();
+            flpAmenities = new FlowLayoutPanel();
+            lblInclusionsHeading = new Label();
+            lblInclusionsVal = new Label();
+            btnClose = new Button();
+            pnlBanner.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pbRoomPhoto).BeginInit();
+            pnlHeaderBar.SuspendLayout();
+            pnlDetails.SuspendLayout();
             SuspendLayout();
             // 
-            // lblRoomStatus
+            // pnlBanner
             // 
-            lblRoomStatus.AutoSize = true;
-            lblRoomStatus.Location = new Point(122, 291);
-            lblRoomStatus.Name = "lblRoomStatus";
-            lblRoomStatus.Size = new Size(19, 15);
-            lblRoomStatus.TabIndex = 15;
-            lblRoomStatus.Text = "ㅤ";
+            pnlBanner.BackColor = Color.FromArgb(20, 26, 40);
+            pnlBanner.Controls.Add(pbRoomPhoto);
+            pnlBanner.Dock = DockStyle.Top;
+            pnlBanner.Location = new Point(0, 0);
+            pnlBanner.Name = "pnlBanner";
+            pnlBanner.Size = new Size(760, 230);
+            pnlBanner.TabIndex = 0;
             // 
-            // lblRoomRate
+            // pbRoomPhoto
             // 
-            lblRoomRate.AutoSize = true;
-            lblRoomRate.Location = new Point(109, 217);
-            lblRoomRate.Name = "lblRoomRate";
-            lblRoomRate.Size = new Size(19, 15);
-            lblRoomRate.TabIndex = 14;
-            lblRoomRate.Text = "ㅤ";
+            pbRoomPhoto.BackColor = Color.FromArgb(20, 26, 40);
+            pbRoomPhoto.Dock = DockStyle.Fill;
+            pbRoomPhoto.Location = new Point(0, 0);
+            pbRoomPhoto.Name = "pbRoomPhoto";
+            pbRoomPhoto.Size = new Size(760, 230);
+            pbRoomPhoto.SizeMode = PictureBoxSizeMode.Zoom;
+            pbRoomPhoto.TabIndex = 0;
+            pbRoomPhoto.TabStop = false;
             // 
-            // lblRoomType
+            // pnlHeaderBar
             // 
-            lblRoomType.AutoSize = true;
-            lblRoomType.Location = new Point(112, 143);
-            lblRoomType.Name = "lblRoomType";
-            lblRoomType.Size = new Size(19, 15);
-            lblRoomType.TabIndex = 13;
-            lblRoomType.Text = "ㅤ";
+            pnlHeaderBar.BackColor = Color.FromArgb(238, 236, 203);
+            pnlHeaderBar.Controls.Add(lblRoomTitle);
+            pnlHeaderBar.Controls.Add(lblStatusBadge);
+            pnlHeaderBar.Controls.Add(lblPriceTag);
+            pnlHeaderBar.Dock = DockStyle.Top;
+            pnlHeaderBar.Location = new Point(0, 230);
+            pnlHeaderBar.Name = "pnlHeaderBar";
+            pnlHeaderBar.Size = new Size(760, 58);
+            pnlHeaderBar.TabIndex = 1;
             // 
-            // lblRoomNumber
+            // lblRoomTitle
             // 
-            lblRoomNumber.AutoSize = true;
-            lblRoomNumber.Location = new Point(134, 71);
-            lblRoomNumber.Name = "lblRoomNumber";
-            lblRoomNumber.Size = new Size(19, 15);
-            lblRoomNumber.TabIndex = 12;
-            lblRoomNumber.Text = "ㅤ";
+            lblRoomTitle.AutoSize = true;
+            lblRoomTitle.Font = new Font("Segoe UI", 14.5F, FontStyle.Bold);
+            lblRoomTitle.ForeColor = Color.FromArgb(20, 26, 40);
+            lblRoomTitle.Location = new Point(22, 15);
+            lblRoomTitle.Name = "lblRoomTitle";
+            lblRoomTitle.Size = new Size(218, 28);
+            lblRoomTitle.TabIndex = 0;
+            lblRoomTitle.Text = "Single Room  •  #101";
             // 
-            // label4
+            // lblStatusBadge
             // 
-            label4.AutoSize = true;
-            label4.BackColor = Color.Transparent;
-            label4.Font = new Font("Sitka Heading", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label4.Location = new Point(11, 217);
-            label4.Name = "label4";
-            label4.Size = new Size(104, 23);
-            label4.TabIndex = 11;
-            label4.Text = "Room Status:";
+            lblStatusBadge.AutoSize = true;
+            lblStatusBadge.BackColor = Color.FromArgb(228, 246, 236);
+            lblStatusBadge.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            lblStatusBadge.ForeColor = Color.FromArgb(0, 128, 85);
+            lblStatusBadge.Location = new Point(260, 20);
+            lblStatusBadge.Name = "lblStatusBadge";
+            lblStatusBadge.Padding = new Padding(8, 3, 8, 3);
+            lblStatusBadge.Size = new Size(72, 21);
+            lblStatusBadge.TabIndex = 1;
+            lblStatusBadge.Text = "Available";
             // 
-            // label3
+            // lblPriceTag
             // 
-            label3.AutoSize = true;
-            label3.Font = new Font("Sitka Heading", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label3.Location = new Point(12, 179);
-            label3.Name = "label3";
-            label3.Size = new Size(91, 23);
-            label3.TabIndex = 10;
-            label3.Text = "Room Rate:";
+            lblPriceTag.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            lblPriceTag.AutoSize = true;
+            lblPriceTag.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
+            lblPriceTag.ForeColor = Color.FromArgb(20, 26, 40);
+            lblPriceTag.Location = new Point(552, 16);
+            lblPriceTag.Name = "lblPriceTag";
+            lblPriceTag.Size = new Size(184, 25);
+            lblPriceTag.TabIndex = 2;
+            lblPriceTag.Text = "PHP 2,500.00 / night";
             // 
-            // label2
+            // pnlDetails
             // 
-            label2.AutoSize = true;
-            label2.Font = new Font("Sitka Heading", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label2.Location = new Point(12, 104);
-            label2.Name = "label2";
-            label2.Size = new Size(94, 23);
-            label2.TabIndex = 9;
-            label2.Text = "Room Type:";
+            pnlDetails.BackColor = Color.White;
+            pnlDetails.Controls.Add(lblOverviewHeading);
+            pnlDetails.Controls.Add(lblRoomNumberVal);
+            pnlDetails.Controls.Add(lblRoomTypeVal);
+            pnlDetails.Controls.Add(lblRoomSizeVal);
+            pnlDetails.Controls.Add(lblBedConfigVal);
+            pnlDetails.Controls.Add(lblCapacityVal);
+            pnlDetails.Controls.Add(lblViewPolicyVal);
+            pnlDetails.Controls.Add(lblDescriptionHeading);
+            pnlDetails.Controls.Add(lblDescriptionVal);
+            pnlDetails.Controls.Add(lblAmenitiesHeading);
+            pnlDetails.Controls.Add(flpAmenities);
+            pnlDetails.Controls.Add(lblInclusionsHeading);
+            pnlDetails.Controls.Add(lblInclusionsVal);
+            pnlDetails.Controls.Add(btnClose);
+            pnlDetails.Dock = DockStyle.Fill;
+            pnlDetails.Location = new Point(0, 288);
+            pnlDetails.Name = "pnlDetails";
+            pnlDetails.Size = new Size(760, 392);
+            pnlDetails.TabIndex = 2;
             // 
-            // label1
+            // lblOverviewHeading
             // 
-            label1.AutoSize = true;
-            label1.BackColor = Color.Transparent;
-            label1.Font = new Font("Sitka Heading", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label1.Location = new Point(11, 65);
-            label1.Name = "label1";
-            label1.Size = new Size(117, 23);
-            label1.TabIndex = 8;
-            label1.Text = "Room Number:";
+            lblOverviewHeading.AutoSize = true;
+            lblOverviewHeading.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
+            lblOverviewHeading.ForeColor = Color.FromArgb(20, 26, 40);
+            lblOverviewHeading.Location = new Point(24, 14);
+            lblOverviewHeading.Name = "lblOverviewHeading";
+            lblOverviewHeading.Size = new Size(161, 19);
+            lblOverviewHeading.TabIndex = 0;
+            lblOverviewHeading.Text = "Room Specifications";
             // 
-            // label5
+            // lblRoomNumberVal
             // 
-            label5.AutoSize = true;
-            label5.BackColor = Color.Transparent;
-            label5.Font = new Font("Sitka Heading", 18F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label5.Location = new Point(67, 9);
-            label5.Name = "label5";
-            label5.Size = new Size(213, 35);
-            label5.TabIndex = 16;
-            label5.Text = "Room Information";
+            lblRoomNumberVal.AutoSize = true;
+            lblRoomNumberVal.Font = new Font("Segoe UI", 9.5F, FontStyle.Regular);
+            lblRoomNumberVal.ForeColor = Color.FromArgb(45, 50, 60);
+            lblRoomNumberVal.Location = new Point(24, 40);
+            lblRoomNumberVal.Name = "lblRoomNumberVal";
+            lblRoomNumberVal.Size = new Size(140, 17);
+            lblRoomNumberVal.TabIndex = 1;
+            lblRoomNumberVal.Text = "Room Number: #101";
             // 
-            // lblRoomNo
+            // lblRoomTypeVal
             // 
-            lblRoomNo.AutoSize = true;
-            lblRoomNo.BackColor = Color.Transparent;
-            lblRoomNo.Font = new Font("Sitka Heading", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblRoomNo.Location = new Point(263, 65);
-            lblRoomNo.Name = "lblRoomNo";
-            lblRoomNo.Size = new Size(34, 23);
-            lblRoomNo.TabIndex = 17;
-            lblRoomNo.Text = "----";
+            lblRoomTypeVal.AutoSize = true;
+            lblRoomTypeVal.Font = new Font("Segoe UI", 9.5F, FontStyle.Regular);
+            lblRoomTypeVal.ForeColor = Color.FromArgb(45, 50, 60);
+            lblRoomTypeVal.Location = new Point(275, 40);
+            lblRoomTypeVal.Name = "lblRoomTypeVal";
+            lblRoomTypeVal.Size = new Size(125, 17);
+            lblRoomTypeVal.TabIndex = 2;
+            lblRoomTypeVal.Text = "Category: Single";
             // 
-            // lblType
+            // lblRoomSizeVal
             // 
-            lblType.AutoSize = true;
-            lblType.Font = new Font("Sitka Heading", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblType.Location = new Point(263, 104);
-            lblType.Name = "lblType";
-            lblType.Size = new Size(34, 23);
-            lblType.TabIndex = 18;
-            lblType.Text = "----";
+            lblRoomSizeVal.AutoSize = true;
+            lblRoomSizeVal.Font = new Font("Segoe UI", 9.5F, FontStyle.Regular);
+            lblRoomSizeVal.ForeColor = Color.FromArgb(45, 50, 60);
+            lblRoomSizeVal.Location = new Point(515, 40);
+            lblRoomSizeVal.Name = "lblRoomSizeVal";
+            lblRoomSizeVal.Size = new Size(122, 17);
+            lblRoomSizeVal.TabIndex = 3;
+            lblRoomSizeVal.Text = "Floor Area: 22 m²";
             // 
-            // lblRate
+            // lblBedConfigVal
             // 
-            lblRate.AutoSize = true;
-            lblRate.Font = new Font("Sitka Heading", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblRate.Location = new Point(263, 179);
-            lblRate.Name = "lblRate";
-            lblRate.Size = new Size(34, 23);
-            lblRate.TabIndex = 19;
-            lblRate.Text = "----";
+            lblBedConfigVal.AutoSize = true;
+            lblBedConfigVal.Font = new Font("Segoe UI", 9.5F, FontStyle.Regular);
+            lblBedConfigVal.ForeColor = Color.FromArgb(45, 50, 60);
+            lblBedConfigVal.Location = new Point(24, 65);
+            lblBedConfigVal.Name = "lblBedConfigVal";
+            lblBedConfigVal.Size = new Size(165, 17);
+            lblBedConfigVal.TabIndex = 4;
+            lblBedConfigVal.Text = "Bed Setup: 1 Single Bed";
             // 
-            // lblStatus
+            // lblCapacityVal
             // 
-            lblStatus.AutoSize = true;
-            lblStatus.BackColor = Color.Transparent;
-            lblStatus.Font = new Font("Sitka Heading", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblStatus.Location = new Point(263, 217);
-            lblStatus.Name = "lblStatus";
-            lblStatus.Size = new Size(34, 23);
-            lblStatus.TabIndex = 20;
-            lblStatus.Text = "----";
+            lblCapacityVal.AutoSize = true;
+            lblCapacityVal.Font = new Font("Segoe UI", 9.5F, FontStyle.Regular);
+            lblCapacityVal.ForeColor = Color.FromArgb(45, 50, 60);
+            lblCapacityVal.Location = new Point(275, 65);
+            lblCapacityVal.Name = "lblCapacityVal";
+            lblCapacityVal.Size = new Size(148, 17);
+            lblCapacityVal.TabIndex = 5;
+            lblCapacityVal.Text = "Max Occupancy: 1 Guest";
             // 
-            // label9
+            // lblViewPolicyVal
             // 
-            label9.AutoSize = true;
-            label9.BackColor = Color.Transparent;
-            label9.Font = new Font("Sitka Heading", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label9.Location = new Point(12, 143);
-            label9.Name = "label9";
-            label9.Size = new Size(87, 23);
-            label9.TabIndex = 21;
-            label9.Text = "Bed Count:";
+            lblViewPolicyVal.AutoSize = true;
+            lblViewPolicyVal.Font = new Font("Segoe UI", 9.5F, FontStyle.Regular);
+            lblViewPolicyVal.ForeColor = Color.FromArgb(45, 50, 60);
+            lblViewPolicyVal.Location = new Point(515, 65);
+            lblViewPolicyVal.Name = "lblViewPolicyVal";
+            lblViewPolicyVal.Size = new Size(134, 17);
+            lblViewPolicyVal.TabIndex = 6;
+            lblViewPolicyVal.Text = "Policy: Non-smoking";
             // 
-            // lblBedCount
+            // lblDescriptionHeading
             // 
-            lblBedCount.AutoSize = true;
-            lblBedCount.BackColor = Color.Transparent;
-            lblBedCount.Font = new Font("Sitka Heading", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblBedCount.Location = new Point(263, 143);
-            lblBedCount.Name = "lblBedCount";
-            lblBedCount.Size = new Size(34, 23);
-            lblBedCount.TabIndex = 22;
-            lblBedCount.Text = "----";
+            lblDescriptionHeading.AutoSize = true;
+            lblDescriptionHeading.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
+            lblDescriptionHeading.ForeColor = Color.FromArgb(20, 26, 40);
+            lblDescriptionHeading.Location = new Point(24, 98);
+            lblDescriptionHeading.Name = "lblDescriptionHeading";
+            lblDescriptionHeading.Size = new Size(133, 19);
+            lblDescriptionHeading.TabIndex = 7;
+            lblDescriptionHeading.Text = "Room Description";
             // 
-            // label6
+            // lblDescriptionVal
             // 
-            label6.AutoSize = true;
-            label6.BackColor = Color.Transparent;
-            label6.Font = new Font("Sitka Heading", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label6.Location = new Point(12, 255);
-            label6.Name = "label6";
-            label6.Size = new Size(88, 23);
-            label6.TabIndex = 23;
-            label6.Text = "Room Size:";
+            lblDescriptionVal.Font = new Font("Segoe UI", 9.5F, FontStyle.Regular);
+            lblDescriptionVal.ForeColor = Color.FromArgb(70, 76, 88);
+            lblDescriptionVal.Location = new Point(24, 121);
+            lblDescriptionVal.Name = "lblDescriptionVal";
+            lblDescriptionVal.Size = new Size(710, 40);
+            lblDescriptionVal.TabIndex = 8;
+            lblDescriptionVal.Text = "22 m² Single Room (Courtyard / Mountain View, Non-smoking) • 1 Single Bed • Fits 1 adult, suitable for your stay";
             // 
-            // lblRoomSize
+            // lblAmenitiesHeading
             // 
-            lblRoomSize.AutoSize = true;
-            lblRoomSize.BackColor = Color.Transparent;
-            lblRoomSize.Font = new Font("Sitka Heading", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblRoomSize.Location = new Point(263, 255);
-            lblRoomSize.Name = "lblRoomSize";
-            lblRoomSize.Size = new Size(34, 23);
-            lblRoomSize.TabIndex = 24;
-            lblRoomSize.Text = "----";
+            lblAmenitiesHeading.AutoSize = true;
+            lblAmenitiesHeading.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
+            lblAmenitiesHeading.ForeColor = Color.FromArgb(20, 26, 40);
+            lblAmenitiesHeading.Location = new Point(24, 170);
+            lblAmenitiesHeading.Name = "lblAmenitiesHeading";
+            lblAmenitiesHeading.Size = new Size(184, 19);
+            lblAmenitiesHeading.TabIndex = 9;
+            lblAmenitiesHeading.Text = "Room Amenities & Facilities";
             // 
-            // label7
+            // flpAmenities
             // 
-            label7.AutoSize = true;
-            label7.BackColor = Color.Transparent;
-            label7.Font = new Font("Sitka Heading", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label7.Location = new Point(12, 291);
-            label7.Name = "label7";
-            label7.Size = new Size(117, 23);
-            label7.TabIndex = 25;
-            label7.Text = "Room capacity:";
+            flpAmenities.Location = new Point(24, 195);
+            flpAmenities.Name = "flpAmenities";
+            flpAmenities.Size = new Size(710, 68);
+            flpAmenities.TabIndex = 10;
             // 
-            // lblRoomCapacity
+            // lblInclusionsHeading
             // 
-            lblRoomCapacity.AutoSize = true;
-            lblRoomCapacity.BackColor = Color.Transparent;
-            lblRoomCapacity.Font = new Font("Sitka Heading", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblRoomCapacity.Location = new Point(263, 291);
-            lblRoomCapacity.Name = "lblRoomCapacity";
-            lblRoomCapacity.Size = new Size(34, 23);
-            lblRoomCapacity.TabIndex = 26;
-            lblRoomCapacity.Text = "----";
+            lblInclusionsHeading.AutoSize = true;
+            lblInclusionsHeading.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
+            lblInclusionsHeading.ForeColor = Color.FromArgb(20, 26, 40);
+            lblInclusionsHeading.Location = new Point(24, 272);
+            lblInclusionsHeading.Name = "lblInclusionsHeading";
+            lblInclusionsHeading.Size = new Size(144, 19);
+            lblInclusionsHeading.TabIndex = 11;
+            lblInclusionsHeading.Text = "Package Inclusions";
+            // 
+            // lblInclusionsVal
+            // 
+            lblInclusionsVal.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            lblInclusionsVal.ForeColor = Color.FromArgb(0, 128, 105);
+            lblInclusionsVal.Location = new Point(24, 296);
+            lblInclusionsVal.Name = "lblInclusionsVal";
+            lblInclusionsVal.Size = new Size(710, 38);
+            lblInclusionsVal.TabIndex = 12;
+            lblInclusionsVal.Text = "☕ Complimentary coffee & bottled water   •   ♥ Free High-Speed Wi-Fi & Gym Access";
+            // 
+            // btnClose
+            // 
+            btnClose.BackColor = Color.FromArgb(184, 172, 102);
+            btnClose.Cursor = Cursors.Hand;
+            btnClose.FlatAppearance.BorderSize = 0;
+            btnClose.FlatAppearance.MouseOverBackColor = Color.FromArgb(160, 150, 85);
+            btnClose.FlatStyle = FlatStyle.Flat;
+            btnClose.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            btnClose.ForeColor = Color.White;
+            btnClose.Location = new Point(614, 342);
+            btnClose.Name = "btnClose";
+            btnClose.Size = new Size(120, 36);
+            btnClose.TabIndex = 13;
+            btnClose.Text = "Close";
+            btnClose.UseVisualStyleBackColor = false;
+            btnClose.Click += btnClose_Click;
             // 
             // RoomInfo
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(423, 363);
-            Controls.Add(lblRoomCapacity);
-            Controls.Add(label7);
-            Controls.Add(lblRoomSize);
-            Controls.Add(label6);
-            Controls.Add(lblBedCount);
-            Controls.Add(label9);
-            Controls.Add(lblStatus);
-            Controls.Add(lblRate);
-            Controls.Add(lblType);
-            Controls.Add(lblRoomNo);
-            Controls.Add(label5);
-            Controls.Add(lblRoomStatus);
-            Controls.Add(lblRoomRate);
-            Controls.Add(lblRoomType);
-            Controls.Add(lblRoomNumber);
-            Controls.Add(label4);
-            Controls.Add(label3);
-            Controls.Add(label2);
-            Controls.Add(label1);
+            BackColor = Color.White;
+            ClientSize = new Size(760, 680);
+            Controls.Add(pnlDetails);
+            Controls.Add(pnlHeaderBar);
+            Controls.Add(pnlBanner);
+            FormBorderStyle = FormBorderStyle.FixedDialog;
+            MaximizeBox = false;
+            MinimizeBox = false;
             Name = "RoomInfo";
-            Text = "RoomInfo";
-            Load += RoomInfo_Load_1;
+            StartPosition = FormStartPosition.CenterParent;
+            Text = "Room Details - InnovaStay";
+            pnlBanner.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)pbRoomPhoto).EndInit();
+            pnlHeaderBar.ResumeLayout(false);
+            pnlHeaderBar.PerformLayout();
+            pnlDetails.ResumeLayout(false);
+            pnlDetails.PerformLayout();
             ResumeLayout(false);
-            PerformLayout();
         }
 
         #endregion
 
-        private PictureBox pictureBox1;
-        private Label lblRoomCapacity;
-        private Label lblRoomSize;
-        private Label label6;
-        private Label lblRoomNumber;
-        private Label label4;
-        private Label label3;
-        private Label label2;
-        private Label label1;
-        private Label lblRoomStatus;
-        private Label lblRoomType;
-        private Label lblRoomRate;
-        private Label label5;
-        private Label lblRoomNo;
-        private Label lblType;
-        private Label lblRate;
-        private Label lblStatus;
-        private Label label9;
-        private Label lblBedCount;
-        private Label label7;
+        private Panel pnlBanner;
+        private PictureBox pbRoomPhoto;
+        private Panel pnlHeaderBar;
+        private Label lblRoomTitle;
+        private Label lblStatusBadge;
+        private Label lblPriceTag;
+        private Panel pnlDetails;
+        private Label lblOverviewHeading;
+        private Label lblRoomNumberVal;
+        private Label lblRoomTypeVal;
+        private Label lblRoomSizeVal;
+        private Label lblBedConfigVal;
+        private Label lblCapacityVal;
+        private Label lblViewPolicyVal;
+        private Label lblDescriptionHeading;
+        private Label lblDescriptionVal;
+        private Label lblAmenitiesHeading;
+        private FlowLayoutPanel flpAmenities;
+        private Label lblInclusionsHeading;
+        private Label lblInclusionsVal;
+        private Button btnClose;
     }
 }

@@ -17,8 +17,6 @@
 
         private void InitializeComponent()
         {
-            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
             pnlSidebar = new Panel();
             lblBrandSubtitle = new Label();
             lblBrand = new Label();
@@ -38,18 +36,6 @@
             lblCardUsersSub = new Label();
             lblCardUsersVal = new Label();
             lblCardUsersTitle = new Label();
-            pnlCardRev = new Panel();
-            lblCardRevSub = new Label();
-            lblCardRevVal = new Label();
-            lblCardRevTitle = new Label();
-            pnlGridCard = new Panel();
-            lblGridTitle = new Label();
-            dgvAdminUsers = new DataGridView();
-            colUserId = new DataGridViewTextBoxColumn();
-            colUsername = new DataGridViewTextBoxColumn();
-            colRole = new DataGridViewTextBoxColumn();
-            colStatus = new DataGridViewTextBoxColumn();
-            colCreatedAt = new DataGridViewTextBoxColumn();
             pnlRightCard2 = new Panel();
             lblSuiteCount = new Label();
             lblSuiteName = new Label();
@@ -63,9 +49,6 @@
             pnlMainDashboard.SuspendLayout();
             pnlCardRooms.SuspendLayout();
             pnlCardUsers.SuspendLayout();
-            pnlCardRev.SuspendLayout();
-            pnlGridCard.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)dgvAdminUsers).BeginInit();
             pnlRightCard2.SuspendLayout();
             SuspendLayout();
             // 
@@ -184,8 +167,6 @@
             pnlMainDashboard.Controls.Add(lblHeaderSub);
             pnlMainDashboard.Controls.Add(pnlCardRooms);
             pnlMainDashboard.Controls.Add(pnlCardUsers);
-            pnlMainDashboard.Controls.Add(pnlCardRev);
-            pnlMainDashboard.Controls.Add(pnlGridCard);
             pnlMainDashboard.Controls.Add(pnlRightCard2);
             pnlMainDashboard.Dock = DockStyle.Fill;
             pnlMainDashboard.Location = new Point(0, 0);
@@ -223,236 +204,93 @@
             pnlCardRooms.Controls.Add(lblCardRoomsSub);
             pnlCardRooms.Controls.Add(lblCardRoomsVal);
             pnlCardRooms.Controls.Add(lblCardRoomsTitle);
-            pnlCardRooms.Location = new Point(24, 88);
+            pnlCardRooms.Location = new Point(24, 92);
             pnlCardRooms.Name = "pnlCardRooms";
-            pnlCardRooms.Size = new Size(240, 95);
+            pnlCardRooms.Size = new Size(500, 110);
             pnlCardRooms.TabIndex = 2;
             // 
             // lblCardRoomsSub
             // 
             lblCardRoomsSub.AutoSize = true;
-            lblCardRoomsSub.Font = new Font("Segoe UI", 8F);
+            lblCardRoomsSub.Font = new Font("Segoe UI", 9F);
             lblCardRoomsSub.ForeColor = Color.FromArgb(115, 122, 134);
-            lblCardRoomsSub.Location = new Point(12, 64);
+            lblCardRoomsSub.Location = new Point(16, 74);
             lblCardRoomsSub.Name = "lblCardRoomsSub";
-            lblCardRoomsSub.Size = new Size(19, 13);
+            lblCardRoomsSub.Size = new Size(22, 15);
             lblCardRoomsSub.TabIndex = 2;
             lblCardRoomsSub.Text = "---";
             // 
             // lblCardRoomsVal
             // 
             lblCardRoomsVal.AutoSize = true;
-            lblCardRoomsVal.Font = new Font("Segoe UI", 15F, FontStyle.Bold);
+            lblCardRoomsVal.Font = new Font("Segoe UI", 17F, FontStyle.Bold);
             lblCardRoomsVal.ForeColor = Color.FromArgb(20, 26, 40);
-            lblCardRoomsVal.Location = new Point(10, 30);
+            lblCardRoomsVal.Location = new Point(14, 36);
             lblCardRoomsVal.Name = "lblCardRoomsVal";
-            lblCardRoomsVal.Size = new Size(36, 28);
+            lblCardRoomsVal.Size = new Size(40, 31);
             lblCardRoomsVal.TabIndex = 1;
             lblCardRoomsVal.Text = "---";
             // 
             // lblCardRoomsTitle
             // 
             lblCardRoomsTitle.AutoSize = true;
-            lblCardRoomsTitle.Font = new Font("Segoe UI", 8.5F);
+            lblCardRoomsTitle.Font = new Font("Segoe UI", 9.5F);
             lblCardRoomsTitle.ForeColor = Color.FromArgb(115, 122, 134);
-            lblCardRoomsTitle.Location = new Point(12, 10);
+            lblCardRoomsTitle.Location = new Point(16, 12);
             lblCardRoomsTitle.Name = "lblCardRoomsTitle";
-            lblCardRoomsTitle.Size = new Size(72, 15);
+            lblCardRoomsTitle.Size = new Size(79, 17);
             lblCardRoomsTitle.TabIndex = 0;
             lblCardRoomsTitle.Text = "Total Rooms";
             // 
             // pnlCardUsers
             // 
+            pnlCardUsers.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             pnlCardUsers.BackColor = Color.White;
             pnlCardUsers.BorderStyle = BorderStyle.FixedSingle;
             pnlCardUsers.Controls.Add(lblCardUsersSub);
             pnlCardUsers.Controls.Add(lblCardUsersVal);
             pnlCardUsers.Controls.Add(lblCardUsersTitle);
-            pnlCardUsers.Location = new Point(276, 88);
+            pnlCardUsers.Location = new Point(540, 92);
             pnlCardUsers.Name = "pnlCardUsers";
-            pnlCardUsers.Size = new Size(240, 95);
+            pnlCardUsers.Size = new Size(500, 110);
             pnlCardUsers.TabIndex = 3;
             // 
             // lblCardUsersSub
             // 
             lblCardUsersSub.AutoSize = true;
-            lblCardUsersSub.Font = new Font("Segoe UI", 8F);
+            lblCardUsersSub.Font = new Font("Segoe UI", 9F);
             lblCardUsersSub.ForeColor = Color.FromArgb(115, 122, 134);
-            lblCardUsersSub.Location = new Point(12, 64);
+            lblCardUsersSub.Location = new Point(16, 74);
             lblCardUsersSub.Name = "lblCardUsersSub";
-            lblCardUsersSub.Size = new Size(19, 13);
+            lblCardUsersSub.Size = new Size(22, 15);
             lblCardUsersSub.TabIndex = 2;
             lblCardUsersSub.Text = "---";
             // 
             // lblCardUsersVal
             // 
             lblCardUsersVal.AutoSize = true;
-            lblCardUsersVal.Font = new Font("Segoe UI", 15F, FontStyle.Bold);
+            lblCardUsersVal.Font = new Font("Segoe UI", 17F, FontStyle.Bold);
             lblCardUsersVal.ForeColor = Color.FromArgb(20, 26, 40);
-            lblCardUsersVal.Location = new Point(10, 30);
+            lblCardUsersVal.Location = new Point(14, 36);
             lblCardUsersVal.Name = "lblCardUsersVal";
-            lblCardUsersVal.Size = new Size(36, 28);
+            lblCardUsersVal.Size = new Size(40, 31);
             lblCardUsersVal.TabIndex = 1;
             lblCardUsersVal.Text = "---";
             // 
             // lblCardUsersTitle
             // 
             lblCardUsersTitle.AutoSize = true;
-            lblCardUsersTitle.Font = new Font("Segoe UI", 8.5F);
+            lblCardUsersTitle.Font = new Font("Segoe UI", 9.5F);
             lblCardUsersTitle.ForeColor = Color.FromArgb(115, 122, 134);
-            lblCardUsersTitle.Location = new Point(12, 10);
+            lblCardUsersTitle.Location = new Point(16, 12);
             lblCardUsersTitle.Name = "lblCardUsersTitle";
-            lblCardUsersTitle.Size = new Size(98, 15);
+            lblCardUsersTitle.Size = new Size(108, 17);
             lblCardUsersTitle.TabIndex = 0;
             lblCardUsersTitle.Text = "Total Users / Staff";
             // 
-            // pnlCardRev
-            // 
-            pnlCardRev.BackColor = Color.White;
-            pnlCardRev.BorderStyle = BorderStyle.FixedSingle;
-            pnlCardRev.Controls.Add(lblCardRevSub);
-            pnlCardRev.Controls.Add(lblCardRevVal);
-            pnlCardRev.Controls.Add(lblCardRevTitle);
-            pnlCardRev.Location = new Point(528, 88);
-            pnlCardRev.Name = "pnlCardRev";
-            pnlCardRev.Size = new Size(240, 95);
-            pnlCardRev.TabIndex = 4;
-            // 
-            // lblCardRevSub
-            // 
-            lblCardRevSub.AutoSize = true;
-            lblCardRevSub.Font = new Font("Segoe UI", 8F);
-            lblCardRevSub.ForeColor = Color.FromArgb(115, 122, 134);
-            lblCardRevSub.Location = new Point(12, 64);
-            lblCardRevSub.Name = "lblCardRevSub";
-            lblCardRevSub.Size = new Size(19, 13);
-            lblCardRevSub.TabIndex = 2;
-            lblCardRevSub.Text = "---";
-            // 
-            // lblCardRevVal
-            // 
-            lblCardRevVal.AutoSize = true;
-            lblCardRevVal.Font = new Font("Segoe UI", 15F, FontStyle.Bold);
-            lblCardRevVal.ForeColor = Color.FromArgb(20, 26, 40);
-            lblCardRevVal.Location = new Point(10, 30);
-            lblCardRevVal.Name = "lblCardRevVal";
-            lblCardRevVal.Size = new Size(36, 28);
-            lblCardRevVal.TabIndex = 1;
-            lblCardRevVal.Text = "---";
-            // 
-            // lblCardRevTitle
-            // 
-            lblCardRevTitle.AutoSize = true;
-            lblCardRevTitle.Font = new Font("Segoe UI", 8.5F);
-            lblCardRevTitle.ForeColor = Color.FromArgb(115, 122, 134);
-            lblCardRevTitle.Location = new Point(12, 10);
-            lblCardRevTitle.Name = "lblCardRevTitle";
-            lblCardRevTitle.Size = new Size(143, 15);
-            lblCardRevTitle.TabIndex = 0;
-            lblCardRevTitle.Text = "System Revenue Potential";
-            // 
-            // pnlGridCard
-            // 
-            pnlGridCard.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            pnlGridCard.BackColor = Color.White;
-            pnlGridCard.BorderStyle = BorderStyle.FixedSingle;
-            pnlGridCard.Controls.Add(lblGridTitle);
-            pnlGridCard.Controls.Add(dgvAdminUsers);
-            pnlGridCard.Location = new Point(24, 200);
-            pnlGridCard.Name = "pnlGridCard";
-            pnlGridCard.Size = new Size(744, 496);
-            pnlGridCard.TabIndex = 6;
-            // 
-            // lblGridTitle
-            // 
-            lblGridTitle.AutoSize = true;
-            lblGridTitle.Font = new Font("Segoe UI", 11.5F, FontStyle.Bold);
-            lblGridTitle.ForeColor = Color.FromArgb(20, 26, 40);
-            lblGridTitle.Location = new Point(16, 14);
-            lblGridTitle.Name = "lblGridTitle";
-            lblGridTitle.Size = new Size(169, 21);
-            lblGridTitle.TabIndex = 0;
-            lblGridTitle.Text = "User / Staff Accounts";
-            // 
-            // dgvAdminUsers
-            // 
-            dgvAdminUsers.AllowUserToAddRows = false;
-            dgvAdminUsers.AllowUserToDeleteRows = false;
-            dgvAdminUsers.AllowUserToResizeRows = false;
-            dgvAdminUsers.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            dgvAdminUsers.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            dgvAdminUsers.BackgroundColor = Color.White;
-            dgvAdminUsers.BorderStyle = BorderStyle.None;
-            dgvAdminUsers.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
-            dgvAdminUsers.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
-            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle1.BackColor = Color.FromArgb(20, 26, 40);
-            dataGridViewCellStyle1.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            dataGridViewCellStyle1.ForeColor = Color.White;
-            dataGridViewCellStyle1.SelectionBackColor = Color.FromArgb(20, 26, 40);
-            dataGridViewCellStyle1.SelectionForeColor = Color.White;
-            dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
-            dgvAdminUsers.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
-            dgvAdminUsers.ColumnHeadersHeight = 36;
-            dgvAdminUsers.Columns.AddRange(new DataGridViewColumn[] { colUserId, colUsername, colRole, colStatus, colCreatedAt });
-            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle2.BackColor = Color.White;
-            dataGridViewCellStyle2.Font = new Font("Segoe UI", 9F);
-            dataGridViewCellStyle2.ForeColor = Color.FromArgb(28, 34, 46);
-            dataGridViewCellStyle2.SelectionBackColor = Color.FromArgb(226, 222, 190);
-            dataGridViewCellStyle2.SelectionForeColor = Color.FromArgb(20, 26, 40);
-            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.False;
-            dgvAdminUsers.DefaultCellStyle = dataGridViewCellStyle2;
-            dgvAdminUsers.EnableHeadersVisualStyles = false;
-            dgvAdminUsers.GridColor = Color.FromArgb(240, 242, 245);
-            dgvAdminUsers.Location = new Point(16, 46);
-            dgvAdminUsers.MultiSelect = false;
-            dgvAdminUsers.Name = "dgvAdminUsers";
-            dgvAdminUsers.ReadOnly = true;
-            dgvAdminUsers.RowHeadersVisible = false;
-            dgvAdminUsers.RowTemplate.Height = 40;
-            dgvAdminUsers.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvAdminUsers.Size = new Size(712, 434);
-            dgvAdminUsers.TabIndex = 1;
-            // 
-            // colUserId
-            // 
-            colUserId.FillWeight = 50F;
-            colUserId.HeaderText = "User ID";
-            colUserId.Name = "colUserId";
-            colUserId.ReadOnly = true;
-            // 
-            // colUsername
-            // 
-            colUsername.FillWeight = 85F;
-            colUsername.HeaderText = "Username";
-            colUsername.Name = "colUsername";
-            colUsername.ReadOnly = true;
-            // 
-            // colRole
-            // 
-            colRole.FillWeight = 80F;
-            colRole.HeaderText = "Role";
-            colRole.Name = "colRole";
-            colRole.ReadOnly = true;
-            // 
-            // colStatus
-            // 
-            colStatus.FillWeight = 65F;
-            colStatus.HeaderText = "Status";
-            colStatus.Name = "colStatus";
-            colStatus.ReadOnly = true;
-            // 
-            // colCreatedAt
-            // 
-            colCreatedAt.FillWeight = 110F;
-            colCreatedAt.HeaderText = "Created At";
-            colCreatedAt.Name = "colCreatedAt";
-            colCreatedAt.ReadOnly = true;
-            // 
             // pnlRightCard2
             // 
-            pnlRightCard2.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Right;
+            pnlRightCard2.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             pnlRightCard2.BackColor = Color.White;
             pnlRightCard2.BorderStyle = BorderStyle.FixedSingle;
             pnlRightCard2.Controls.Add(lblSuiteCount);
@@ -462,31 +300,31 @@
             pnlRightCard2.Controls.Add(lblSingleCount);
             pnlRightCard2.Controls.Add(lblSingleName);
             pnlRightCard2.Controls.Add(lblBreakdownTitle);
-            pnlRightCard2.Location = new Point(792, 302);
+            pnlRightCard2.Location = new Point(24, 218);
             pnlRightCard2.Name = "pnlRightCard2";
-            pnlRightCard2.Size = new Size(245, 148);
+            pnlRightCard2.Size = new Size(1016, 185);
             pnlRightCard2.TabIndex = 8;
             // 
             // lblSuiteCount
             // 
             lblSuiteCount.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             lblSuiteCount.AutoSize = true;
-            lblSuiteCount.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            lblSuiteCount.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             lblSuiteCount.ForeColor = Color.FromArgb(145, 134, 75);
-            lblSuiteCount.Location = new Point(170, 102);
+            lblSuiteCount.Location = new Point(920, 132);
             lblSuiteCount.Name = "lblSuiteCount";
-            lblSuiteCount.Size = new Size(22, 15);
+            lblSuiteCount.Size = new Size(25, 19);
             lblSuiteCount.TabIndex = 6;
             lblSuiteCount.Text = "---";
             // 
             // lblSuiteName
             // 
             lblSuiteName.AutoSize = true;
-            lblSuiteName.Font = new Font("Segoe UI", 9F);
+            lblSuiteName.Font = new Font("Segoe UI", 10F);
             lblSuiteName.ForeColor = Color.FromArgb(28, 34, 46);
-            lblSuiteName.Location = new Point(14, 102);
+            lblSuiteName.Location = new Point(18, 132);
             lblSuiteName.Name = "lblSuiteName";
-            lblSuiteName.Size = new Size(38, 15);
+            lblSuiteName.Size = new Size(44, 19);
             lblSuiteName.TabIndex = 5;
             lblSuiteName.Text = "Suites";
             // 
@@ -494,22 +332,22 @@
             // 
             lblDoubleCount.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             lblDoubleCount.AutoSize = true;
-            lblDoubleCount.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            lblDoubleCount.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             lblDoubleCount.ForeColor = Color.FromArgb(145, 134, 75);
-            lblDoubleCount.Location = new Point(170, 74);
+            lblDoubleCount.Location = new Point(920, 94);
             lblDoubleCount.Name = "lblDoubleCount";
-            lblDoubleCount.Size = new Size(22, 15);
+            lblDoubleCount.Size = new Size(25, 19);
             lblDoubleCount.TabIndex = 4;
             lblDoubleCount.Text = "---";
             // 
             // lblDoubleName
             // 
             lblDoubleName.AutoSize = true;
-            lblDoubleName.Font = new Font("Segoe UI", 9F);
+            lblDoubleName.Font = new Font("Segoe UI", 10F);
             lblDoubleName.ForeColor = Color.FromArgb(28, 34, 46);
-            lblDoubleName.Location = new Point(14, 74);
+            lblDoubleName.Location = new Point(18, 94);
             lblDoubleName.Name = "lblDoubleName";
-            lblDoubleName.Size = new Size(83, 15);
+            lblDoubleName.Size = new Size(96, 19);
             lblDoubleName.TabIndex = 3;
             lblDoubleName.Text = "Deluxe Rooms";
             // 
@@ -517,33 +355,33 @@
             // 
             lblSingleCount.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             lblSingleCount.AutoSize = true;
-            lblSingleCount.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            lblSingleCount.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             lblSingleCount.ForeColor = Color.FromArgb(145, 134, 75);
-            lblSingleCount.Location = new Point(170, 46);
+            lblSingleCount.Location = new Point(920, 56);
             lblSingleCount.Name = "lblSingleCount";
-            lblSingleCount.Size = new Size(22, 15);
+            lblSingleCount.Size = new Size(25, 19);
             lblSingleCount.TabIndex = 2;
             lblSingleCount.Text = "---";
             // 
             // lblSingleName
             // 
             lblSingleName.AutoSize = true;
-            lblSingleName.Font = new Font("Segoe UI", 9F);
+            lblSingleName.Font = new Font("Segoe UI", 10F);
             lblSingleName.ForeColor = Color.FromArgb(28, 34, 46);
-            lblSingleName.Location = new Point(14, 46);
+            lblSingleName.Location = new Point(18, 56);
             lblSingleName.Name = "lblSingleName";
-            lblSingleName.Size = new Size(79, 15);
+            lblSingleName.Size = new Size(92, 19);
             lblSingleName.TabIndex = 1;
             lblSingleName.Text = "Single Rooms";
             // 
             // lblBreakdownTitle
             // 
             lblBreakdownTitle.AutoSize = true;
-            lblBreakdownTitle.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
+            lblBreakdownTitle.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
             lblBreakdownTitle.ForeColor = Color.FromArgb(20, 26, 40);
-            lblBreakdownTitle.Location = new Point(14, 12);
+            lblBreakdownTitle.Location = new Point(18, 16);
             lblBreakdownTitle.Name = "lblBreakdownTitle";
-            lblBreakdownTitle.Size = new Size(177, 20);
+            lblBreakdownTitle.Size = new Size(194, 21);
             lblBreakdownTitle.TabIndex = 0;
             lblBreakdownTitle.Text = "Room Quick Breakdown";
             // 
@@ -568,15 +406,9 @@
             pnlCardRooms.PerformLayout();
             pnlCardUsers.ResumeLayout(false);
             pnlCardUsers.PerformLayout();
-            pnlCardRev.ResumeLayout(false);
-            pnlCardRev.PerformLayout();
-            pnlGridCard.ResumeLayout(false);
-            pnlGridCard.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)dgvAdminUsers).EndInit();
             pnlRightCard2.ResumeLayout(false);
             pnlRightCard2.PerformLayout();
             ResumeLayout(false);
-
         }
 
         #endregion
@@ -600,18 +432,6 @@
         private System.Windows.Forms.Label lblCardUsersTitle;
         private System.Windows.Forms.Label lblCardUsersVal;
         private System.Windows.Forms.Label lblCardUsersSub;
-        private System.Windows.Forms.Panel pnlCardRev;
-        private System.Windows.Forms.Label lblCardRevTitle;
-        private System.Windows.Forms.Label lblCardRevVal;
-        private System.Windows.Forms.Label lblCardRevSub;
-        private System.Windows.Forms.Panel pnlGridCard;
-        private System.Windows.Forms.Label lblGridTitle;
-        private System.Windows.Forms.DataGridView dgvAdminUsers;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colUserId;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colUsername;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colRole;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colStatus;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colCreatedAt;
         private System.Windows.Forms.Panel pnlRightCard2;
         private System.Windows.Forms.Label lblBreakdownTitle;
         private System.Windows.Forms.Label lblSingleName;
