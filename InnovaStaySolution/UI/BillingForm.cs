@@ -973,5 +973,10 @@ namespace UI
                 return false;
             }
         }
+
+        private void btnAddFoodLaundry_Click_1(object sender, EventArgs e)
+        {
+
+        }
     }
 }

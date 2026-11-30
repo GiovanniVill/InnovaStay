@@ -22,13 +22,15 @@ namespace UI
         private readonly DateTime _checkIn;
         private readonly DateTime _checkOut;
         private readonly int _guestCount;
+        private readonly bool _isWalkInDirectCheckIn;
         private int _loadedReturningGuestId;
 
         public ReservationDetailsForm(
             IEnumerable<RoomModel> selectedRooms,
             DateTime checkIn,
             DateTime checkOut,
-            int guestCount = 1)
+            int guestCount = 1,
+            bool isWalkInDirectCheckIn = false)
         {
             InitializeComponent();
 
@@ -49,6 +51,12 @@ namespace UI
             _checkIn = checkIn;
             _checkOut = checkOut;
             _guestCount = Math.Max(1, guestCount);
+            _isWalkInDirectCheckIn = isWalkInDirectCheckIn;
+
+            if (_isWalkInDirectCheckIn)
+            {
+                this.Text = "Direct Check-In - Guest Details";
+            }
 
             dtpDateOfBirth.MaxDate = DateTime.Today;
             dtpDateOfBirth.Value = DateTime.Today.AddYears(-25);
@@ -318,9 +326,10 @@ namespace UI
         private void TxtEmailAddress_TextChanged(object? sender, EventArgs e)
         {
             string em = txtEmailAddress.Text.Trim();
+            string modeText = _isWalkInDirectCheckIn ? "Direct walk-in check-in" : "Booking reservation";
             lblBookingAs.Text = string.IsNullOrWhiteSpace(em)
-                ? "Booking reservation  •  Your ID will be verified at check-in."
-                : $"Booking as {em}  •  Your ID will be verified at check-in.";
+                ? $"{modeText}  •  Your ID will be verified at check-in."
+                : $"{modeText} for {em}  •  Your ID will be verified at check-in.";
         }
 
         private static Image? LoadRoomPhoto(string roomType, int width, int height)
@@ -562,7 +571,7 @@ namespace UI
                 CheckInDate = _checkIn,
                 CheckOutDate = _checkOut,
                 TotalAmount = roomTotal,
-                Status = "Reserved",
+                Status = _isWalkInDirectCheckIn ? "Checked-In" : "Reserved",
                 CreatedAt = DateTime.Now,
                 IdType = idType,
                 IdNumber = idNumber,
@@ -582,6 +591,43 @@ namespace UI
                 .FirstOrDefault(r => r.GuestId == guestId && r.RoomId == roomId);
 
             return match?.ReservationId ?? 0;
+        }
+
+        private void ApplyDirectCheckInStatusIfNeeded(int reservationId, int roomId)
+        {
+            if (!_isWalkInDirectCheckIn) return;
+
+            if (reservationId > 0)
+            {
+                _reservationController.CheckInGuest(reservationId, roomId);
+            }
+
+            try
+            {
+                using var conn = new SqlConnection(FallbackConnectionString);
+                conn.Open();
+
+                if (reservationId > 0)
+                {
+                    using var resCmd = new SqlCommand(@"
+                        UPDATE [dbo].[Reservations]
+                        SET [Status] = 'Checked-In'
+                        WHERE [ReservationId] = @ReservationId;", conn);
+                    resCmd.Parameters.Add("@ReservationId", SqlDbType.Int).Value = reservationId;
+                    resCmd.ExecuteNonQuery();
+                }
+
+                using var roomCmd = new SqlCommand(@"
+                    UPDATE [dbo].[Rooms]
+                    SET [Status] = 'Occupied'
+                    WHERE [RoomId] = @RoomId;", conn);
+                roomCmd.Parameters.Add("@RoomId", SqlDbType.Int).Value = roomId;
+                roomCmd.ExecuteNonQuery();
+            }
+            catch
+            {
+                // Ignore if direct SQL fallback fails
+            }
         }
 
         private void RecordOnlineReservationPayment(int reservationId, int guestId, decimal paidAmount, string paymentChannel, string referenceNumber)
@@ -786,6 +832,7 @@ namespace UI
 
                 int createdReservationId = ResolveCreatedReservationId(realGuestId, room.RoomId);
                 PersistGuestAndReservationId(realGuestId, createdReservationId, idType, idNumber);
+                ApplyDirectCheckInStatusIfNeeded(createdReservationId, room.RoomId);
 
                 if (!feeRecordedOnce && createdReservationId > 0)
                 {
@@ -799,8 +846,13 @@ namespace UI
                 }
             }
 
+            string finalStatus = _isWalkInDirectCheckIn ? "Checked-In" : "Reserved";
+            string dialogTitle = _isWalkInDirectCheckIn
+                ? "Direct Check-In & Payment Saved"
+                : "Reservation & Online Payment Saved";
+
             MessageBox.Show(
-                $"Status: Reserved\n" +
+                $"Status: {finalStatus}\n" +
                 $"Guest ID: {realGuestId}\n" +
                 $"Guest: {fullName} (Age {age})\n" +
                 $"Contact: {contact} | Email: {email}\n" +
@@ -812,7 +864,7 @@ namespace UI
                 $"Total: PHP {total:N2} ({nights} {(nights == 1 ? "night" : "nights")})\n" +
                 $"Online Payment Paid: PHP {totalOnlineFee:N2} (Flat • {paymentChannel} | Ref: {referenceNumber})\n" +
                 $"Remaining Balance: PHP {remainingBalance:N2}",
-                "Reservation & Online Payment Saved",
+                dialogTitle,
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Information);
 

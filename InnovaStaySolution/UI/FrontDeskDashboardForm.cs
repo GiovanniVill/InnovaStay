@@ -16,11 +16,6 @@ namespace UI
         private List<RoomModel> _liveRooms = new List<RoomModel>();
         private List<ReservationModel> _liveReservations = new List<ReservationModel>();
 
-        private int _occupancyPercent = 0;
-        private int _checkedInCount = 0;
-        private int _checkedOutToday = 0;
-        private int _availableCount = 0;
-
         public FrontDeskDashboardForm()
         {
             InitializeComponent();
@@ -40,31 +35,22 @@ namespace UI
                 _liveRooms = _roomController.GetAllRooms() ?? new List<RoomModel>();
                 _liveReservations = _reservationController.GetActiveStays() ?? new List<ReservationModel>();
 
-                int totalRooms = Math.Max(1, _liveRooms.Count);
-                _availableCount = _liveRooms.Count(r =>
+                int singleCount = _liveRooms.Count(r =>
+                    string.Equals(r.RoomType?.Trim(), "Single", StringComparison.OrdinalIgnoreCase) &&
                     string.Equals(r.Status?.Trim(), "Available", StringComparison.OrdinalIgnoreCase));
 
-                int occupiedRooms = _liveRooms.Count(r =>
-                    string.Equals(r.Status?.Trim(), "Occupied", StringComparison.OrdinalIgnoreCase) ||
-                    string.Equals(r.Status?.Trim(), "Checked-In", StringComparison.OrdinalIgnoreCase) ||
-                    string.Equals(r.Status?.Trim(), "CheckedIn", StringComparison.OrdinalIgnoreCase));
+                int deluxeCount = _liveRooms.Count(r =>
+                    string.Equals(r.RoomType?.Trim(), "Deluxe", StringComparison.OrdinalIgnoreCase) &&
+                    string.Equals(r.Status?.Trim(), "Available", StringComparison.OrdinalIgnoreCase));
 
-                int checkedInReservations = _liveReservations.Count(r =>
-                    string.Equals(r.Status?.Trim(), "Checked-In", StringComparison.OrdinalIgnoreCase) ||
-                    string.Equals(r.Status?.Trim(), "CheckedIn", StringComparison.OrdinalIgnoreCase) ||
-                    string.Equals(r.Status?.Trim(), "Occupied", StringComparison.OrdinalIgnoreCase));
+                int suiteCount = _liveRooms.Count(r =>
+                    string.Equals(r.RoomType?.Trim(), "Suite", StringComparison.OrdinalIgnoreCase) &&
+                    string.Equals(r.Status?.Trim(), "Available", StringComparison.OrdinalIgnoreCase));
 
-                _checkedInCount = Math.Max(occupiedRooms, checkedInReservations);
-
-                int reservedCount = _liveRooms.Count(r =>
-                    string.Equals(r.Status?.Trim(), "Reserved", StringComparison.OrdinalIgnoreCase));
-
-                _occupancyPercent = (int)Math.Round(((double)(_checkedInCount + reservedCount) / totalRooms) * 100);
-
-                _checkedOutToday = _liveReservations.Count(r =>
-                    (string.Equals(r.Status?.Trim(), "Checked-Out", StringComparison.OrdinalIgnoreCase) ||
-                     string.Equals(r.Status?.Trim(), "CheckedOut", StringComparison.OrdinalIgnoreCase)) &&
-                    r.CheckOutDate.Date == DateTime.Today);
+                lblSingleCount.Text = singleCount.ToString();
+                lblDeluxeCount.Text = deluxeCount.ToString();
+                lblSuiteCount.Text = suiteCount.ToString();
+                LayoutRoomCategoryCards();
 
                 dgvActivity.Rows.Clear();
 
@@ -80,8 +66,6 @@ namespace UI
                         res.Status
                     );
                 }
-
-                pnlRingCanvas.Invalidate();
             }
             catch (Exception ex)
             {

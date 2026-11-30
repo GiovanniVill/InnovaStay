@@ -430,7 +430,7 @@ namespace UI
             btnAddFoodLaundry.Name = "btnAddFoodLaundry";
             btnAddFoodLaundry.Size = new Size(132, 30);
             btnAddFoodLaundry.TabIndex = 1;
-            btnAddFoodLaundry.Text = "+ Food / Laundry";
+            btnAddFoodLaundry.Text = "Food / Laundry";
             btnAddFoodLaundry.UseVisualStyleBackColor = false;
             // 
             // lblColDesc
@@ -541,7 +541,7 @@ namespace UI
             lblOtherChargesHint.Name = "lblOtherChargesHint";
             lblOtherChargesHint.Size = new Size(139, 13);
             lblOtherChargesHint.TabIndex = 13;
-            lblOtherChargesHint.Text = "(Food, laundry, extra bed)";
+            lblOtherChargesHint.Text = "(Food, laundry, extra pillow)";
             // 
             // lblOtherRateVal
             // 
@@ -1017,18 +1017,20 @@ namespace UI
                 lblItem.Name = "lblItem";
                 lblItem.Text = "Item / Service:";
 
+                cmbPreset.DropDownStyle = ComboBoxStyle.DropDownList;
                 cmbPreset.Font = new Font("Segoe UI", 9.5F);
                 cmbPreset.Items.AddRange(new object[]
                 {
-                    "Food / Room Service",
-                    "Laundry Service",
-                    "Extra Bed / Pillow",
-                    "Mini-Bar Consumption"
+                    "Breakfast / Meal",
+                    "Room Service Food",
+                    "Laundry & Pressing",
+                    "Express Laundry",
+                    "Extra Pillow"
                 });
                 cmbPreset.Location = new Point(130, 23);
                 cmbPreset.Name = "cmbPreset";
+                cmbPreset.SelectedIndex = 0;
                 cmbPreset.Size = new Size(250, 24);
-                cmbPreset.Text = "Food / Room Service";
 
                 lblAmount.AutoSize = true;
                 lblAmount.Font = new Font("Segoe UI", 9F, FontStyle.Bold);

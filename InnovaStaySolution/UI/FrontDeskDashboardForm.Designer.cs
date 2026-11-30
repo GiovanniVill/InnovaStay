@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Drawing;
-using System.Drawing.Drawing2D;
 using System.Linq;
 using System.Windows.Forms;
 
@@ -11,13 +10,10 @@ namespace UI
     {
         private System.ComponentModel.IContainer components = null;
 
-        // InnovaStay Theme Colors (Matched to AdminDashboardForm)
         private static readonly Color SidebarCream = Color.FromArgb(236, 232, 204);
         private static readonly Color DeepNavy = Color.FromArgb(20, 26, 40);
         private static readonly Color OliveGold = Color.FromArgb(184, 172, 102);
         private static readonly Color OliveDark = Color.FromArgb(145, 134, 75);
-        private static readonly Color BorderColor = Color.FromArgb(228, 231, 236);
-        private static readonly Color TextDark = Color.FromArgb(28, 34, 46);
         private static readonly Color TextMuted = Color.FromArgb(115, 122, 134);
         private static readonly Color StatusGreen = Color.FromArgb(46, 125, 50);
         private static readonly Color DangerRed = Color.FromArgb(220, 53, 69);
@@ -47,9 +43,13 @@ namespace UI
             }
 
             StyleSidePanel();
-            Resize += (s, e) => StyleSidePanel();
+            LayoutRoomCategoryCards();
+            Resize += (s, e) =>
+            {
+                StyleSidePanel();
+                LayoutRoomCategoryCards();
+            };
             dgvActivity.CellFormatting += DgvActivity_CellFormatting;
-            pnlRingCanvas.Paint += PnlRingCanvas_Paint;
         }
 
         private void StyleSidePanel()
@@ -107,6 +107,51 @@ namespace UI
             ApplyNavButtonStyle(btnLogout, DangerRed, isLogout: true);
         }
 
+        private void LayoutRoomCategoryCards()
+        {
+            if (pnlDashboardWorkspace == null ||
+                pnlSingleCard == null ||
+                pnlDeluxeCard == null ||
+                pnlSuiteCard == null)
+                return;
+
+            int leftMargin = 24;
+            int rightMargin = 24;
+            int gap = 16;
+            int topY = 62;
+            int cardHeight = 132;
+            int availableWidth = Math.Max(360, pnlDashboardWorkspace.ClientSize.Width - leftMargin - rightMargin);
+            int cardWidth = Math.Max(120, (availableWidth - (gap * 2)) / 3);
+
+            Panel[] cards = { pnlSingleCard, pnlDeluxeCard, pnlSuiteCard };
+            Label[] titles = { lblSingleTitle, lblDeluxeTitle, lblSuiteTitle };
+            Label[] counts = { lblSingleCount, lblDeluxeCount, lblSuiteCount };
+
+            for (int i = 0; i < cards.Length; i++)
+            {
+                int x = leftMargin + i * (cardWidth + gap);
+                cards[i].Location = new Point(x, topY);
+                cards[i].Size = new Size(cardWidth, cardHeight);
+
+                titles[i].Location = new Point(16, 14);
+
+                counts[i].Location = new Point(
+                    Math.Max(16, (cardWidth - counts[i].Width) / 2),
+                    52
+                );
+            }
+
+            if (pnlActivityCard != null)
+            {
+                int activityTop = topY + cardHeight + 16;
+                pnlActivityCard.Location = new Point(leftMargin, activityTop);
+                pnlActivityCard.Size = new Size(
+                    availableWidth,
+                    Math.Max(220, pnlDashboardWorkspace.ClientSize.Height - activityTop - 20)
+                );
+            }
+        }
+
         private void DgvActivity_CellFormatting(object? sender, DataGridViewCellFormattingEventArgs e)
         {
             if (dgvActivity.Columns[e.ColumnIndex].Name == "colStatus" && e.Value != null)
@@ -124,46 +169,6 @@ namespace UI
 
                 e.CellStyle.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             }
-        }
-
-        private void PnlRingCanvas_Paint(object? sender, PaintEventArgs e)
-        {
-            Graphics g = e.Graphics;
-            g.SmoothingMode = SmoothingMode.AntiAlias;
-
-            int size = 76;
-            Rectangle rect = new Rectangle(6, 6, size, size);
-
-            using var bgPen = new Pen(BorderColor, 8);
-            using var activePen = new Pen(OliveGold, 8)
-            {
-                StartCap = LineCap.Round,
-                EndCap = LineCap.Round
-            };
-
-            g.DrawArc(bgPen, rect, 0, 360);
-            g.DrawArc(activePen, rect, -90, (int)(360 * (_occupancyPercent / 100.0)));
-
-            using var font = new Font("Segoe UI", 12F, FontStyle.Bold);
-            using var navyBrush = new SolidBrush(DeepNavy);
-            string text = $"{_occupancyPercent}%";
-            SizeF tSize = g.MeasureString(text, font);
-            g.DrawString(text, font, navyBrush, rect.X + (size / 2) - (tSize.Width / 2), rect.Y + (size / 2) - (tSize.Height / 2));
-
-            int legX = 100;
-            DrawLegendItem(g, $"Occupied: {_checkedInCount}", DeepNavy, legX, 10);
-            DrawLegendItem(g, $"Checked Out: {_checkedOutToday}", OliveDark, legX, 34);
-            DrawLegendItem(g, $"Available: {_availableCount}", StatusGreen, legX, 58);
-        }
-
-        private static void DrawLegendItem(Graphics g, string text, Color color, int x, int y)
-        {
-            using var b = new SolidBrush(color);
-            g.FillRectangle(b, x, y + 3, 8, 8);
-
-            using var textBrush = new SolidBrush(TextDark);
-            using var font = new Font("Segoe UI", 8.5F);
-            g.DrawString(text, font, textBrush, x + 14, y);
         }
 
         private static IEnumerable<Control> GetAllDescendantControls(Control parent)
@@ -190,9 +195,15 @@ namespace UI
             panelMainContent = new Panel();
             pnlDashboardWorkspace = new Panel();
             lblWorkspaceTitle = new Label();
-            pnlOccupancyCard = new Panel();
-            lblOccupancyTitle = new Label();
-            pnlRingCanvas = new Panel();
+            pnlSingleCard = new Panel();
+            lblSingleTitle = new Label();
+            lblSingleCount = new Label();
+            pnlDeluxeCard = new Panel();
+            lblDeluxeTitle = new Label();
+            lblDeluxeCount = new Label();
+            pnlSuiteCard = new Panel();
+            lblSuiteTitle = new Label();
+            lblSuiteCount = new Label();
             pnlActivityCard = new Panel();
             lblActivityTitle = new Label();
             dgvActivity = new DataGridView();
@@ -206,7 +217,9 @@ namespace UI
             panelSidebar.SuspendLayout();
             panelMainContent.SuspendLayout();
             pnlDashboardWorkspace.SuspendLayout();
-            pnlOccupancyCard.SuspendLayout();
+            pnlSingleCard.SuspendLayout();
+            pnlDeluxeCard.SuspendLayout();
+            pnlSuiteCard.SuspendLayout();
             pnlActivityCard.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvActivity).BeginInit();
             SuspendLayout();
@@ -288,7 +301,7 @@ namespace UI
             btnCheckInOut.FlatStyle = FlatStyle.Flat;
             btnCheckInOut.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
             btnCheckInOut.ForeColor = Color.White;
-            btnCheckInOut.Location = new Point(16, 196);
+            btnCheckInOut.Location = new Point(16, 200);
             btnCheckInOut.Name = "btnCheckInOut";
             btnCheckInOut.Size = new Size(178, 40);
             btnCheckInOut.TabIndex = 3;
@@ -327,7 +340,9 @@ namespace UI
             // 
             pnlDashboardWorkspace.BackColor = Color.FromArgb(245, 244, 238);
             pnlDashboardWorkspace.Controls.Add(lblWorkspaceTitle);
-            pnlDashboardWorkspace.Controls.Add(pnlOccupancyCard);
+            pnlDashboardWorkspace.Controls.Add(pnlSingleCard);
+            pnlDashboardWorkspace.Controls.Add(pnlDeluxeCard);
+            pnlDashboardWorkspace.Controls.Add(pnlSuiteCard);
             pnlDashboardWorkspace.Controls.Add(pnlActivityCard);
             pnlDashboardWorkspace.Dock = DockStyle.Fill;
             pnlDashboardWorkspace.Location = new Point(0, 0);
@@ -339,40 +354,111 @@ namespace UI
             // 
             lblWorkspaceTitle.AutoSize = true;
             lblWorkspaceTitle.Font = new Font("Segoe UI", 15F, FontStyle.Bold);
+            lblWorkspaceTitle.ForeColor = Color.FromArgb(20, 26, 40);
             lblWorkspaceTitle.Location = new Point(24, 18);
             lblWorkspaceTitle.Name = "lblWorkspaceTitle";
             lblWorkspaceTitle.Size = new Size(222, 28);
             lblWorkspaceTitle.TabIndex = 0;
             lblWorkspaceTitle.Text = "Front Desk Dashboard";
             // 
-            // pnlOccupancyCard
+            // pnlSingleCard
             // 
-            pnlOccupancyCard.BackColor = Color.White;
-            pnlOccupancyCard.BorderStyle = BorderStyle.FixedSingle;
-            pnlOccupancyCard.Controls.Add(lblOccupancyTitle);
-            pnlOccupancyCard.Controls.Add(pnlRingCanvas);
-            pnlOccupancyCard.Location = new Point(24, 62);
-            pnlOccupancyCard.Name = "pnlOccupancyCard";
-            pnlOccupancyCard.Size = new Size(320, 148);
-            pnlOccupancyCard.TabIndex = 1;
+            pnlSingleCard.BackColor = Color.White;
+            pnlSingleCard.BorderStyle = BorderStyle.FixedSingle;
+            pnlSingleCard.Controls.Add(lblSingleTitle);
+            pnlSingleCard.Controls.Add(lblSingleCount);
+            pnlSingleCard.Location = new Point(24, 62);
+            pnlSingleCard.Name = "pnlSingleCard";
+            pnlSingleCard.Size = new Size(330, 132);
+            pnlSingleCard.TabIndex = 1;
             // 
-            // lblOccupancyTitle
+            // lblSingleTitle
             // 
-            lblOccupancyTitle.AutoSize = true;
-            lblOccupancyTitle.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-            lblOccupancyTitle.Location = new Point(14, 12);
-            lblOccupancyTitle.Name = "lblOccupancyTitle";
-            lblOccupancyTitle.Size = new Size(176, 17);
-            lblOccupancyTitle.TabIndex = 0;
-            lblOccupancyTitle.Text = "Room Occupancy Overview";
+            lblSingleTitle.AutoSize = true;
+            lblSingleTitle.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
+            lblSingleTitle.ForeColor = Color.FromArgb(20, 26, 40);
+            lblSingleTitle.Location = new Point(16, 14);
+            lblSingleTitle.Name = "lblSingleTitle";
+            lblSingleTitle.Size = new Size(72, 19);
+            lblSingleTitle.TabIndex = 0;
+            lblSingleTitle.Text = "SINGLE";
             // 
-            // pnlRingCanvas
+            // lblSingleCount
             // 
-            pnlRingCanvas.BackColor = Color.White;
-            pnlRingCanvas.Location = new Point(14, 38);
-            pnlRingCanvas.Name = "pnlRingCanvas";
-            pnlRingCanvas.Size = new Size(290, 96);
-            pnlRingCanvas.TabIndex = 0;
+            lblSingleCount.AutoSize = true;
+            lblSingleCount.Font = new Font("Segoe UI", 22F, FontStyle.Bold);
+            lblSingleCount.ForeColor = Color.FromArgb(145, 134, 75);
+            lblSingleCount.Location = new Point(150, 52);
+            lblSingleCount.Name = "lblSingleCount";
+            lblSingleCount.Size = new Size(34, 41);
+            lblSingleCount.TabIndex = 1;
+            lblSingleCount.Text = "0";
+            // 
+            // pnlDeluxeCard
+            // 
+            pnlDeluxeCard.BackColor = Color.White;
+            pnlDeluxeCard.BorderStyle = BorderStyle.FixedSingle;
+            pnlDeluxeCard.Controls.Add(lblDeluxeTitle);
+            pnlDeluxeCard.Controls.Add(lblDeluxeCount);
+            pnlDeluxeCard.Location = new Point(370, 62);
+            pnlDeluxeCard.Name = "pnlDeluxeCard";
+            pnlDeluxeCard.Size = new Size(330, 132);
+            pnlDeluxeCard.TabIndex = 2;
+            // 
+            // lblDeluxeTitle
+            // 
+            lblDeluxeTitle.AutoSize = true;
+            lblDeluxeTitle.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
+            lblDeluxeTitle.ForeColor = Color.FromArgb(20, 26, 40);
+            lblDeluxeTitle.Location = new Point(16, 14);
+            lblDeluxeTitle.Name = "lblDeluxeTitle";
+            lblDeluxeTitle.Size = new Size(80, 19);
+            lblDeluxeTitle.TabIndex = 0;
+            lblDeluxeTitle.Text = "DELUXE";
+            // 
+            // lblDeluxeCount
+            // 
+            lblDeluxeCount.AutoSize = true;
+            lblDeluxeCount.Font = new Font("Segoe UI", 22F, FontStyle.Bold);
+            lblDeluxeCount.ForeColor = Color.FromArgb(145, 134, 75);
+            lblDeluxeCount.Location = new Point(150, 52);
+            lblDeluxeCount.Name = "lblDeluxeCount";
+            lblDeluxeCount.Size = new Size(34, 41);
+            lblDeluxeCount.TabIndex = 1;
+            lblDeluxeCount.Text = "0";
+            // 
+            // pnlSuiteCard
+            // 
+            pnlSuiteCard.BackColor = Color.White;
+            pnlSuiteCard.BorderStyle = BorderStyle.FixedSingle;
+            pnlSuiteCard.Controls.Add(lblSuiteTitle);
+            pnlSuiteCard.Controls.Add(lblSuiteCount);
+            pnlSuiteCard.Location = new Point(716, 62);
+            pnlSuiteCard.Name = "pnlSuiteCard";
+            pnlSuiteCard.Size = new Size(330, 132);
+            pnlSuiteCard.TabIndex = 3;
+            // 
+            // lblSuiteTitle
+            // 
+            lblSuiteTitle.AutoSize = true;
+            lblSuiteTitle.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
+            lblSuiteTitle.ForeColor = Color.FromArgb(20, 26, 40);
+            lblSuiteTitle.Location = new Point(16, 14);
+            lblSuiteTitle.Name = "lblSuiteTitle";
+            lblSuiteTitle.Size = new Size(65, 19);
+            lblSuiteTitle.TabIndex = 0;
+            lblSuiteTitle.Text = "SUITE";
+            // 
+            // lblSuiteCount
+            // 
+            lblSuiteCount.AutoSize = true;
+            lblSuiteCount.Font = new Font("Segoe UI", 22F, FontStyle.Bold);
+            lblSuiteCount.ForeColor = Color.FromArgb(145, 134, 75);
+            lblSuiteCount.Location = new Point(150, 52);
+            lblSuiteCount.Name = "lblSuiteCount";
+            lblSuiteCount.Size = new Size(34, 41);
+            lblSuiteCount.TabIndex = 1;
+            lblSuiteCount.Text = "0";
             // 
             // pnlActivityCard
             // 
@@ -381,10 +467,10 @@ namespace UI
             pnlActivityCard.BorderStyle = BorderStyle.FixedSingle;
             pnlActivityCard.Controls.Add(lblActivityTitle);
             pnlActivityCard.Controls.Add(dgvActivity);
-            pnlActivityCard.Location = new Point(24, 224);
+            pnlActivityCard.Location = new Point(24, 210);
             pnlActivityCard.Name = "pnlActivityCard";
-            pnlActivityCard.Size = new Size(1022, 472);
-            pnlActivityCard.TabIndex = 2;
+            pnlActivityCard.Size = new Size(1022, 486);
+            pnlActivityCard.TabIndex = 4;
             // 
             // lblActivityTitle
             // 
@@ -411,7 +497,7 @@ namespace UI
             dgvActivity.ReadOnly = true;
             dgvActivity.RowHeadersVisible = false;
             dgvActivity.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvActivity.Size = new Size(994, 416);
+            dgvActivity.Size = new Size(994, 430);
             dgvActivity.TabIndex = 0;
             // 
             // colGuestId
@@ -466,19 +552,24 @@ namespace UI
             Name = "FrontDeskDashboardForm";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "InnovaStay - Front Desk Dashboard";
-            WindowState = FormWindowState.Maximized;
             Load += FrontDeskDashboardForm_Load;
             panelSidebar.ResumeLayout(false);
             panelSidebar.PerformLayout();
             panelMainContent.ResumeLayout(false);
             pnlDashboardWorkspace.ResumeLayout(false);
             pnlDashboardWorkspace.PerformLayout();
-            pnlOccupancyCard.ResumeLayout(false);
-            pnlOccupancyCard.PerformLayout();
+            pnlSingleCard.ResumeLayout(false);
+            pnlSingleCard.PerformLayout();
+            pnlDeluxeCard.ResumeLayout(false);
+            pnlDeluxeCard.PerformLayout();
+            pnlSuiteCard.ResumeLayout(false);
+            pnlSuiteCard.PerformLayout();
             pnlActivityCard.ResumeLayout(false);
             pnlActivityCard.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)dgvActivity).EndInit();
             ResumeLayout(false);
+
+            ApplyFrontDeskThemeAndControls();
         }
 
         #endregion
@@ -493,9 +584,15 @@ namespace UI
         private Panel panelMainContent;
         private Panel pnlDashboardWorkspace;
         private Label lblWorkspaceTitle;
-        private Panel pnlOccupancyCard;
-        private Label lblOccupancyTitle;
-        private Panel pnlRingCanvas;
+        private Panel pnlSingleCard;
+        private Label lblSingleTitle;
+        private Label lblSingleCount;
+        private Panel pnlDeluxeCard;
+        private Label lblDeluxeTitle;
+        private Label lblDeluxeCount;
+        private Panel pnlSuiteCard;
+        private Label lblSuiteTitle;
+        private Label lblSuiteCount;
         private Panel pnlActivityCard;
         private Label lblActivityTitle;
         private DataGridView dgvActivity;

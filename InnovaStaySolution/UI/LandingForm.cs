@@ -135,12 +135,59 @@ namespace UI
             return Math.Max(1, (int)(_nudRoomsWanted?.Value ?? 1));
         }
 
+        private static int GetRoomCapacity(RoomModel room)
+        {
+            return RoomMaintenanceForm.ResolveRoomSpecs(room).MaxGuests;
+        }
+
+        private int GetSelectedCartCapacity()
+        {
+            return _selectedRoomCart.Sum(GetRoomCapacity);
+        }
+
+        private bool DoesRoomFitRequestedGuests(RoomModel room, int totalGuests, int roomsWanted)
+        {
+            int roomCapacity = GetRoomCapacity(room);
+
+            if (roomsWanted <= 1 && _selectedRoomCart.Count == 0)
+            {
+                return roomCapacity >= totalGuests;
+            }
+
+            if (_selectedRoomCart.Any(c => c.RoomId == room.RoomId))
+            {
+                return true;
+            }
+
+            int remainingSlots = roomsWanted - _selectedRoomCart.Count;
+            if (remainingSlots <= 0)
+            {
+                return false;
+            }
+
+            int currentCapacity = GetSelectedCartCapacity();
+            int neededCapacity = Math.Max(0, totalGuests - currentCapacity);
+
+            if (neededCapacity == 0)
+            {
+                return true;
+            }
+
+            if (remainingSlots == 1)
+            {
+                return roomCapacity >= neededCapacity;
+            }
+
+            return roomCapacity > 0;
+        }
+
         private void RefreshRoomCartBar()
         {
             if (_pnlRoomCart == null || _lblCartSummary == null || _btnClearCart == null || _btnCheckoutCart == null)
                 return;
 
             int wanted = GetRoomsWanted();
+            int totalGuests = GetTotalGuestsRequested();
             bool showCart = wanted > 1 || _selectedRoomCart.Count > 0;
             _pnlRoomCart.Visible = showCart;
 
@@ -151,26 +198,41 @@ namespace UI
             }
 
             decimal nightlySum = _selectedRoomCart.Sum(r => r.PricePerNight);
+            int cartCapacity = GetSelectedCartCapacity();
             string roomTags = _selectedRoomCart.Count == 0
-                ? "Click '+ Add Room' on any available room card below"
+                ? $"Select rooms fitting {totalGuests} guest(s)"
                 : string.Join(", ", _selectedRoomCart.Select(r => $"#{r.RoomNumber} ({r.RoomType})"));
 
             _lblCartSummary.Text =
-                $"Room Cart ({_selectedRoomCart.Count}/{wanted} selected):  {roomTags}   |   PHP {nightlySum:N2}/night";
+                $"Room Cart ({_selectedRoomCart.Count}/{wanted} selected, {cartCapacity}/{totalGuests} guests):  {roomTags}   |   PHP {nightlySum:N2}/night";
 
-            _btnCheckoutCart.Enabled = _selectedRoomCart.Count > 0;
-            _btnCheckoutCart.Text = _selectedRoomCart.Count == wanted
+            bool hasEnoughCapacity = _selectedRoomCart.Count > 0 && cartCapacity >= totalGuests;
+            _btnCheckoutCart.Enabled = hasEnoughCapacity;
+            _btnCheckoutCart.Text = hasEnoughCapacity
                 ? $"Proceed to Reserve ({_selectedRoomCart.Count} Rooms)"
-                : $"Reserve ({_selectedRoomCart.Count}/{wanted} Rooms)";
+                : $"Need {Math.Max(0, totalGuests - cartCapacity)} More Capacity";
 
             CenterLandingSections();
         }
 
         private void OpenCartReservationModal()
         {
+            int totalGuests = GetTotalGuestsRequested();
+            int cartCapacity = GetSelectedCartCapacity();
+
             if (_selectedRoomCart.Count == 0)
             {
                 MessageBox.Show("Please add at least one room to your cart first.", "Room Cart Empty", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            if (cartCapacity < totalGuests)
+            {
+                MessageBox.Show(
+                    $"Selected rooms hold up to {cartCapacity} guest(s), which is not enough for {totalGuests} guest(s). Add another room or adjust Adults/Children.",
+                    "Insufficient Room Capacity",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
                 return;
             }
 
@@ -181,7 +243,7 @@ namespace UI
                 _selectedRoomCart.ToList(),
                 checkIn,
                 checkOut,
-                GetTotalGuestsRequested());
+                totalGuests);
 
             if (detailsForm.ShowDialog(this) == DialogResult.OK)
             {
@@ -352,17 +414,20 @@ namespace UI
             });
 
             string typeFilter = cmbSearchRoomType.SelectedItem?.ToString() ?? "All Room Types";
+            int totalGuests = GetTotalGuestsRequested();
+            int roomsWanted = GetRoomsWanted();
 
             var filtered = _allRooms
                 .Where(r => !string.Equals(r.Status, "Maintenance", StringComparison.OrdinalIgnoreCase)
                           && !string.Equals(r.Status, "Out of Service", StringComparison.OrdinalIgnoreCase))
                 .Where(r => !IsRoomCheckedInOrOccupied(r, checkedInRoomIds))
                 .Where(r => typeFilter == "All Room Types" || string.Equals(r.RoomType, typeFilter, StringComparison.OrdinalIgnoreCase))
+                .Where(r => DoesRoomFitRequestedGuests(r, totalGuests, roomsWanted))
                 .ToList();
 
             lblFeaturedTitle.Text = hasStayWindow
-                ? $"Available Rooms ({checkIn:MMM dd, hh:mm tt} → {checkOut:MMM dd, hh:mm tt})"
-                : "Available Rooms & Suites";
+                ? $"Available Rooms for {totalGuests} Guest(s) ({checkIn:MMM dd, hh:mm tt} → {checkOut:MMM dd, hh:mm tt})"
+                : $"Available Rooms & Suites ({totalGuests} Guest(s))";
 
             flpFeaturedRooms.Controls.Clear();
             RefreshRoomCartBar();
@@ -371,7 +436,7 @@ namespace UI
             {
                 var emptyLbl = new Label
                 {
-                    Text = "No rooms match your selected criteria.",
+                    Text = $"No rooms fit {totalGuests} guest(s) for your selected criteria. Try adjusting Adults, Children, or Rooms wanted.",
                     Font = new Font("Segoe UI", 10.5F),
                     ForeColor = Color.FromArgb(95, 102, 114),
                     AutoSize = true,
@@ -382,8 +447,6 @@ namespace UI
                 return;
             }
 
-            int totalGuests = GetTotalGuestsRequested();
-            int roomsWanted = GetRoomsWanted();
             DateTime effectiveCheckIn = hasStayWindow ? checkIn : DateTime.Now;
             DateTime effectiveCheckOut = hasStayWindow ? checkOut : DateTime.Today.AddDays(1).AddHours(12);
 
