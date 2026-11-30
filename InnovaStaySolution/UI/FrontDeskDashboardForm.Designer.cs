@@ -288,7 +288,7 @@ namespace UI
             btnCheckInOut.FlatStyle = FlatStyle.Flat;
             btnCheckInOut.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
             btnCheckInOut.ForeColor = Color.White;
-            btnCheckInOut.Location = new Point(16, 200);
+            btnCheckInOut.Location = new Point(16, 196);
             btnCheckInOut.Name = "btnCheckInOut";
             btnCheckInOut.Size = new Size(178, 40);
             btnCheckInOut.TabIndex = 3;
@@ -478,8 +478,6 @@ namespace UI
             pnlActivityCard.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)dgvActivity).EndInit();
             ResumeLayout(false);
-
-            ApplyFrontDeskThemeAndControls();
         }
 
         #endregion
