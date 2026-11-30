@@ -22,6 +22,7 @@ namespace UI
         private readonly DateTime _checkIn;
         private readonly DateTime _checkOut;
         private readonly int _guestCount;
+        private int _loadedReturningGuestId;
 
         public ReservationDetailsForm(
             IEnumerable<RoomModel> selectedRooms,
@@ -73,59 +74,45 @@ namespace UI
             LoadReturningGuestFromLookup(txtReturningLookup.Text);
         }
 
-        private void LoadReturningGuestFromLookup(string rawQuery)
+        private void LoadReturningGuestFromLookup(string rawIdNumber)
         {
-            string query = rawQuery.Trim();
-            if (string.IsNullOrWhiteSpace(query))
+            string idNumberQuery = rawIdNumber.Trim();
+            if (string.IsNullOrWhiteSpace(idNumberQuery))
             {
                 MessageBox.Show(
-                    "Enter a returning guest's Email, Contact number, Guest ID, or Name to load their details.",
-                    "Returning Guest Lookup",
+                    "Enter the returning guest's Government ID Number to load their profile.",
+                    "ID Number Required",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Information);
                 txtReturningLookup.Focus();
                 return;
             }
 
-            string normalizedQuery = query.TrimStart('#').Trim();
-            var guests = _guestController.GetAllGuests() ?? new List<GuestModel>();
-
-            GuestModel? match = null;
-            if (int.TryParse(normalizedQuery, out int guestIdQuery) && guestIdQuery > 0)
-            {
-                match = guests.FirstOrDefault(g => g.GuestId == guestIdQuery);
-            }
-
-            match ??= guests.FirstOrDefault(g =>
-                (!string.IsNullOrWhiteSpace(g.Email) &&
-                 string.Equals(g.Email.Trim(), normalizedQuery, StringComparison.OrdinalIgnoreCase)) ||
-                (!string.IsNullOrWhiteSpace(g.PhoneNumber) &&
-                 string.Equals(g.PhoneNumber.Trim(), normalizedQuery, StringComparison.OrdinalIgnoreCase)) ||
-                (!string.IsNullOrWhiteSpace(g.FullName) &&
-                 g.FullName.Trim().Contains(normalizedQuery, StringComparison.OrdinalIgnoreCase)));
-
-            match ??= TryFindGuestInSql(normalizedQuery);
+            GuestModel? match = _guestController.FindGuestByIdNumber(idNumberQuery)
+                               ?? TryFindGuestByIdNumberInSql(idNumberQuery);
 
             if (match == null)
             {
+                _loadedReturningGuestId = 0;
                 MessageBox.Show(
-                    $"No existing guest record found matching \"{query}\".",
-                    "Guest Not Found",
+                    $"No existing guest record found with ID Number \"{idNumberQuery}\".",
+                    "ID Number Not Found",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Warning);
                 txtReturningLookup.Focus();
                 return;
             }
 
+            _loadedReturningGuestId = match.GuestId;
             ApplyGuestProfileToForm(match);
             MessageBox.Show(
-                $"Loaded returning guest #{match.GuestId} ({txtFirstName.Text} {txtLastName.Text}). You can now submit this new stay.",
+                $"Loaded returning guest #{match.GuestId} ({txtFirstName.Text} {txtLastName.Text}) via ID #{match.IdNumber}.",
                 "Returning Guest Loaded",
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Information);
         }
 
-        private static GuestModel? TryFindGuestInSql(string query)
+        private static GuestModel? TryFindGuestByIdNumberInSql(string idNumberQuery)
         {
             try
             {
@@ -135,12 +122,9 @@ namespace UI
                 using var cmd = new SqlCommand(@"
                     SELECT TOP 1 *
                     FROM [dbo].[tbl_Guests]
-                    WHERE CAST([guest_id] AS NVARCHAR(50)) = @Exact
-                       OR LOWER(LTRIM(RTRIM(ISNULL([email], '')))) = LOWER(@Exact)
-                       OR LTRIM(RTRIM(ISNULL([phone_number], ''))) = @Exact
-                       OR LOWER(ISNULL([first_name], '') + ' ' + ISNULL([last_name], '')) LIKE LOWER(@Like);", conn);
-                cmd.Parameters.Add("@Exact", SqlDbType.NVarChar, 200).Value = query;
-                cmd.Parameters.Add("@Like", SqlDbType.NVarChar, 220).Value = $"%{query}%";
+                    WHERE LTRIM(RTRIM(ISNULL([id_number], ''))) <> ''
+                      AND LOWER(LTRIM(RTRIM([id_number]))) = LOWER(@IdNumber);", conn);
+                cmd.Parameters.Add("@IdNumber", SqlDbType.NVarChar, 100).Value = idNumberQuery.Trim();
 
                 using var reader = cmd.ExecuteReader();
                 if (!reader.Read()) return null;
@@ -473,26 +457,54 @@ namespace UI
 
             var existingGuests = _guestController.GetAllGuests() ?? new List<GuestModel>();
 
-            GuestModel? existingMatch = existingGuests.FirstOrDefault(g =>
-                (!string.IsNullOrWhiteSpace(email) &&
-                 string.Equals(g.Email?.Trim(), email, StringComparison.OrdinalIgnoreCase)));
+            // Check if this ID number already belongs to a guest in the database
+            GuestModel? idOwner = existingGuests.FirstOrDefault(g =>
+                !string.IsNullOrWhiteSpace(g.IdNumber) &&
+                string.Equals(g.IdNumber.Trim(), idNumber.Trim(), StringComparison.OrdinalIgnoreCase));
 
-            if (existingMatch != null && existingMatch.GuestId > 0)
+            // If user loaded a returning guest by ID number, allow updating that same guest record
+            // unless they changed the ID number to one owned by a different guest
+            if (_loadedReturningGuestId > 0)
             {
-                existingMatch.FirstName = firstName;
-                existingMatch.MiddleName = middleInitial;
-                existingMatch.LastName = lastName;
-                existingMatch.PhoneNumber = contact;
-                existingMatch.Email = email;
-                existingMatch.Address = address;
-                existingMatch.Age = age;
-                existingMatch.DateOfBirth = dob;
-                existingMatch.IdType = idType;
-                existingMatch.IdNumber = idNumber;
+                if (idOwner != null && idOwner.GuestId != _loadedReturningGuestId)
+                {
+                    guestErrorMessage = $"ID number \"{idNumber.Trim()}\" is already registered to another guest ({idOwner.FirstName} {idOwner.LastName}).";
+                    return 0;
+                }
 
-                _guestController.UpdateGuest(existingMatch);
-                UpdateGuestProfileInSql(existingMatch.GuestId, firstName, middleInitial, lastName, contact, email, address, age, dob, idType, idNumber);
-                return existingMatch.GuestId;
+                GuestModel? targetGuest = existingGuests.FirstOrDefault(g => g.GuestId == _loadedReturningGuestId);
+                if (targetGuest != null)
+                {
+                    targetGuest.FirstName = firstName;
+                    targetGuest.MiddleName = middleInitial;
+                    targetGuest.LastName = lastName;
+                    targetGuest.PhoneNumber = contact;
+                    targetGuest.Email = email;
+                    targetGuest.Address = address;
+                    targetGuest.Age = age;
+                    targetGuest.DateOfBirth = dob;
+                    targetGuest.IdType = idType;
+                    targetGuest.IdNumber = idNumber;
+
+                    var (updated, updateMsg) = _guestController.UpdateGuest(targetGuest);
+                    if (!updated)
+                    {
+                        guestErrorMessage = updateMsg;
+                        return 0;
+                    }
+
+                    UpdateGuestProfileInSql(targetGuest.GuestId, firstName, middleInitial, lastName, contact, email, address, age, dob, idType, idNumber);
+                    return targetGuest.GuestId;
+                }
+            }
+
+            // For a new booking without loading a returning guest, block any duplicate ID number
+            if (idOwner != null && idOwner.GuestId > 0)
+            {
+                guestErrorMessage =
+                    $"ID number \"{idNumber.Trim()}\" is already registered to {idOwner.FirstName} {idOwner.LastName} (Guest #{idOwner.GuestId}).\n" +
+                    "Use \"Find by ID Number\" at the top if this is a returning guest, or enter a unique ID number.";
+                return 0;
             }
 
             var newGuest = new GuestModel
@@ -512,29 +524,6 @@ namespace UI
             var (added, message) = _guestController.AddGuest(newGuest);
             if (!added)
             {
-                var refreshedOnConflict = _guestController.GetAllGuests() ?? new List<GuestModel>();
-                var emailOwner = !string.IsNullOrWhiteSpace(email)
-                    ? refreshedOnConflict.FirstOrDefault(g =>
-                        string.Equals(g.Email?.Trim(), email, StringComparison.OrdinalIgnoreCase))
-                    : null;
-
-                if (emailOwner != null && emailOwner.GuestId > 0)
-                {
-                    emailOwner.FirstName = firstName;
-                    emailOwner.MiddleName = middleInitial;
-                    emailOwner.LastName = lastName;
-                    emailOwner.PhoneNumber = contact;
-                    emailOwner.Address = address;
-                    emailOwner.Age = age;
-                    emailOwner.DateOfBirth = dob;
-                    emailOwner.IdType = idType;
-                    emailOwner.IdNumber = idNumber;
-
-                    _guestController.UpdateGuest(emailOwner);
-                    UpdateGuestProfileInSql(emailOwner.GuestId, firstName, middleInitial, lastName, contact, email, address, age, dob, idType, idNumber);
-                    return emailOwner.GuestId;
-                }
-
                 guestErrorMessage = message;
                 return 0;
             }
@@ -543,8 +532,8 @@ namespace UI
             var createdGuest = refreshedGuests
                 .OrderByDescending(g => g.GuestId)
                 .FirstOrDefault(g =>
-                    !string.IsNullOrWhiteSpace(email) &&
-                    string.Equals(g.Email?.Trim(), email, StringComparison.OrdinalIgnoreCase));
+                    !string.IsNullOrWhiteSpace(g.IdNumber) &&
+                    string.Equals(g.IdNumber.Trim(), idNumber.Trim(), StringComparison.OrdinalIgnoreCase));
 
             if (createdGuest != null && createdGuest.GuestId > 0)
             {
@@ -703,6 +692,20 @@ namespace UI
             if (string.IsNullOrWhiteSpace(idNumber))
             {
                 MessageBox.Show("ID number (*) is required.", "Required Field", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtIdNumber.Focus();
+                return;
+            }
+
+            // Early duplicate ID number check before opening QR payment dialog
+            int? allowedGuestId = _loadedReturningGuestId > 0 ? _loadedReturningGuestId : null;
+            if (_guestController.IsIdNumberTaken(idNumber, allowedGuestId))
+            {
+                MessageBox.Show(
+                    $"ID number \"{idNumber}\" is already registered to another guest.\n" +
+                    "If this is a returning guest, enter their ID number in \"Find by ID Number\" at the top first.",
+                    "Duplicate ID Number",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
                 txtIdNumber.Focus();
                 return;
             }

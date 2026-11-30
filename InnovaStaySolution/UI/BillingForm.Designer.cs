@@ -20,438 +20,647 @@ namespace UI
 
         private void InitializeComponent()
         {
-            pnlTopBar = new System.Windows.Forms.Panel();
-            lblTitle = new System.Windows.Forms.Label();
-            lblSubtitle = new System.Windows.Forms.Label();
-
-            pnlLeftCol = new System.Windows.Forms.Panel();
-            lblSearchSection = new System.Windows.Forms.Label();
-            txtGuestSearch = new System.Windows.Forms.TextBox();
-            btnSearchGuest = new System.Windows.Forms.Button();
-            cmbActiveStays = new System.Windows.Forms.ComboBox();
-            pnlStayMeta = new System.Windows.Forms.Panel();
-            lblResIdValue = new System.Windows.Forms.Label();
-            lblStatusValue = new System.Windows.Forms.Label();
-            lblGuestValue = new System.Windows.Forms.Label();
-            lblRoomValue = new System.Windows.Forms.Label();
-            lblStayValue = new System.Windows.Forms.Label();
-            lblCheckInValue = new System.Windows.Forms.Label();
-            lblCheckOutValue = new System.Windows.Forms.Label();
-
-            lblPaySection = new System.Windows.Forms.Label();
-            lblPMethod = new System.Windows.Forms.Label();
-            cmbPaymentMethod = new System.Windows.Forms.ComboBox();
-            lblAmountDueCaption = new System.Windows.Forms.Label();
-            lblAmountDueValue = new System.Windows.Forms.Label();
-            lblAmountReceivedCaption = new System.Windows.Forms.Label();
-            txtPaymentAmount = new System.Windows.Forms.TextBox();
-            lblChangeCaption = new System.Windows.Forms.Label();
-            lblChangeValue = new System.Windows.Forms.Label();
-            btnPay = new System.Windows.Forms.Button();
-
-            pnlRightCol = new System.Windows.Forms.Panel();
-            lblFolioSection = new System.Windows.Forms.Label();
-            btnAddFoodLaundry = new System.Windows.Forms.Button();
-            btnViewAddOns = new System.Windows.Forms.Button();
-
-            lblColDesc = new System.Windows.Forms.Label();
-            lblColRate = new System.Windows.Forms.Label();
-            lblColQty = new System.Windows.Forms.Label();
-            lblColAmount = new System.Windows.Forms.Label();
-            pnlHeaderLine = new System.Windows.Forms.Panel();
-
-            lblRoomChargesDesc = new System.Windows.Forms.Label();
-            lblRoomRateVal = new System.Windows.Forms.Label();
-            lblRoomQtyVal = new System.Windows.Forms.Label();
-            lblRoomAmountVal = new System.Windows.Forms.Label();
-
-            lblOtherChargesDesc = new System.Windows.Forms.Label();
-            lblOtherChargesHint = new System.Windows.Forms.Label();
-            lblOtherRateVal = new System.Windows.Forms.Label();
-            lblOtherQtyVal = new System.Windows.Forms.Label();
-            lblOtherAmountVal = new System.Windows.Forms.Label();
-
-            lblFeeCreditDesc = new System.Windows.Forms.Label();
-            lblFeeCreditHint = new System.Windows.Forms.Label();
-            lblFeeCreditAmountVal = new System.Windows.Forms.Label();
-
-            pnlTotalLine = new System.Windows.Forms.Panel();
-            lblBalanceDueCaption = new System.Windows.Forms.Label();
-            lblBalanceDue = new System.Windows.Forms.Label();
-            lblFeeNoteLine = new System.Windows.Forms.Label();
-
+            pnlTopBar = new Panel();
+            lblTitle = new Label();
+            lblSubtitle = new Label();
+            pnlLeftCol = new Panel();
+            lblSearchSection = new Label();
+            txtGuestSearch = new TextBox();
+            btnSearchGuest = new Button();
+            cmbActiveStays = new ComboBox();
+            pnlStayMeta = new Panel();
+            lblGuestValue = new Label();
+            lblStatusValue = new Label();
+            lblResIdValue = new Label();
+            lblRoomValue = new Label();
+            lblStayValue = new Label();
+            lblCheckInValue = new Label();
+            lblCheckOutValue = new Label();
+            lblPaySection = new Label();
+            lblPMethod = new Label();
+            cmbPaymentMethod = new ComboBox();
+            lblAmountDueCaption = new Label();
+            lblAmountDueValue = new Label();
+            lblAmountReceivedCaption = new Label();
+            txtPaymentAmount = new TextBox();
+            lblChangeCaption = new Label();
+            lblChangeValue = new Label();
+            btnPay = new Button();
+            pnlRightCol = new Panel();
+            lblFolioSection = new Label();
+            btnAddFoodLaundry = new Button();
+            lblColDesc = new Label();
+            lblColRate = new Label();
+            lblColQty = new Label();
+            lblColAmount = new Label();
+            pnlHeaderLine = new Panel();
+            lblRoomChargesDesc = new Label();
+            lblRoomRateVal = new Label();
+            lblRoomQtyVal = new Label();
+            lblRoomAmountVal = new Label();
+            lblOtherChargesDesc = new Label();
+            lblOtherChargesHint = new Label();
+            lblOtherRateVal = new Label();
+            lblOtherQtyVal = new Label();
+            lblOtherAmountVal = new Label();
+            lblFeeCreditDesc = new Label();
+            lblFeeCreditHint = new Label();
+            lblFeeCreditAmountVal = new Label();
+            pnlTotalLine = new Panel();
+            lblBalanceDueCaption = new Label();
+            lblBalanceDue = new Label();
+            lblFeeNoteLine = new Label();
             pnlTopBar.SuspendLayout();
             pnlLeftCol.SuspendLayout();
             pnlStayMeta.SuspendLayout();
             pnlRightCol.SuspendLayout();
             SuspendLayout();
-
             // 
             // pnlTopBar
             // 
-            pnlTopBar.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
-            pnlTopBar.BackColor = System.Drawing.Color.FromArgb(20, 26, 40);
-            pnlTopBar.Location = new System.Drawing.Point(0, 0);
+            pnlTopBar.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            pnlTopBar.BackColor = Color.FromArgb(20, 26, 40);
+            pnlTopBar.Controls.Add(lblTitle);
+            pnlTopBar.Controls.Add(lblSubtitle);
+            pnlTopBar.Location = new Point(0, 0);
             pnlTopBar.Name = "pnlTopBar";
-            pnlTopBar.Size = new System.Drawing.Size(1100, 62);
-
+            pnlTopBar.Size = new Size(1100, 62);
+            pnlTopBar.TabIndex = 2;
+            // 
+            // lblTitle
+            // 
             lblTitle.AutoSize = true;
-            lblTitle.Font = new System.Drawing.Font("Segoe UI", 14.5F, System.Drawing.FontStyle.Bold);
-            lblTitle.ForeColor = System.Drawing.Color.White;
-            lblTitle.Location = new System.Drawing.Point(24, 10);
+            lblTitle.Font = new Font("Segoe UI", 14.5F, FontStyle.Bold);
+            lblTitle.ForeColor = Color.White;
+            lblTitle.Location = new Point(24, 10);
             lblTitle.Name = "lblTitle";
+            lblTitle.Size = new Size(347, 28);
+            lblTitle.TabIndex = 0;
             lblTitle.Text = "Post-Checkout Billing && Settlement";
-
+            // 
+            // lblSubtitle
+            // 
             lblSubtitle.AutoSize = true;
-            lblSubtitle.Font = new System.Drawing.Font("Segoe UI", 8.5F);
-            lblSubtitle.ForeColor = System.Drawing.Color.FromArgb(215, 210, 175);
-            lblSubtitle.Location = new System.Drawing.Point(25, 36);
+            lblSubtitle.Font = new Font("Segoe UI", 8.5F);
+            lblSubtitle.ForeColor = Color.FromArgb(215, 210, 175);
+            lblSubtitle.Location = new Point(25, 36);
             lblSubtitle.Name = "lblSubtitle";
+            lblSubtitle.Size = new Size(399, 15);
+            lblSubtitle.TabIndex = 1;
             lblSubtitle.Text = "₱1,000.00 reservation fee is automatically deducted from total stay charges";
-
-            pnlTopBar.Controls.AddRange(new System.Windows.Forms.Control[] { lblTitle, lblSubtitle });
-
             // 
-            // pnlLeftCol (Guest Lookup + Payment Settlement)
+            // pnlLeftCol
             // 
-            pnlLeftCol.BackColor = System.Drawing.Color.FromArgb(248, 249, 252);
-            pnlLeftCol.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            pnlLeftCol.Location = new System.Drawing.Point(24, 80);
+            pnlLeftCol.BackColor = Color.FromArgb(248, 249, 252);
+            pnlLeftCol.BorderStyle = BorderStyle.FixedSingle;
+            pnlLeftCol.Controls.Add(lblSearchSection);
+            pnlLeftCol.Controls.Add(txtGuestSearch);
+            pnlLeftCol.Controls.Add(btnSearchGuest);
+            pnlLeftCol.Controls.Add(cmbActiveStays);
+            pnlLeftCol.Controls.Add(pnlStayMeta);
+            pnlLeftCol.Controls.Add(lblPaySection);
+            pnlLeftCol.Controls.Add(lblPMethod);
+            pnlLeftCol.Controls.Add(cmbPaymentMethod);
+            pnlLeftCol.Controls.Add(lblAmountDueCaption);
+            pnlLeftCol.Controls.Add(lblAmountDueValue);
+            pnlLeftCol.Controls.Add(lblAmountReceivedCaption);
+            pnlLeftCol.Controls.Add(txtPaymentAmount);
+            pnlLeftCol.Controls.Add(lblChangeCaption);
+            pnlLeftCol.Controls.Add(lblChangeValue);
+            pnlLeftCol.Controls.Add(btnPay);
+            pnlLeftCol.Location = new Point(24, 80);
             pnlLeftCol.Name = "pnlLeftCol";
-            pnlLeftCol.Size = new System.Drawing.Size(450, 536);
-
+            pnlLeftCol.Size = new Size(450, 536);
+            pnlLeftCol.TabIndex = 1;
+            // 
+            // lblSearchSection
+            // 
             lblSearchSection.AutoSize = true;
-            lblSearchSection.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
-            lblSearchSection.ForeColor = System.Drawing.Color.FromArgb(20, 26, 40);
-            lblSearchSection.Location = new System.Drawing.Point(18, 16);
+            lblSearchSection.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            lblSearchSection.ForeColor = Color.FromArgb(20, 26, 40);
+            lblSearchSection.Location = new Point(18, 16);
+            lblSearchSection.Name = "lblSearchSection";
+            lblSearchSection.Size = new Size(206, 17);
+            lblSearchSection.TabIndex = 0;
             lblSearchSection.Text = "1. GUEST && CHECKED-OUT STAY";
-
-            txtGuestSearch.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            txtGuestSearch.Location = new System.Drawing.Point(18, 44);
+            // 
+            // txtGuestSearch
+            // 
+            txtGuestSearch.Font = new Font("Segoe UI", 9.5F);
+            txtGuestSearch.Location = new Point(18, 44);
             txtGuestSearch.Name = "txtGuestSearch";
             txtGuestSearch.PlaceholderText = "Search guest name or room...";
-            txtGuestSearch.Size = new System.Drawing.Size(298, 26);
-
-            btnSearchGuest.BackColor = System.Drawing.Color.FromArgb(20, 26, 40);
-            btnSearchGuest.Cursor = System.Windows.Forms.Cursors.Hand;
+            txtGuestSearch.Size = new Size(298, 24);
+            txtGuestSearch.TabIndex = 1;
+            // 
+            // btnSearchGuest
+            // 
+            btnSearchGuest.BackColor = Color.FromArgb(20, 26, 40);
+            btnSearchGuest.Cursor = Cursors.Hand;
             btnSearchGuest.FlatAppearance.BorderSize = 0;
-            btnSearchGuest.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            btnSearchGuest.Font = new System.Drawing.Font("Segoe UI", 8.75F, System.Drawing.FontStyle.Bold);
-            btnSearchGuest.ForeColor = System.Drawing.Color.White;
-            btnSearchGuest.Location = new System.Drawing.Point(324, 44);
+            btnSearchGuest.FlatStyle = FlatStyle.Flat;
+            btnSearchGuest.Font = new Font("Segoe UI", 8.75F, FontStyle.Bold);
+            btnSearchGuest.ForeColor = Color.White;
+            btnSearchGuest.Location = new Point(324, 44);
             btnSearchGuest.Name = "btnSearchGuest";
-            btnSearchGuest.Size = new System.Drawing.Size(106, 26);
+            btnSearchGuest.Size = new Size(106, 26);
+            btnSearchGuest.TabIndex = 2;
             btnSearchGuest.Text = "Search";
             btnSearchGuest.UseVisualStyleBackColor = false;
-
-            cmbActiveStays.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            cmbActiveStays.Font = new System.Drawing.Font("Segoe UI", 9F);
-            cmbActiveStays.Location = new System.Drawing.Point(18, 78);
+            // 
+            // cmbActiveStays
+            // 
+            cmbActiveStays.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbActiveStays.Font = new Font("Segoe UI", 9F);
+            cmbActiveStays.Location = new Point(18, 78);
             cmbActiveStays.Name = "cmbActiveStays";
-            cmbActiveStays.Size = new System.Drawing.Size(412, 25);
+            cmbActiveStays.Size = new Size(412, 23);
+            cmbActiveStays.TabIndex = 3;
             cmbActiveStays.SelectedIndexChanged += cmbActiveStays_SelectedIndexChanged;
-
-            pnlStayMeta.BackColor = System.Drawing.Color.White;
-            pnlStayMeta.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            pnlStayMeta.Location = new System.Drawing.Point(18, 112);
+            // 
+            // pnlStayMeta
+            // 
+            pnlStayMeta.BackColor = Color.White;
+            pnlStayMeta.BorderStyle = BorderStyle.FixedSingle;
+            pnlStayMeta.Controls.Add(lblGuestValue);
+            pnlStayMeta.Controls.Add(lblStatusValue);
+            pnlStayMeta.Controls.Add(lblResIdValue);
+            pnlStayMeta.Controls.Add(lblRoomValue);
+            pnlStayMeta.Controls.Add(lblStayValue);
+            pnlStayMeta.Controls.Add(lblCheckInValue);
+            pnlStayMeta.Controls.Add(lblCheckOutValue);
+            pnlStayMeta.Location = new Point(18, 112);
             pnlStayMeta.Name = "pnlStayMeta";
-            pnlStayMeta.Size = new System.Drawing.Size(412, 136);
-
+            pnlStayMeta.Size = new Size(412, 136);
+            pnlStayMeta.TabIndex = 4;
+            // 
+            // lblGuestValue
+            // 
             lblGuestValue.AutoSize = true;
-            lblGuestValue.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-            lblGuestValue.ForeColor = System.Drawing.Color.FromArgb(20, 26, 40);
-            lblGuestValue.Location = new System.Drawing.Point(12, 10);
+            lblGuestValue.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            lblGuestValue.ForeColor = Color.FromArgb(20, 26, 40);
+            lblGuestValue.Location = new Point(12, 10);
+            lblGuestValue.Name = "lblGuestValue";
+            lblGuestValue.Size = new Size(60, 19);
+            lblGuestValue.TabIndex = 0;
             lblGuestValue.Text = "Guest: -";
-
+            // 
+            // lblStatusValue
+            // 
             lblStatusValue.AutoSize = true;
-            lblStatusValue.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            lblStatusValue.ForeColor = System.Drawing.Color.FromArgb(46, 125, 50);
-            lblStatusValue.Location = new System.Drawing.Point(260, 11);
+            lblStatusValue.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            lblStatusValue.ForeColor = Color.FromArgb(46, 125, 50);
+            lblStatusValue.Location = new Point(260, 11);
+            lblStatusValue.Name = "lblStatusValue";
+            lblStatusValue.Size = new Size(53, 15);
+            lblStatusValue.TabIndex = 1;
             lblStatusValue.Text = "Status: -";
-
+            // 
+            // lblResIdValue
+            // 
             lblResIdValue.AutoSize = true;
-            lblResIdValue.Font = new System.Drawing.Font("Segoe UI", 9F);
-            lblResIdValue.Location = new System.Drawing.Point(12, 36);
+            lblResIdValue.Font = new Font("Segoe UI", 9F);
+            lblResIdValue.Location = new Point(12, 36);
+            lblResIdValue.Name = "lblResIdValue";
+            lblResIdValue.Size = new Size(62, 15);
+            lblResIdValue.TabIndex = 2;
             lblResIdValue.Text = "Booking: -";
-
+            // 
+            // lblRoomValue
+            // 
             lblRoomValue.AutoSize = true;
-            lblRoomValue.Font = new System.Drawing.Font("Segoe UI", 9F);
-            lblRoomValue.Location = new System.Drawing.Point(12, 60);
+            lblRoomValue.Font = new Font("Segoe UI", 9F);
+            lblRoomValue.Location = new Point(12, 60);
+            lblRoomValue.Name = "lblRoomValue";
+            lblRoomValue.Size = new Size(50, 15);
+            lblRoomValue.TabIndex = 3;
             lblRoomValue.Text = "Room: -";
-
+            // 
+            // lblStayValue
+            // 
             lblStayValue.AutoSize = true;
-            lblStayValue.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            lblStayValue.Location = new System.Drawing.Point(260, 60);
+            lblStayValue.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            lblStayValue.Location = new Point(260, 60);
+            lblStayValue.Name = "lblStayValue";
+            lblStayValue.Size = new Size(89, 15);
+            lblStayValue.TabIndex = 4;
             lblStayValue.Text = "Stay: 0 night(s)";
-
+            // 
+            // lblCheckInValue
+            // 
             lblCheckInValue.AutoSize = true;
-            lblCheckInValue.Font = new System.Drawing.Font("Segoe UI", 8.5F);
-            lblCheckInValue.Location = new System.Drawing.Point(12, 86);
+            lblCheckInValue.Font = new Font("Segoe UI", 8.5F);
+            lblCheckInValue.Location = new Point(12, 86);
+            lblCheckInValue.Name = "lblCheckInValue";
+            lblCheckInValue.Size = new Size(66, 15);
+            lblCheckInValue.TabIndex = 5;
             lblCheckInValue.Text = "Check-In: -";
-
+            // 
+            // lblCheckOutValue
+            // 
             lblCheckOutValue.AutoSize = true;
-            lblCheckOutValue.Font = new System.Drawing.Font("Segoe UI", 8.5F);
-            lblCheckOutValue.Location = new System.Drawing.Point(12, 108);
+            lblCheckOutValue.Font = new Font("Segoe UI", 8.5F);
+            lblCheckOutValue.Location = new Point(12, 108);
+            lblCheckOutValue.Name = "lblCheckOutValue";
+            lblCheckOutValue.Size = new Size(76, 15);
+            lblCheckOutValue.TabIndex = 6;
             lblCheckOutValue.Text = "Check-Out: -";
-
-            pnlStayMeta.Controls.AddRange(new System.Windows.Forms.Control[]
-            {
-                lblGuestValue, lblStatusValue, lblResIdValue, lblRoomValue,
-                lblStayValue, lblCheckInValue, lblCheckOutValue
-            });
-
+            // 
+            // lblPaySection
+            // 
             lblPaySection.AutoSize = true;
-            lblPaySection.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
-            lblPaySection.ForeColor = System.Drawing.Color.FromArgb(20, 26, 40);
-            lblPaySection.Location = new System.Drawing.Point(18, 268);
+            lblPaySection.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            lblPaySection.ForeColor = Color.FromArgb(20, 26, 40);
+            lblPaySection.Location = new Point(18, 268);
+            lblPaySection.Name = "lblPaySection";
+            lblPaySection.Size = new Size(168, 17);
+            lblPaySection.TabIndex = 5;
             lblPaySection.Text = "2. PAYMENT SETTLEMENT";
-
+            // 
+            // lblPMethod
+            // 
             lblPMethod.AutoSize = true;
-            lblPMethod.Font = new System.Drawing.Font("Segoe UI", 9F);
-            lblPMethod.Location = new System.Drawing.Point(18, 302);
+            lblPMethod.Font = new Font("Segoe UI", 9F);
+            lblPMethod.Location = new Point(18, 302);
+            lblPMethod.Name = "lblPMethod";
+            lblPMethod.Size = new Size(52, 15);
+            lblPMethod.TabIndex = 6;
             lblPMethod.Text = "Method:";
-
-            cmbPaymentMethod.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            cmbPaymentMethod.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            // 
+            // cmbPaymentMethod
+            // 
+            cmbPaymentMethod.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbPaymentMethod.Font = new Font("Segoe UI", 9.5F);
             cmbPaymentMethod.Items.AddRange(new object[] { "Cash", "GCash", "Credit Card", "Bank Transfer" });
-            cmbPaymentMethod.Location = new System.Drawing.Point(145, 298);
+            cmbPaymentMethod.Location = new Point(145, 298);
             cmbPaymentMethod.Name = "cmbPaymentMethod";
-            cmbPaymentMethod.Size = new System.Drawing.Size(285, 25);
-
+            cmbPaymentMethod.Size = new Size(285, 25);
+            cmbPaymentMethod.TabIndex = 7;
+            // 
+            // lblAmountDueCaption
+            // 
             lblAmountDueCaption.AutoSize = true;
-            lblAmountDueCaption.Font = new System.Drawing.Font("Segoe UI", 9F);
-            lblAmountDueCaption.Location = new System.Drawing.Point(18, 338);
+            lblAmountDueCaption.Font = new Font("Segoe UI", 9F);
+            lblAmountDueCaption.Location = new Point(18, 338);
+            lblAmountDueCaption.Name = "lblAmountDueCaption";
+            lblAmountDueCaption.Size = new Size(100, 15);
+            lblAmountDueCaption.TabIndex = 8;
             lblAmountDueCaption.Text = "Net Amount Due:";
-
+            // 
+            // lblAmountDueValue
+            // 
             lblAmountDueValue.AutoSize = true;
-            lblAmountDueValue.Font = new System.Drawing.Font("Segoe UI", 10.5F, System.Drawing.FontStyle.Bold);
-            lblAmountDueValue.ForeColor = System.Drawing.Color.FromArgb(198, 40, 40);
-            lblAmountDueValue.Location = new System.Drawing.Point(145, 336);
+            lblAmountDueValue.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
+            lblAmountDueValue.ForeColor = Color.FromArgb(198, 40, 40);
+            lblAmountDueValue.Location = new Point(145, 336);
+            lblAmountDueValue.Name = "lblAmountDueValue";
+            lblAmountDueValue.Size = new Size(70, 19);
+            lblAmountDueValue.TabIndex = 9;
             lblAmountDueValue.Text = "PHP 0.00";
-
+            // 
+            // lblAmountReceivedCaption
+            // 
             lblAmountReceivedCaption.AutoSize = true;
-            lblAmountReceivedCaption.Font = new System.Drawing.Font("Segoe UI", 9F);
-            lblAmountReceivedCaption.Location = new System.Drawing.Point(18, 374);
+            lblAmountReceivedCaption.Font = new Font("Segoe UI", 9F);
+            lblAmountReceivedCaption.Location = new Point(18, 374);
+            lblAmountReceivedCaption.Name = "lblAmountReceivedCaption";
+            lblAmountReceivedCaption.Size = new Size(104, 15);
+            lblAmountReceivedCaption.TabIndex = 10;
             lblAmountReceivedCaption.Text = "Amount Received:";
-
-            txtPaymentAmount.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            txtPaymentAmount.Location = new System.Drawing.Point(145, 370);
+            // 
+            // txtPaymentAmount
+            // 
+            txtPaymentAmount.Font = new Font("Segoe UI", 9.5F);
+            txtPaymentAmount.Location = new Point(145, 370);
             txtPaymentAmount.Name = "txtPaymentAmount";
-            txtPaymentAmount.Size = new System.Drawing.Size(285, 26);
+            txtPaymentAmount.Size = new Size(285, 24);
+            txtPaymentAmount.TabIndex = 11;
             txtPaymentAmount.Text = "0.00";
-
+            // 
+            // lblChangeCaption
+            // 
             lblChangeCaption.AutoSize = true;
-            lblChangeCaption.Font = new System.Drawing.Font("Segoe UI", 9F);
-            lblChangeCaption.Location = new System.Drawing.Point(18, 412);
+            lblChangeCaption.Font = new Font("Segoe UI", 9F);
+            lblChangeCaption.Location = new Point(18, 412);
+            lblChangeCaption.Name = "lblChangeCaption";
+            lblChangeCaption.Size = new Size(51, 15);
+            lblChangeCaption.TabIndex = 12;
             lblChangeCaption.Text = "Change:";
-
+            // 
+            // lblChangeValue
+            // 
             lblChangeValue.AutoSize = true;
-            lblChangeValue.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-            lblChangeValue.ForeColor = System.Drawing.Color.FromArgb(46, 125, 50);
-            lblChangeValue.Location = new System.Drawing.Point(145, 410);
+            lblChangeValue.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            lblChangeValue.ForeColor = Color.FromArgb(46, 125, 50);
+            lblChangeValue.Location = new Point(145, 410);
+            lblChangeValue.Name = "lblChangeValue";
+            lblChangeValue.Size = new Size(70, 19);
+            lblChangeValue.TabIndex = 13;
             lblChangeValue.Text = "PHP 0.00";
-
-            btnPay.BackColor = System.Drawing.Color.FromArgb(46, 125, 50);
-            btnPay.Cursor = System.Windows.Forms.Cursors.Hand;
+            // 
+            // btnPay
+            // 
+            btnPay.BackColor = Color.FromArgb(46, 125, 50);
+            btnPay.Cursor = Cursors.Hand;
             btnPay.FlatAppearance.BorderSize = 0;
-            btnPay.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            btnPay.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-            btnPay.ForeColor = System.Drawing.Color.White;
-            btnPay.Location = new System.Drawing.Point(18, 456);
+            btnPay.FlatStyle = FlatStyle.Flat;
+            btnPay.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            btnPay.ForeColor = Color.White;
+            btnPay.Location = new Point(18, 456);
             btnPay.Name = "btnPay";
-            btnPay.Size = new System.Drawing.Size(412, 44);
+            btnPay.Size = new Size(412, 44);
+            btnPay.TabIndex = 14;
             btnPay.Text = "Confirm Payment";
             btnPay.UseVisualStyleBackColor = false;
-
-            pnlLeftCol.Controls.AddRange(new System.Windows.Forms.Control[]
-            {
-                lblSearchSection, txtGuestSearch, btnSearchGuest, cmbActiveStays, pnlStayMeta,
-                lblPaySection, lblPMethod, cmbPaymentMethod, lblAmountDueCaption, lblAmountDueValue,
-                lblAmountReceivedCaption, txtPaymentAmount, lblChangeCaption, lblChangeValue, btnPay
-            });
-
             // 
-            // pnlRightCol (Final Folio & Add-ons)
+            // pnlRightCol
             // 
-            pnlRightCol.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
-            pnlRightCol.BackColor = System.Drawing.Color.White;
-            pnlRightCol.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            pnlRightCol.Location = new System.Drawing.Point(490, 80);
+            pnlRightCol.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            pnlRightCol.BackColor = Color.White;
+            pnlRightCol.BorderStyle = BorderStyle.FixedSingle;
+            pnlRightCol.Controls.Add(lblFolioSection);
+            pnlRightCol.Controls.Add(btnAddFoodLaundry);
+            pnlRightCol.Controls.Add(lblColDesc);
+            pnlRightCol.Controls.Add(lblColRate);
+            pnlRightCol.Controls.Add(lblColQty);
+            pnlRightCol.Controls.Add(lblColAmount);
+            pnlRightCol.Controls.Add(pnlHeaderLine);
+            pnlRightCol.Controls.Add(lblRoomChargesDesc);
+            pnlRightCol.Controls.Add(lblRoomRateVal);
+            pnlRightCol.Controls.Add(lblRoomQtyVal);
+            pnlRightCol.Controls.Add(lblRoomAmountVal);
+            pnlRightCol.Controls.Add(lblOtherChargesDesc);
+            pnlRightCol.Controls.Add(lblOtherChargesHint);
+            pnlRightCol.Controls.Add(lblOtherRateVal);
+            pnlRightCol.Controls.Add(lblOtherQtyVal);
+            pnlRightCol.Controls.Add(lblOtherAmountVal);
+            pnlRightCol.Controls.Add(lblFeeCreditDesc);
+            pnlRightCol.Controls.Add(lblFeeCreditHint);
+            pnlRightCol.Controls.Add(lblFeeCreditAmountVal);
+            pnlRightCol.Controls.Add(pnlTotalLine);
+            pnlRightCol.Controls.Add(lblBalanceDueCaption);
+            pnlRightCol.Controls.Add(lblBalanceDue);
+            pnlRightCol.Controls.Add(lblFeeNoteLine);
+            pnlRightCol.Location = new Point(490, 80);
             pnlRightCol.Name = "pnlRightCol";
-            pnlRightCol.Size = new System.Drawing.Size(586, 536);
-
+            pnlRightCol.Size = new Size(586, 536);
+            pnlRightCol.TabIndex = 0;
+            // 
+            // lblFolioSection
+            // 
             lblFolioSection.AutoSize = true;
-            lblFolioSection.Font = new System.Drawing.Font("Segoe UI", 10.5F, System.Drawing.FontStyle.Bold);
-            lblFolioSection.ForeColor = System.Drawing.Color.FromArgb(20, 26, 40);
-            lblFolioSection.Location = new System.Drawing.Point(22, 18);
+            lblFolioSection.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
+            lblFolioSection.ForeColor = Color.FromArgb(20, 26, 40);
+            lblFolioSection.Location = new Point(22, 18);
+            lblFolioSection.Name = "lblFolioSection";
+            lblFolioSection.Size = new Size(176, 19);
+            lblFolioSection.TabIndex = 0;
             lblFolioSection.Text = "FINAL FOLIO && CHARGES";
-
-            btnAddFoodLaundry.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
-            btnAddFoodLaundry.BackColor = System.Drawing.Color.FromArgb(20, 26, 40);
-            btnAddFoodLaundry.Cursor = System.Windows.Forms.Cursors.Hand;
+            // 
+            // btnAddFoodLaundry
+            // 
+            btnAddFoodLaundry.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnAddFoodLaundry.BackColor = Color.FromArgb(20, 26, 40);
+            btnAddFoodLaundry.Cursor = Cursors.Hand;
             btnAddFoodLaundry.FlatAppearance.BorderSize = 0;
-            btnAddFoodLaundry.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            btnAddFoodLaundry.Font = new System.Drawing.Font("Segoe UI", 8.75F, System.Drawing.FontStyle.Bold);
-            btnAddFoodLaundry.ForeColor = System.Drawing.Color.White;
-            btnAddFoodLaundry.Location = new System.Drawing.Point(312, 14);
+            btnAddFoodLaundry.FlatStyle = FlatStyle.Flat;
+            btnAddFoodLaundry.Font = new Font("Segoe UI", 8.75F, FontStyle.Bold);
+            btnAddFoodLaundry.ForeColor = Color.White;
+            btnAddFoodLaundry.Location = new Point(432, 13);
             btnAddFoodLaundry.Name = "btnAddFoodLaundry";
-            btnAddFoodLaundry.Size = new System.Drawing.Size(132, 30);
+            btnAddFoodLaundry.Size = new Size(132, 30);
+            btnAddFoodLaundry.TabIndex = 1;
             btnAddFoodLaundry.Text = "+ Food / Laundry";
             btnAddFoodLaundry.UseVisualStyleBackColor = false;
-
-            btnViewAddOns.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
-            btnViewAddOns.BackColor = System.Drawing.Color.FromArgb(238, 236, 203);
-            btnViewAddOns.Cursor = System.Windows.Forms.Cursors.Hand;
-            btnViewAddOns.FlatAppearance.BorderSize = 0;
-            btnViewAddOns.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            btnViewAddOns.Font = new System.Drawing.Font("Segoe UI", 8.75F, System.Drawing.FontStyle.Bold);
-            btnViewAddOns.ForeColor = System.Drawing.Color.FromArgb(20, 26, 40);
-            btnViewAddOns.Location = new System.Drawing.Point(452, 14);
-            btnViewAddOns.Name = "btnViewAddOns";
-            btnViewAddOns.Size = new System.Drawing.Size(112, 30);
-            btnViewAddOns.Text = "View Add-ons";
-            btnViewAddOns.UseVisualStyleBackColor = false;
-
+            // 
+            // lblColDesc
+            // 
             lblColDesc.AutoSize = true;
-            lblColDesc.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            lblColDesc.Location = new System.Drawing.Point(22, 62);
+            lblColDesc.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            lblColDesc.Location = new Point(22, 62);
+            lblColDesc.Name = "lblColDesc";
+            lblColDesc.Size = new Size(71, 15);
+            lblColDesc.TabIndex = 3;
             lblColDesc.Text = "Description";
-
+            // 
+            // lblColRate
+            // 
             lblColRate.AutoSize = true;
-            lblColRate.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            lblColRate.Location = new System.Drawing.Point(285, 62);
+            lblColRate.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            lblColRate.Location = new Point(285, 62);
+            lblColRate.Name = "lblColRate";
+            lblColRate.Size = new Size(33, 15);
+            lblColRate.TabIndex = 4;
             lblColRate.Text = "Rate";
-
+            // 
+            // lblColQty
+            // 
             lblColQty.AutoSize = true;
-            lblColQty.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            lblColQty.Location = new System.Drawing.Point(375, 62);
+            lblColQty.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            lblColQty.Location = new Point(375, 62);
+            lblColQty.Name = "lblColQty";
+            lblColQty.Size = new Size(27, 15);
+            lblColQty.TabIndex = 5;
             lblColQty.Text = "Qty";
-
+            // 
+            // lblColAmount
+            // 
             lblColAmount.AutoSize = true;
-            lblColAmount.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            lblColAmount.Location = new System.Drawing.Point(455, 62);
+            lblColAmount.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            lblColAmount.Location = new Point(455, 62);
+            lblColAmount.Name = "lblColAmount";
+            lblColAmount.Size = new Size(86, 15);
+            lblColAmount.TabIndex = 6;
             lblColAmount.Text = "Amount (PHP)";
-
-            pnlHeaderLine.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
-            pnlHeaderLine.BackColor = System.Drawing.Color.FromArgb(215, 220, 228);
-            pnlHeaderLine.Location = new System.Drawing.Point(22, 86);
-            pnlHeaderLine.Size = new System.Drawing.Size(542, 1);
-
-            // Room Charges row
+            // 
+            // pnlHeaderLine
+            // 
+            pnlHeaderLine.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            pnlHeaderLine.BackColor = Color.FromArgb(215, 220, 228);
+            pnlHeaderLine.Location = new Point(22, 86);
+            pnlHeaderLine.Name = "pnlHeaderLine";
+            pnlHeaderLine.Size = new Size(542, 1);
+            pnlHeaderLine.TabIndex = 7;
+            // 
+            // lblRoomChargesDesc
+            // 
             lblRoomChargesDesc.AutoSize = true;
-            lblRoomChargesDesc.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
-            lblRoomChargesDesc.Location = new System.Drawing.Point(22, 104);
+            lblRoomChargesDesc.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            lblRoomChargesDesc.Location = new Point(22, 104);
+            lblRoomChargesDesc.Name = "lblRoomChargesDesc";
+            lblRoomChargesDesc.Size = new Size(97, 17);
+            lblRoomChargesDesc.TabIndex = 8;
             lblRoomChargesDesc.Text = "Room Charges";
-
+            // 
+            // lblRoomRateVal
+            // 
             lblRoomRateVal.AutoSize = true;
-            lblRoomRateVal.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            lblRoomRateVal.Location = new System.Drawing.Point(285, 104);
+            lblRoomRateVal.Font = new Font("Segoe UI", 9.5F);
+            lblRoomRateVal.Location = new Point(285, 104);
+            lblRoomRateVal.Name = "lblRoomRateVal";
+            lblRoomRateVal.Size = new Size(32, 17);
+            lblRoomRateVal.TabIndex = 9;
             lblRoomRateVal.Text = "0.00";
-
+            // 
+            // lblRoomQtyVal
+            // 
             lblRoomQtyVal.AutoSize = true;
-            lblRoomQtyVal.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            lblRoomQtyVal.Location = new System.Drawing.Point(378, 104);
+            lblRoomQtyVal.Font = new Font("Segoe UI", 9.5F);
+            lblRoomQtyVal.Location = new Point(378, 104);
+            lblRoomQtyVal.Name = "lblRoomQtyVal";
+            lblRoomQtyVal.Size = new Size(15, 17);
+            lblRoomQtyVal.TabIndex = 10;
             lblRoomQtyVal.Text = "0";
-
+            // 
+            // lblRoomAmountVal
+            // 
             lblRoomAmountVal.AutoSize = true;
-            lblRoomAmountVal.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
-            lblRoomAmountVal.Location = new System.Drawing.Point(465, 104);
+            lblRoomAmountVal.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            lblRoomAmountVal.Location = new Point(465, 104);
+            lblRoomAmountVal.Name = "lblRoomAmountVal";
+            lblRoomAmountVal.Size = new Size(33, 17);
+            lblRoomAmountVal.TabIndex = 11;
             lblRoomAmountVal.Text = "0.00";
-
-            // Other Charges (Add-ons) row
+            // 
+            // lblOtherChargesDesc
+            // 
             lblOtherChargesDesc.AutoSize = true;
-            lblOtherChargesDesc.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
-            lblOtherChargesDesc.Location = new System.Drawing.Point(22, 142);
+            lblOtherChargesDesc.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            lblOtherChargesDesc.Location = new Point(22, 142);
+            lblOtherChargesDesc.Name = "lblOtherChargesDesc";
+            lblOtherChargesDesc.Size = new Size(96, 17);
+            lblOtherChargesDesc.TabIndex = 12;
             lblOtherChargesDesc.Text = "Other Charges";
-
+            // 
+            // lblOtherChargesHint
+            // 
             lblOtherChargesHint.AutoSize = true;
-            lblOtherChargesHint.Font = new System.Drawing.Font("Segoe UI", 8F);
-            lblOtherChargesHint.ForeColor = System.Drawing.Color.FromArgb(95, 102, 114);
-            lblOtherChargesHint.Location = new System.Drawing.Point(22, 164);
-            lblOtherChargesHint.Text = "(Food, laundry, extra bed, late check-out)";
-
+            lblOtherChargesHint.Font = new Font("Segoe UI", 8F);
+            lblOtherChargesHint.ForeColor = Color.FromArgb(95, 102, 114);
+            lblOtherChargesHint.Location = new Point(22, 164);
+            lblOtherChargesHint.Name = "lblOtherChargesHint";
+            lblOtherChargesHint.Size = new Size(139, 13);
+            lblOtherChargesHint.TabIndex = 13;
+            lblOtherChargesHint.Text = "(Food, laundry, extra bed)";
+            // 
+            // lblOtherRateVal
+            // 
             lblOtherRateVal.AutoSize = true;
-            lblOtherRateVal.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            lblOtherRateVal.Location = new System.Drawing.Point(285, 142);
+            lblOtherRateVal.Font = new Font("Segoe UI", 9.5F);
+            lblOtherRateVal.Location = new Point(285, 142);
+            lblOtherRateVal.Name = "lblOtherRateVal";
+            lblOtherRateVal.Size = new Size(32, 17);
+            lblOtherRateVal.TabIndex = 14;
             lblOtherRateVal.Text = "0.00";
-
+            // 
+            // lblOtherQtyVal
+            // 
             lblOtherQtyVal.AutoSize = true;
-            lblOtherQtyVal.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            lblOtherQtyVal.Location = new System.Drawing.Point(378, 142);
+            lblOtherQtyVal.Font = new Font("Segoe UI", 9.5F);
+            lblOtherQtyVal.Location = new Point(378, 142);
+            lblOtherQtyVal.Name = "lblOtherQtyVal";
+            lblOtherQtyVal.Size = new Size(15, 17);
+            lblOtherQtyVal.TabIndex = 15;
             lblOtherQtyVal.Text = "0";
-
+            // 
+            // lblOtherAmountVal
+            // 
             lblOtherAmountVal.AutoSize = true;
-            lblOtherAmountVal.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
-            lblOtherAmountVal.Location = new System.Drawing.Point(465, 142);
+            lblOtherAmountVal.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            lblOtherAmountVal.Location = new Point(465, 142);
+            lblOtherAmountVal.Name = "lblOtherAmountVal";
+            lblOtherAmountVal.Size = new Size(33, 17);
+            lblOtherAmountVal.TabIndex = 16;
             lblOtherAmountVal.Text = "0.00";
-
-            // Reservation Fee Deduction row (-₱1,000.00)
+            // 
+            // lblFeeCreditDesc
+            // 
             lblFeeCreditDesc.AutoSize = true;
-            lblFeeCreditDesc.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
-            lblFeeCreditDesc.ForeColor = System.Drawing.Color.FromArgb(46, 125, 50);
-            lblFeeCreditDesc.Location = new System.Drawing.Point(22, 198);
+            lblFeeCreditDesc.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            lblFeeCreditDesc.ForeColor = Color.FromArgb(46, 125, 50);
+            lblFeeCreditDesc.Location = new Point(22, 198);
+            lblFeeCreditDesc.Name = "lblFeeCreditDesc";
+            lblFeeCreditDesc.Size = new Size(136, 17);
+            lblFeeCreditDesc.TabIndex = 17;
             lblFeeCreditDesc.Text = "Reservation Fee Less";
-
+            // 
+            // lblFeeCreditHint
+            // 
             lblFeeCreditHint.AutoSize = true;
-            lblFeeCreditHint.Font = new System.Drawing.Font("Segoe UI", 8F);
-            lblFeeCreditHint.ForeColor = System.Drawing.Color.FromArgb(46, 125, 50);
-            lblFeeCreditHint.Location = new System.Drawing.Point(22, 220);
+            lblFeeCreditHint.Font = new Font("Segoe UI", 8F);
+            lblFeeCreditHint.ForeColor = Color.FromArgb(46, 125, 50);
+            lblFeeCreditHint.Location = new Point(22, 220);
+            lblFeeCreditHint.Name = "lblFeeCreditHint";
+            lblFeeCreditHint.Size = new Size(286, 13);
+            lblFeeCreditHint.TabIndex = 18;
             lblFeeCreditHint.Text = "(₱1,000.00 reservation fee already deducted from total)";
-
+            // 
+            // lblFeeCreditAmountVal
+            // 
             lblFeeCreditAmountVal.AutoSize = true;
-            lblFeeCreditAmountVal.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
-            lblFeeCreditAmountVal.ForeColor = System.Drawing.Color.FromArgb(46, 125, 50);
-            lblFeeCreditAmountVal.Location = new System.Drawing.Point(455, 198);
+            lblFeeCreditAmountVal.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            lblFeeCreditAmountVal.ForeColor = Color.FromArgb(46, 125, 50);
+            lblFeeCreditAmountVal.Location = new Point(455, 198);
+            lblFeeCreditAmountVal.Name = "lblFeeCreditAmountVal";
+            lblFeeCreditAmountVal.Size = new Size(63, 17);
+            lblFeeCreditAmountVal.TabIndex = 19;
             lblFeeCreditAmountVal.Text = "-1,000.00";
-
-            pnlTotalLine.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
-            pnlTotalLine.BackColor = System.Drawing.Color.FromArgb(20, 26, 40);
-            pnlTotalLine.Location = new System.Drawing.Point(22, 256);
-            pnlTotalLine.Size = new System.Drawing.Size(542, 2);
-
+            // 
+            // pnlTotalLine
+            // 
+            pnlTotalLine.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            pnlTotalLine.BackColor = Color.FromArgb(20, 26, 40);
+            pnlTotalLine.Location = new Point(22, 256);
+            pnlTotalLine.Name = "pnlTotalLine";
+            pnlTotalLine.Size = new Size(542, 2);
+            pnlTotalLine.TabIndex = 20;
+            // 
+            // lblBalanceDueCaption
+            // 
             lblBalanceDueCaption.AutoSize = true;
-            lblBalanceDueCaption.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
-            lblBalanceDueCaption.ForeColor = System.Drawing.Color.FromArgb(20, 26, 40);
-            lblBalanceDueCaption.Location = new System.Drawing.Point(22, 274);
+            lblBalanceDueCaption.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+            lblBalanceDueCaption.ForeColor = Color.FromArgb(20, 26, 40);
+            lblBalanceDueCaption.Location = new Point(22, 274);
+            lblBalanceDueCaption.Name = "lblBalanceDueCaption";
+            lblBalanceDueCaption.Size = new Size(109, 21);
+            lblBalanceDueCaption.TabIndex = 21;
             lblBalanceDueCaption.Text = "Balance Due:";
-
+            // 
+            // lblBalanceDue
+            // 
             lblBalanceDue.AutoSize = true;
-            lblBalanceDue.Font = new System.Drawing.Font("Segoe UI", 13F, System.Drawing.FontStyle.Bold);
-            lblBalanceDue.ForeColor = System.Drawing.Color.FromArgb(198, 40, 40);
-            lblBalanceDue.Location = new System.Drawing.Point(410, 272);
+            lblBalanceDue.Font = new Font("Segoe UI", 13F, FontStyle.Bold);
+            lblBalanceDue.ForeColor = Color.FromArgb(198, 40, 40);
+            lblBalanceDue.Location = new Point(410, 272);
+            lblBalanceDue.Name = "lblBalanceDue";
+            lblBalanceDue.Size = new Size(88, 25);
+            lblBalanceDue.TabIndex = 22;
             lblBalanceDue.Text = "PHP 0.00";
-
+            // 
+            // lblFeeNoteLine
+            // 
             lblFeeNoteLine.AutoSize = true;
-            lblFeeNoteLine.Font = new System.Drawing.Font("Segoe UI", 8.75F, System.Drawing.FontStyle.Bold);
-            lblFeeNoteLine.ForeColor = System.Drawing.Color.FromArgb(46, 125, 50);
-            lblFeeNoteLine.Location = new System.Drawing.Point(22, 314);
-            lblFeeNoteLine.MaximumSize = new System.Drawing.Size(542, 0);
+            lblFeeNoteLine.Font = new Font("Segoe UI", 8.75F, FontStyle.Bold);
+            lblFeeNoteLine.ForeColor = Color.FromArgb(46, 125, 50);
+            lblFeeNoteLine.Location = new Point(22, 314);
+            lblFeeNoteLine.MaximumSize = new Size(542, 0);
+            lblFeeNoteLine.Name = "lblFeeNoteLine";
+            lblFeeNoteLine.Size = new Size(361, 15);
+            lblFeeNoteLine.TabIndex = 23;
             lblFeeNoteLine.Text = "Note: ₱1,000.00 reservation fee is already minus from the total.";
-
-            pnlRightCol.Controls.AddRange(new System.Windows.Forms.Control[]
-            {
-                lblFolioSection, btnAddFoodLaundry, btnViewAddOns,
-                lblColDesc, lblColRate, lblColQty, lblColAmount, pnlHeaderLine,
-                lblRoomChargesDesc, lblRoomRateVal, lblRoomQtyVal, lblRoomAmountVal,
-                lblOtherChargesDesc, lblOtherChargesHint, lblOtherRateVal, lblOtherQtyVal, lblOtherAmountVal,
-                lblFeeCreditDesc, lblFeeCreditHint, lblFeeCreditAmountVal,
-                pnlTotalLine, lblBalanceDueCaption, lblBalanceDue, lblFeeNoteLine
-            });
-
             // 
             // BillingForm
             // 
-            AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
-            AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleMode = AutoScaleMode.Font;
             AutoScroll = true;
-            BackColor = System.Drawing.Color.FromArgb(240, 242, 246);
-            ClientSize = new System.Drawing.Size(1100, 636);
+            BackColor = Color.FromArgb(240, 242, 246);
+            ClientSize = new Size(1100, 636);
             Controls.Add(pnlRightCol);
             Controls.Add(pnlLeftCol);
             Controls.Add(pnlTopBar);
             Name = "BillingForm";
             Text = "Billing and Payment";
-
             pnlTopBar.ResumeLayout(false);
             pnlTopBar.PerformLayout();
             pnlLeftCol.ResumeLayout(false);
@@ -461,7 +670,6 @@ namespace UI
             pnlRightCol.ResumeLayout(false);
             pnlRightCol.PerformLayout();
             ResumeLayout(false);
-            PerformLayout();
         }
 
         #endregion
@@ -498,7 +706,6 @@ namespace UI
         private System.Windows.Forms.Panel pnlRightCol;
         private System.Windows.Forms.Label lblFolioSection;
         private System.Windows.Forms.Button btnAddFoodLaundry;
-        private System.Windows.Forms.Button btnViewAddOns;
         private System.Windows.Forms.Label lblColDesc;
         private System.Windows.Forms.Label lblColRate;
         private System.Windows.Forms.Label lblColQty;

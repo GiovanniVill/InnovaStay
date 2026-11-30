@@ -118,6 +118,22 @@ namespace UI
             PopulateCompleteGuestDetails();
         }
 
+        private static int GetStatusPriority(string? rawStatus)
+        {
+            string st = (rawStatus ?? "").Trim();
+            if (st.Equals("Checked-In", StringComparison.OrdinalIgnoreCase) ||
+                st.Equals("CheckedIn", StringComparison.OrdinalIgnoreCase) ||
+                st.Equals("Occupied", StringComparison.OrdinalIgnoreCase))
+                return 1;
+
+            if (st.Equals("Reserved", StringComparison.OrdinalIgnoreCase) ||
+                st.Equals("Confirmed", StringComparison.OrdinalIgnoreCase) ||
+                st.Equals("Pending", StringComparison.OrdinalIgnoreCase))
+                return 2;
+
+            return 3;
+        }
+
         private void PopulateCompleteGuestDetails()
         {
             lblHeaderTitle.Text = $"Guest Information  •  ID #{_guestId}";
@@ -222,7 +238,11 @@ namespace UI
                     // Ignore if Reservations columns vary
                 }
 
-                stays = stays.OrderByDescending(s => s.ReservationId).ToList();
+                stays = stays
+                    .OrderBy(s => GetStatusPriority(s.Status))
+                    .ThenByDescending(s => s.ReservationId)
+                    .ToList();
+
                 totalChargesFromDb = stays.Sum(s => s.TotalAmount);
 
                 if (stays.Count > 0)
@@ -278,8 +298,16 @@ namespace UI
                 decimal.TryParse(cleanedPaid, NumberStyles.Any, CultureInfo.InvariantCulture, out totalPaidFromDb);
             }
 
-            if (string.IsNullOrWhiteSpace(status))
-                status = stays.FirstOrDefault()?.Status ?? "Registered";
+            var currentStay = stays.FirstOrDefault();
+            if (currentStay != null && !string.IsNullOrWhiteSpace(currentStay.Status))
+            {
+                status = currentStay.Status.Trim();
+            }
+            else if (string.IsNullOrWhiteSpace(status))
+            {
+                status = "Registered";
+            }
+
             lblStatusBadge.Text = status.ToUpperInvariant();
 
             lblFullName.Text = string.IsNullOrWhiteSpace(fullName) ? "---" : fullName;
@@ -293,19 +321,18 @@ namespace UI
                 ? $"{(string.IsNullOrWhiteSpace(idType) ? "ID" : idType)}: {idNumber}"
                 : (!string.IsNullOrWhiteSpace(idType) ? $"{idType}: Not recorded" : "Not recorded");
 
-            var latestStay = stays.FirstOrDefault();
-            if (latestStay != null)
+            if (currentStay != null)
             {
-                string rmNum = string.IsNullOrWhiteSpace(latestStay.RoomNumber)
-                    ? (latestStay.RoomId > 0 ? $"Room #{latestStay.RoomId}" : "None")
-                    : $"Room #{latestStay.RoomNumber.Trim().TrimStart('#')}";
-                string rmType = string.IsNullOrWhiteSpace(latestStay.RoomType) ? roomTypeText : latestStay.RoomType.Trim();
+                string rmNum = string.IsNullOrWhiteSpace(currentStay.RoomNumber)
+                    ? (currentStay.RoomId > 0 ? $"Room #{currentStay.RoomId}" : "None")
+                    : $"Room #{currentStay.RoomNumber.Trim().TrimStart('#')}";
+                string rmType = string.IsNullOrWhiteSpace(currentStay.RoomType) ? roomTypeText : currentStay.RoomType.Trim();
                 roomText = string.IsNullOrWhiteSpace(rmType) ? rmNum : $"{rmNum} ({rmType})";
 
-                if (latestStay.CheckInDate.HasValue && latestStay.CheckOutDate.HasValue)
+                if (currentStay.CheckInDate.HasValue && currentStay.CheckOutDate.HasValue)
                 {
-                    checkInText = latestStay.CheckInDate.Value.ToString("MMM dd, yyyy hh:mm tt");
-                    checkOutText = latestStay.CheckOutDate.Value.ToString("MMM dd, yyyy hh:mm tt");
+                    checkInText = currentStay.CheckInDate.Value.ToString("MMM dd, yyyy hh:mm tt");
+                    checkOutText = currentStay.CheckOutDate.Value.ToString("MMM dd, yyyy hh:mm tt");
                 }
             }
             else if (!string.IsNullOrWhiteSpace(roomText) && !roomText.Equals("None", StringComparison.OrdinalIgnoreCase))
@@ -348,8 +375,8 @@ namespace UI
                 : $"{idDisplay} • {stays.Count} stay(s)";
 
             lblRoomValue.Text = roomText;
-            lblStayValue.Text = latestStay != null && latestStay.CheckInDate.HasValue && latestStay.CheckOutDate.HasValue
-                ? $"#{latestStay.ReservationId}  •  {checkInText}  →  {checkOutText}  ({latestStay.Status})"
+            lblStayValue.Text = currentStay != null && currentStay.CheckInDate.HasValue && currentStay.CheckOutDate.HasValue
+                ? $"#{currentStay.ReservationId}  •  {checkInText}  →  {checkOutText}  ({currentStay.Status})"
                 : (!string.IsNullOrWhiteSpace(checkInText) || !string.IsNullOrWhiteSpace(checkOutText)
                     ? $"{checkInText}  →  {checkOutText}"
                     : "No stay recorded");

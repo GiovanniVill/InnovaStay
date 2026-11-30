@@ -23,15 +23,12 @@ namespace UI
         private const int MaxBedsStandard = 4;
         private const int MaxBedsSingleRoom = 2;
 
-        // Preserves selected BedType, BedCount & Capacity per RoomNumber across grid refreshes
         private static readonly Dictionary<string, (string BedType, int BedCount, int Capacity)> _roomBedCache =
             new Dictionary<string, (string BedType, int BedCount, int Capacity)>(StringComparer.OrdinalIgnoreCase);
 
-        // Caches pre-scaled room thumbnails from RoomImages\
         private static readonly Dictionary<string, Image?> _roomImageCache =
             new Dictionary<string, Image?>(StringComparer.OrdinalIgnoreCase);
 
-        // Cached GDI+ Resources for flicker-free card painting
         private static readonly Font TitleFont = new Font("Segoe UI", 11.5F, FontStyle.Bold);
         private static readonly Font SubBoldFont = new Font("Segoe UI", 9.5F, FontStyle.Bold);
         private static readonly Font OccBoldFont = new Font("Segoe UI", 8.5F, FontStyle.Bold);
@@ -50,6 +47,8 @@ namespace UI
         private static readonly SolidBrush OliveHoverBrush = new SolidBrush(Color.FromArgb(156, 144, 78));
         private static readonly SolidBrush AvailBgBrush = new SolidBrush(Color.FromArgb(228, 246, 236));
         private static readonly SolidBrush AvailFgBrush = new SolidBrush(Color.FromArgb(0, 128, 85));
+        private static readonly SolidBrush ResBgBrush = new SolidBrush(Color.FromArgb(254, 243, 199));
+        private static readonly SolidBrush ResFgBrush = new SolidBrush(Color.FromArgb(180, 83, 9));
         private static readonly SolidBrush OccBgBrush = new SolidBrush(Color.FromArgb(253, 234, 236));
         private static readonly SolidBrush OccFgBrush = new SolidBrush(Color.FromArgb(190, 45, 55));
         private static readonly Pen BorderPen = new Pen(Color.FromArgb(222, 226, 232), 1f);
@@ -628,9 +627,10 @@ namespace UI
             else if (e.ColumnIndex == 2)
             {
                 int rightEdge = e.CellBounds.Right - 14;
-                bool isAvail = string.Equals(room.Status, "Available", StringComparison.OrdinalIgnoreCase);
+                string statusText = string.IsNullOrWhiteSpace(room.Status) ? "Available" : room.Status.Trim();
+                bool isAvail = statusText.Equals("Available", StringComparison.OrdinalIgnoreCase);
+                bool isReserved = statusText.Equals("Reserved", StringComparison.OrdinalIgnoreCase);
 
-                string statusText = room.Status ?? "Available";
                 SizeF statusSize = g.MeasureString(statusText, SmallFont);
                 var statusRect = new Rectangle(
                     rightEdge - (int)statusSize.Width - 16,
@@ -638,15 +638,17 @@ namespace UI
                     (int)statusSize.Width + 16,
                     22);
 
-                g.FillRectangle(isAvail ? AvailBgBrush : OccBgBrush, statusRect);
-                g.DrawString(statusText, SmallFont, isAvail ? AvailFgBrush : OccFgBrush, statusRect.Left + 8, statusRect.Top + 4);
+                Brush badgeBg = isAvail ? AvailBgBrush : (isReserved ? ResBgBrush : OccBgBrush);
+                Brush badgeFg = isAvail ? AvailFgBrush : (isReserved ? ResFgBrush : OccFgBrush);
+
+                g.FillRectangle(badgeBg, statusRect);
+                g.DrawString(statusText, SmallFont, badgeFg, statusRect.Left + 8, statusRect.Top + 4);
 
                 y += 48;
                 string priceText = $"PHP {room.PricePerNight:N2}";
                 SizeF priceSize = g.MeasureString(priceText, PriceFont);
                 g.DrawString(priceText, PriceFont, NavyBrush, rightEdge - priceSize.Width, y);
 
-                // Interactive "View Room" button rendered below the price
                 Rectangle btnRect = GetViewButtonBounds(e.CellBounds);
                 bool isHovered = (_hoveredViewRowIndex == e.RowIndex);
                 g.FillRectangle(isHovered ? OliveHoverBrush : OliveBtnBrush, btnRect);

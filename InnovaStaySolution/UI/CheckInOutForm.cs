@@ -752,8 +752,6 @@ namespace UI
                 MessageBoxIcon.Information);
         }
 
-        // --- Check-Out Tab Mechanics ---
-
         private void FilterActiveStaysGrid()
         {
             string query = txtCheckOutLookup.Text.Trim().ToLower();
@@ -911,7 +909,7 @@ namespace UI
                 {
                     IsPaidInDatabase = false,
                     RemainingBalance = Math.Max(0.01m, (roomCharges + otherCharges) - Math.Min(ReservationFeeDeduction, roomCharges + otherCharges)),
-                    Reason = $"Database payment check failed for Booking #{bookingDisplay}: {ex.Message}"
+                    Reason = $"Unable to verify payment status for Booking #{bookingDisplay}: {ex.Message}"
                 };
             }
 
@@ -930,7 +928,7 @@ namespace UI
                 RemainingBalance = remaining,
                 Reason = isPaid
                     ? ""
-                    : $"Booking #{bookingDisplay} has no confirmed settlement in [dbo].[tbl_Payments] (Balance Due: PHP {remaining:N2})."
+                    : $"Remaining Balance Due: PHP {remaining:N2}"
             };
         }
 
@@ -947,12 +945,12 @@ namespace UI
             if (!groupCheck.IsPaidInDatabase || groupCheck.RemainingBalance > 0m)
             {
                 var openBilling = MessageBox.Show(
-                    $"Check-out blocked: {stay.GuestName} has no confirmed payment in the database.\n\n" +
-                    $"• {groupCheck.Reason}\n\n" +
-                    $"Open Billing / Payment now to record payment in [dbo].[tbl_Payments]?",
-                    "Unpaid — Check-Out Blocked",
+                    $"Payment is required before checking out {stay.GuestName} (Room(s): {stay.RoomsDisplay}).\n\n" +
+                    $"Remaining Balance Due: PHP {groupCheck.RemainingBalance:N2}\n\n" +
+                    $"Would you like to proceed to Billing & Payment now to settle this balance?",
+                    "Payment Required for Check-Out",
                     MessageBoxButtons.YesNo,
-                    MessageBoxIcon.Warning);
+                    MessageBoxIcon.Information);
 
                 if (openBilling == DialogResult.Yes)
                 {

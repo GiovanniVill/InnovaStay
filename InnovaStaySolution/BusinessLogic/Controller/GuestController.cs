@@ -14,6 +14,22 @@ namespace BusinessLogic.Controller
             _guestRepository = new GuestRepository();
         }
 
+        public GuestModel? FindGuestByIdNumber(string idNumber)
+        {
+            if (string.IsNullOrWhiteSpace(idNumber))
+                return null;
+
+            return _guestRepository.GetGuestByIdNumber(idNumber.Trim());
+        }
+
+        public bool IsIdNumberTaken(string idNumber, int? excludeGuestId = null)
+        {
+            if (string.IsNullOrWhiteSpace(idNumber))
+                return false;
+
+            return _guestRepository.IsIdNumberInUse(idNumber.Trim(), excludeGuestId);
+        }
+
         public (bool Success, string Message) AddGuest(GuestModel guest)
         {
             if (guest == null)
@@ -27,6 +43,12 @@ namespace BusinessLogic.Controller
 
             if (string.IsNullOrWhiteSpace(guest.PhoneNumber))
                 return (false, "Phone number is required.");
+
+            if (string.IsNullOrWhiteSpace(guest.IdNumber))
+                return (false, "ID number is required.");
+
+            if (_guestRepository.IsIdNumberInUse(guest.IdNumber))
+                return (false, $"ID number \"{guest.IdNumber.Trim()}\" is already registered to another guest.");
 
             bool isSaved = _guestRepository.AddGuest(guest, out string errorMessage);
             if (!isSaved)
@@ -53,6 +75,12 @@ namespace BusinessLogic.Controller
 
             if (string.IsNullOrWhiteSpace(guest.PhoneNumber))
                 return (false, "Phone number is required.");
+
+            if (string.IsNullOrWhiteSpace(guest.IdNumber))
+                return (false, "ID number is required.");
+
+            if (_guestRepository.IsIdNumberInUse(guest.IdNumber, guest.GuestId))
+                return (false, $"ID number \"{guest.IdNumber.Trim()}\" is already registered to another guest.");
 
             bool isUpdated = _guestRepository.UpdateGuest(guest, out string errorMessage);
             if (!isUpdated)

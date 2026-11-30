@@ -66,6 +66,63 @@ namespace BusinessLogic.Repository
                         });
                     }
                 }
+
+                if (list.Count > 0)
+                {
+                    var occupiedRoomIds = new HashSet<int>();
+                    var reservedRoomIds = new HashSet<int>();
+
+                    const string statusQuery = @"
+                        IF OBJECT_ID('dbo.Reservations', 'U') IS NOT NULL
+                        BEGIN
+                            SELECT RoomId, LTRIM(RTRIM(ISNULL(Status, ''))) AS ResStatus
+                            FROM dbo.Reservations
+                            WHERE LTRIM(RTRIM(ISNULL(Status, ''))) IN (
+                                'Checked-In', 'CheckedIn', 'Occupied',
+                                'Reserved', 'Confirmed', 'Pending'
+                            );
+                        END";
+
+                    using (var resCmd = new SqlCommand(statusQuery, conn))
+                    using (var resReader = resCmd.ExecuteReader())
+                    {
+                        while (resReader.Read())
+                        {
+                            if (resReader["RoomId"] == DBNull.Value) continue;
+                            int rId = Convert.ToInt32(resReader["RoomId"]);
+                            string st = resReader["ResStatus"]?.ToString() ?? string.Empty;
+
+                            if (st.Equals("Checked-In", StringComparison.OrdinalIgnoreCase) ||
+                                st.Equals("CheckedIn", StringComparison.OrdinalIgnoreCase) ||
+                                st.Equals("Occupied", StringComparison.OrdinalIgnoreCase))
+                            {
+                                occupiedRoomIds.Add(rId);
+                            }
+                            else if (st.Equals("Reserved", StringComparison.OrdinalIgnoreCase) ||
+                                     st.Equals("Confirmed", StringComparison.OrdinalIgnoreCase) ||
+                                     st.Equals("Pending", StringComparison.OrdinalIgnoreCase))
+                            {
+                                reservedRoomIds.Add(rId);
+                            }
+                        }
+                    }
+
+                    foreach (var room in list)
+                    {
+                        if (string.Equals(room.Status, "Maintenance", StringComparison.OrdinalIgnoreCase))
+                            continue;
+
+                        if (occupiedRoomIds.Contains(room.RoomId))
+                        {
+                            room.Status = "Occupied";
+                        }
+                        else if (reservedRoomIds.Contains(room.RoomId) ||
+                                 string.Equals(room.Status, "Reserved", StringComparison.OrdinalIgnoreCase))
+                        {
+                            room.Status = "Reserved";
+                        }
+                    }
+                }
             }
 
             return list;
@@ -140,7 +197,7 @@ namespace BusinessLogic.Repository
                     BEGIN
                         SELECT RoomId
                         FROM dbo.Reservations
-                        WHERE Status IN ('Confirmed', 'CheckedIn')
+                        WHERE LTRIM(RTRIM(ISNULL(Status, ''))) IN ('Confirmed', 'CheckedIn', 'Checked-In', 'Reserved', 'Occupied', 'Pending')
                           AND @CheckIn < CheckOutDate
                           AND @CheckOut > CheckInDate;
                     END";
@@ -172,7 +229,6 @@ namespace BusinessLogic.Repository
             return list;
         }
 
-        // Auto-calculates the next sequential room number
         public string GetNextRoomNumber()
         {
             var rooms = GetAllRooms();

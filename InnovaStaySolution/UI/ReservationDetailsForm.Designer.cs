@@ -146,7 +146,7 @@ namespace UI
             pnlLeft.Controls.Add(lblRoomNote);
             pnlLeft.Location = new Point(22, 84);
             pnlLeft.Name = "pnlLeft";
-            pnlLeft.Size = new Size(490, 542);
+            pnlLeft.Size = new Size(490, 422);
 
             // 
             // lblRoomHeading
@@ -154,7 +154,7 @@ namespace UI
             lblRoomHeading.AutoSize = true;
             lblRoomHeading.Font = new Font("Segoe UI", 13F, FontStyle.Bold);
             lblRoomHeading.ForeColor = NavyDark;
-            lblRoomHeading.Location = new Point(18, 14);
+            lblRoomHeading.Location = new Point(18, 12);
             lblRoomHeading.Name = "lblRoomHeading";
             lblRoomHeading.Text = "Suite Room";
 
@@ -162,9 +162,9 @@ namespace UI
             // pbRoom
             // 
             pbRoom.BackColor = NavyDark;
-            pbRoom.Location = new Point(18, 48);
+            pbRoom.Location = new Point(18, 44);
             pbRoom.Name = "pbRoom";
-            pbRoom.Size = new Size(452, 195);
+            pbRoom.Size = new Size(452, 160);
             pbRoom.SizeMode = PictureBoxSizeMode.StretchImage;
             pbRoom.TabStop = false;
 
@@ -174,7 +174,7 @@ namespace UI
             lblCapacityLine.AutoSize = true;
             lblCapacityLine.Font = new Font("Segoe UI", 8.75F, FontStyle.Bold);
             lblCapacityLine.ForeColor = NavyDark;
-            lblCapacityLine.Location = new Point(18, 252);
+            lblCapacityLine.Location = new Point(18, 212);
             lblCapacityLine.Name = "lblCapacityLine";
             lblCapacityLine.Text = "1 room(s)  •  1 guest(s)";
 
@@ -184,7 +184,7 @@ namespace UI
             lblPerkLine.AutoSize = true;
             lblPerkLine.Font = new Font("Segoe UI", 8.5F);
             lblPerkLine.ForeColor = Color.FromArgb(95, 102, 114);
-            lblPerkLine.Location = new Point(18, 274);
+            lblPerkLine.Location = new Point(18, 232);
             lblPerkLine.Name = "lblPerkLine";
             lblPerkLine.Text = "Room amenities";
 
@@ -194,7 +194,7 @@ namespace UI
             lblScheduleLine.AutoSize = true;
             lblScheduleLine.Font = new Font("Segoe UI", 9.25F, FontStyle.Bold);
             lblScheduleLine.ForeColor = NavyDark;
-            lblScheduleLine.Location = new Point(18, 304);
+            lblScheduleLine.Location = new Point(18, 256);
             lblScheduleLine.Name = "lblScheduleLine";
             lblScheduleLine.Text = "Check-In → Check-Out";
 
@@ -204,7 +204,7 @@ namespace UI
             lblRoomsCaption.AutoSize = true;
             lblRoomsCaption.Font = new Font("Segoe UI", 8.75F, FontStyle.Bold);
             lblRoomsCaption.ForeColor = NavyDark;
-            lblRoomsCaption.Location = new Point(18, 334);
+            lblRoomsCaption.Location = new Point(18, 282);
             lblRoomsCaption.Name = "lblRoomsCaption";
             lblRoomsCaption.Text = "Selected room numbers";
 
@@ -213,10 +213,10 @@ namespace UI
             // 
             lstSelectedRooms.BorderStyle = BorderStyle.FixedSingle;
             lstSelectedRooms.Font = new Font("Segoe UI", 9F);
-            lstSelectedRooms.Location = new Point(18, 356);
+            lstSelectedRooms.Location = new Point(18, 302);
             lstSelectedRooms.Name = "lstSelectedRooms";
             lstSelectedRooms.SelectionMode = SelectionMode.None;
-            lstSelectedRooms.Size = new Size(452, 92);
+            lstSelectedRooms.Size = new Size(452, 58);
 
             // 
             // lblTotalsSummary
@@ -224,7 +224,7 @@ namespace UI
             lblTotalsSummary.AutoSize = true;
             lblTotalsSummary.Font = new Font("Segoe UI", 9.25F, FontStyle.Bold);
             lblTotalsSummary.ForeColor = Color.FromArgb(0, 128, 105);
-            lblTotalsSummary.Location = new Point(18, 462);
+            lblTotalsSummary.Location = new Point(18, 368);
             lblTotalsSummary.Name = "lblTotalsSummary";
             lblTotalsSummary.Text = "Stay Total: ₱0.00   |   Online Fee Due Now: ₱1,000.00";
 
@@ -234,7 +234,7 @@ namespace UI
             lblRoomNote.AutoSize = true;
             lblRoomNote.Font = new Font("Segoe UI", 8.5F);
             lblRoomNote.ForeColor = Color.FromArgb(95, 102, 114);
-            lblRoomNote.Location = new Point(18, 486);
+            lblRoomNote.Location = new Point(18, 390);
             lblRoomNote.Name = "lblRoomNote";
             lblRoomNote.Text = "Remaining stay balance is settled upon check-in.";
 
@@ -269,7 +269,7 @@ namespace UI
             pnlRight.Controls.Add(txtIdNumber);
             pnlRight.Location = new Point(524, 84);
             pnlRight.Name = "pnlRight";
-            pnlRight.Size = new Size(514, 542);
+            pnlRight.Size = new Size(514, 422);
 
             // 
             // lblGuestHeading
@@ -292,12 +292,12 @@ namespace UI
             lblBookingAs.Text = "Booking reservation  •  Your ID will be verified at check-in.";
 
             // 
-            // Returning Guest Lookup Row
+            // Returning Guest Lookup Row (ID Number Only)
             // 
             txtReturningLookup.Font = new Font("Segoe UI", 8.75F);
             txtReturningLookup.Location = new Point(22, 60);
             txtReturningLookup.Name = "txtReturningLookup";
-            txtReturningLookup.PlaceholderText = "Returning guest: Email, Contact #, or Guest ID...";
+            txtReturningLookup.PlaceholderText = "Returning guest: Enter Government ID Number...";
             txtReturningLookup.Size = new Size(324, 24);
 
             btnLoadReturningGuest.BackColor = NavyDark;
@@ -309,7 +309,7 @@ namespace UI
             btnLoadReturningGuest.Location = new Point(354, 59);
             btnLoadReturningGuest.Name = "btnLoadReturningGuest";
             btnLoadReturningGuest.Size = new Size(136, 26);
-            btnLoadReturningGuest.Text = "Find Returning Guest";
+            btnLoadReturningGuest.Text = "Find by ID Number";
             btnLoadReturningGuest.UseVisualStyleBackColor = false;
 
             int y = 94;
@@ -475,7 +475,7 @@ namespace UI
             pnlBottom.BorderStyle = BorderStyle.FixedSingle;
             pnlBottom.Controls.Add(lblFooterNote);
             pnlBottom.Controls.Add(btnSubmitReservation);
-            pnlBottom.Location = new Point(22, 636);
+            pnlBottom.Location = new Point(22, 518);
             pnlBottom.Name = "pnlBottom";
             pnlBottom.Size = new Size(1016, 52);
 
@@ -512,7 +512,7 @@ namespace UI
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = WarmBg;
-            ClientSize = new Size(1060, 700);
+            ClientSize = new Size(1060, 584);
             Controls.Add(pnlTop);
             Controls.Add(pnlLeft);
             Controls.Add(pnlRight);
