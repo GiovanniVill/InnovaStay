@@ -17,364 +17,413 @@
 
         private void InitializeComponent()
         {
-            this.pnlHeader = new System.Windows.Forms.Panel();
-            this.lblHeaderTitle = new System.Windows.Forms.Label();
-            this.lblHeaderSub = new System.Windows.Forms.Label();
-            this.lblStatusBadge = new System.Windows.Forms.Label();
-            this.pnlCard = new System.Windows.Forms.Panel();
-            this.lblSectionProfile = new System.Windows.Forms.Label();
-            this.label1 = new System.Windows.Forms.Label();
-            this.lblFullName = new System.Windows.Forms.Label();
-            this.label5 = new System.Windows.Forms.Label();
-            this.lblAddress = new System.Windows.Forms.Label();
-            this.label9 = new System.Windows.Forms.Label();
-            this.lblEmail = new System.Windows.Forms.Label();
-            this.label10 = new System.Windows.Forms.Label();
-            this.lblContact = new System.Windows.Forms.Label();
-            this.label2 = new System.Windows.Forms.Label();
-            this.lblAge = new System.Windows.Forms.Label();
-            this.label3 = new System.Windows.Forms.Label();
-            this.lblDOB = new System.Windows.Forms.Label();
-            this.pnlDivider = new System.Windows.Forms.Panel();
-            this.lblSectionStay = new System.Windows.Forms.Label();
-            this.lblRoomCaption = new System.Windows.Forms.Label();
-            this.lblRoomValue = new System.Windows.Forms.Label();
-            this.lblStayCaption = new System.Windows.Forms.Label();
-            this.lblStayValue = new System.Windows.Forms.Label();
-            this.lblPaymentCaption = new System.Windows.Forms.Label();
-            this.lblPaymentValue = new System.Windows.Forms.Label();
-            this.btnClose = new System.Windows.Forms.Button();
-
-            this.pnlHeader.SuspendLayout();
-            this.pnlCard.SuspendLayout();
-            this.SuspendLayout();
-
+            pnlHeader = new Panel();
+            lblHeaderTitle = new Label();
+            lblHeaderSub = new Label();
+            lblStatusBadge = new Label();
+            pnlCard = new Panel();
+            lblSectionProfile = new Label();
+            label1 = new Label();
+            lblFullName = new Label();
+            label5 = new Label();
+            lblAddress = new Label();
+            label9 = new Label();
+            lblEmail = new Label();
+            label10 = new Label();
+            lblContact = new Label();
+            label2 = new Label();
+            lblAge = new Label();
+            label3 = new Label();
+            lblDOB = new Label();
+            pnlDivider = new Panel();
+            lblSectionStay = new Label();
+            lblRoomCaption = new Label();
+            lblRoomValue = new Label();
+            lblStayCaption = new Label();
+            lblStayValue = new Label();
+            lblPaymentCaption = new Label();
+            lblPaymentValue = new Label();
+            btnClose = new Button();
+            pnlHeader.SuspendLayout();
+            pnlCard.SuspendLayout();
+            SuspendLayout();
             // 
             // pnlHeader
             // 
-            this.pnlHeader.BackColor = System.Drawing.Color.FromArgb(18, 22, 33);
-            this.pnlHeader.Controls.Add(this.lblHeaderTitle);
-            this.pnlHeader.Controls.Add(this.lblHeaderSub);
-            this.pnlHeader.Controls.Add(this.lblStatusBadge);
-            this.pnlHeader.Dock = System.Windows.Forms.DockStyle.Top;
-            this.pnlHeader.Location = new System.Drawing.Point(0, 0);
-            this.pnlHeader.Name = "pnlHeader";
-            this.pnlHeader.Size = new System.Drawing.Size(620, 74);
-            this.pnlHeader.TabIndex = 0;
-
+            pnlHeader.BackColor = Color.DarkKhaki;
+            pnlHeader.Controls.Add(lblHeaderTitle);
+            pnlHeader.Controls.Add(lblHeaderSub);
+            pnlHeader.Controls.Add(lblStatusBadge);
+            pnlHeader.Dock = DockStyle.Top;
+            pnlHeader.Location = new Point(0, 0);
+            pnlHeader.Margin = new Padding(3, 4, 3, 4);
+            pnlHeader.Name = "pnlHeader";
+            pnlHeader.Size = new Size(709, 99);
+            pnlHeader.TabIndex = 0;
             // 
             // lblHeaderTitle
             // 
-            this.lblHeaderTitle.AutoSize = true;
-            this.lblHeaderTitle.Font = new System.Drawing.Font("Segoe UI", 14F, System.Drawing.FontStyle.Bold);
-            this.lblHeaderTitle.ForeColor = System.Drawing.Color.White;
-            this.lblHeaderTitle.Location = new System.Drawing.Point(22, 13);
-            this.lblHeaderTitle.Name = "lblHeaderTitle";
-            this.lblHeaderTitle.Text = "Guest Information";
-            this.lblHeaderTitle.UseMnemonic = false;
-
+            lblHeaderTitle.AutoSize = true;
+            lblHeaderTitle.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
+            lblHeaderTitle.ForeColor = Color.White;
+            lblHeaderTitle.Location = new Point(25, 17);
+            lblHeaderTitle.Name = "lblHeaderTitle";
+            lblHeaderTitle.Size = new Size(224, 32);
+            lblHeaderTitle.TabIndex = 0;
+            lblHeaderTitle.Text = "Guest Information";
+            lblHeaderTitle.UseMnemonic = false;
             // 
             // lblHeaderSub
             // 
-            this.lblHeaderSub.AutoSize = true;
-            this.lblHeaderSub.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.lblHeaderSub.ForeColor = System.Drawing.Color.FromArgb(215, 210, 175);
-            this.lblHeaderSub.Location = new System.Drawing.Point(24, 43);
-            this.lblHeaderSub.Name = "lblHeaderSub";
-            this.lblHeaderSub.Text = "Guest Profile, Stay & Billing Summary";
-            this.lblHeaderSub.UseMnemonic = false;
-
+            lblHeaderSub.AutoSize = true;
+            lblHeaderSub.Font = new Font("Segoe UI", 9F);
+            lblHeaderSub.ForeColor = Color.FromArgb(215, 210, 175);
+            lblHeaderSub.Location = new Point(27, 57);
+            lblHeaderSub.Name = "lblHeaderSub";
+            lblHeaderSub.Size = new Size(256, 20);
+            lblHeaderSub.TabIndex = 1;
+            lblHeaderSub.Text = "Guest Profile, Stay & Billing Summary";
+            lblHeaderSub.UseMnemonic = false;
             // 
             // lblStatusBadge
             // 
-            this.lblStatusBadge.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
-            this.lblStatusBadge.AutoSize = true;
-            this.lblStatusBadge.Font = new System.Drawing.Font("Segoe UI", 8.5F, System.Drawing.FontStyle.Bold);
-            this.lblStatusBadge.Location = new System.Drawing.Point(472, 24);
-            this.lblStatusBadge.Name = "lblStatusBadge";
-            this.lblStatusBadge.Padding = new System.Windows.Forms.Padding(10, 5, 10, 5);
-            this.lblStatusBadge.Text = "REGISTERED";
-            this.lblStatusBadge.UseMnemonic = false;
-
+            lblStatusBadge.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            lblStatusBadge.AutoSize = true;
+            lblStatusBadge.Font = new Font("Segoe UI", 8.5F, FontStyle.Bold);
+            lblStatusBadge.Location = new Point(539, 32);
+            lblStatusBadge.Name = "lblStatusBadge";
+            lblStatusBadge.Padding = new Padding(11, 7, 11, 7);
+            lblStatusBadge.Size = new Size(119, 34);
+            lblStatusBadge.TabIndex = 2;
+            lblStatusBadge.Text = "REGISTERED";
+            lblStatusBadge.UseMnemonic = false;
             // 
             // pnlCard
             // 
-            this.pnlCard.BackColor = System.Drawing.Color.White;
-            this.pnlCard.Controls.Add(this.lblSectionProfile);
-            this.pnlCard.Controls.Add(this.label1);
-            this.pnlCard.Controls.Add(this.lblFullName);
-            this.pnlCard.Controls.Add(this.label5);
-            this.pnlCard.Controls.Add(this.lblAddress);
-            this.pnlCard.Controls.Add(this.label9);
-            this.pnlCard.Controls.Add(this.lblEmail);
-            this.pnlCard.Controls.Add(this.label10);
-            this.pnlCard.Controls.Add(this.lblContact);
-            this.pnlCard.Controls.Add(this.label2);
-            this.pnlCard.Controls.Add(this.lblAge);
-            this.pnlCard.Controls.Add(this.label3);
-            this.pnlCard.Controls.Add(this.lblDOB);
-            this.pnlCard.Controls.Add(this.pnlDivider);
-            this.pnlCard.Controls.Add(this.lblSectionStay);
-            this.pnlCard.Controls.Add(this.lblRoomCaption);
-            this.pnlCard.Controls.Add(this.lblRoomValue);
-            this.pnlCard.Controls.Add(this.lblStayCaption);
-            this.pnlCard.Controls.Add(this.lblStayValue);
-            this.pnlCard.Controls.Add(this.lblPaymentCaption);
-            this.pnlCard.Controls.Add(this.lblPaymentValue);
-            this.pnlCard.Location = new System.Drawing.Point(22, 90);
-            this.pnlCard.Name = "pnlCard";
-            this.pnlCard.Size = new System.Drawing.Size(576, 424);
-            this.pnlCard.TabIndex = 1;
-
+            pnlCard.BackColor = Color.White;
+            pnlCard.Controls.Add(lblSectionProfile);
+            pnlCard.Controls.Add(label1);
+            pnlCard.Controls.Add(lblFullName);
+            pnlCard.Controls.Add(label5);
+            pnlCard.Controls.Add(lblAddress);
+            pnlCard.Controls.Add(label9);
+            pnlCard.Controls.Add(lblEmail);
+            pnlCard.Controls.Add(label10);
+            pnlCard.Controls.Add(lblContact);
+            pnlCard.Controls.Add(label2);
+            pnlCard.Controls.Add(lblAge);
+            pnlCard.Controls.Add(label3);
+            pnlCard.Controls.Add(lblDOB);
+            pnlCard.Controls.Add(pnlDivider);
+            pnlCard.Controls.Add(lblSectionStay);
+            pnlCard.Controls.Add(lblRoomCaption);
+            pnlCard.Controls.Add(lblRoomValue);
+            pnlCard.Controls.Add(lblStayCaption);
+            pnlCard.Controls.Add(lblStayValue);
+            pnlCard.Controls.Add(lblPaymentCaption);
+            pnlCard.Controls.Add(lblPaymentValue);
+            pnlCard.Location = new Point(25, 120);
+            pnlCard.Margin = new Padding(3, 4, 3, 4);
+            pnlCard.Name = "pnlCard";
+            pnlCard.Size = new Size(658, 565);
+            pnlCard.TabIndex = 1;
             // 
             // lblSectionProfile
             // 
-            this.lblSectionProfile.AutoSize = true;
-            this.lblSectionProfile.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            this.lblSectionProfile.ForeColor = System.Drawing.Color.FromArgb(145, 134, 75);
-            this.lblSectionProfile.Location = new System.Drawing.Point(20, 16);
-            this.lblSectionProfile.Name = "lblSectionProfile";
-            this.lblSectionProfile.Text = "GUEST PROFILE";
-            this.lblSectionProfile.UseMnemonic = false;
-
+            lblSectionProfile.AutoSize = true;
+            lblSectionProfile.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            lblSectionProfile.ForeColor = Color.FromArgb(145, 134, 75);
+            lblSectionProfile.Location = new Point(23, 21);
+            lblSectionProfile.Name = "lblSectionProfile";
+            lblSectionProfile.Size = new Size(119, 20);
+            lblSectionProfile.TabIndex = 0;
+            lblSectionProfile.Text = "GUEST PROFILE";
+            lblSectionProfile.UseMnemonic = false;
             // 
-            // label1 & lblFullName
+            // label1
             // 
-            this.label1.AutoSize = true;
-            this.label1.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
-            this.label1.ForeColor = System.Drawing.Color.FromArgb(30, 36, 48);
-            this.label1.Location = new System.Drawing.Point(20, 42);
-            this.label1.Name = "label1";
-            this.label1.Text = "Full Name:";
-            this.label1.UseMnemonic = false;
-
-            this.lblFullName.AutoSize = true;
-            this.lblFullName.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
-            this.lblFullName.ForeColor = System.Drawing.Color.FromArgb(18, 22, 33);
-            this.lblFullName.Location = new System.Drawing.Point(155, 42);
-            this.lblFullName.MaximumSize = new System.Drawing.Size(398, 0);
-            this.lblFullName.Name = "lblFullName";
-            this.lblFullName.Text = "---";
-            this.lblFullName.UseMnemonic = false;
-
+            label1.AutoSize = true;
+            label1.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            label1.ForeColor = Color.FromArgb(30, 36, 48);
+            label1.Location = new Point(23, 56);
+            label1.Name = "label1";
+            label1.Size = new Size(92, 21);
+            label1.TabIndex = 1;
+            label1.Text = "Full Name:";
+            label1.UseMnemonic = false;
             // 
-            // label5 & lblAddress
+            // lblFullName
             // 
-            this.label5.AutoSize = true;
-            this.label5.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
-            this.label5.ForeColor = System.Drawing.Color.FromArgb(30, 36, 48);
-            this.label5.Location = new System.Drawing.Point(20, 70);
-            this.label5.Name = "label5";
-            this.label5.Text = "Address:";
-            this.label5.UseMnemonic = false;
-
-            this.lblAddress.AutoSize = true;
-            this.lblAddress.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Regular);
-            this.lblAddress.ForeColor = System.Drawing.Color.FromArgb(65, 72, 84);
-            this.lblAddress.Location = new System.Drawing.Point(155, 70);
-            this.lblAddress.MaximumSize = new System.Drawing.Size(398, 0);
-            this.lblAddress.Name = "lblAddress";
-            this.lblAddress.Text = "---";
-            this.lblAddress.UseMnemonic = false;
-
+            lblFullName.AutoSize = true;
+            lblFullName.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            lblFullName.ForeColor = Color.FromArgb(18, 22, 33);
+            lblFullName.Location = new Point(177, 56);
+            lblFullName.MaximumSize = new Size(455, 0);
+            lblFullName.Name = "lblFullName";
+            lblFullName.Size = new Size(28, 21);
+            lblFullName.TabIndex = 2;
+            lblFullName.Text = "---";
+            lblFullName.UseMnemonic = false;
             // 
-            // label9 & lblEmail
+            // label5
             // 
-            this.label9.AutoSize = true;
-            this.label9.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
-            this.label9.ForeColor = System.Drawing.Color.FromArgb(30, 36, 48);
-            this.label9.Location = new System.Drawing.Point(20, 98);
-            this.label9.Name = "label9";
-            this.label9.Text = "Email:";
-            this.label9.UseMnemonic = false;
-
-            this.lblEmail.AutoSize = true;
-            this.lblEmail.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Regular);
-            this.lblEmail.ForeColor = System.Drawing.Color.FromArgb(65, 72, 84);
-            this.lblEmail.Location = new System.Drawing.Point(155, 98);
-            this.lblEmail.MaximumSize = new System.Drawing.Size(398, 0);
-            this.lblEmail.Name = "lblEmail";
-            this.lblEmail.Text = "---";
-            this.lblEmail.UseMnemonic = false;
-
+            label5.AutoSize = true;
+            label5.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            label5.ForeColor = Color.FromArgb(30, 36, 48);
+            label5.Location = new Point(23, 93);
+            label5.Name = "label5";
+            label5.Size = new Size(74, 21);
+            label5.TabIndex = 3;
+            label5.Text = "Address:";
+            label5.UseMnemonic = false;
             // 
-            // label10 & lblContact
+            // lblAddress
             // 
-            this.label10.AutoSize = true;
-            this.label10.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
-            this.label10.ForeColor = System.Drawing.Color.FromArgb(30, 36, 48);
-            this.label10.Location = new System.Drawing.Point(20, 126);
-            this.label10.Name = "label10";
-            this.label10.Text = "Contact:";
-            this.label10.UseMnemonic = false;
-
-            this.lblContact.AutoSize = true;
-            this.lblContact.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Regular);
-            this.lblContact.ForeColor = System.Drawing.Color.FromArgb(65, 72, 84);
-            this.lblContact.Location = new System.Drawing.Point(155, 126);
-            this.lblContact.MaximumSize = new System.Drawing.Size(398, 0);
-            this.lblContact.Name = "lblContact";
-            this.lblContact.Text = "---";
-            this.lblContact.UseMnemonic = false;
-
+            lblAddress.AutoSize = true;
+            lblAddress.Font = new Font("Segoe UI", 9.5F);
+            lblAddress.ForeColor = Color.FromArgb(65, 72, 84);
+            lblAddress.Location = new Point(177, 93);
+            lblAddress.MaximumSize = new Size(455, 0);
+            lblAddress.Name = "lblAddress";
+            lblAddress.Size = new Size(28, 21);
+            lblAddress.TabIndex = 4;
+            lblAddress.Text = "---";
+            lblAddress.UseMnemonic = false;
             // 
-            // label2 & lblAge
+            // label9
             // 
-            this.label2.AutoSize = true;
-            this.label2.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
-            this.label2.ForeColor = System.Drawing.Color.FromArgb(30, 36, 48);
-            this.label2.Location = new System.Drawing.Point(20, 154);
-            this.label2.Name = "label2";
-            this.label2.Text = "Age:";
-            this.label2.UseMnemonic = false;
-
-            this.lblAge.AutoSize = true;
-            this.lblAge.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Regular);
-            this.lblAge.ForeColor = System.Drawing.Color.FromArgb(65, 72, 84);
-            this.lblAge.Location = new System.Drawing.Point(155, 154);
-            this.lblAge.MaximumSize = new System.Drawing.Size(398, 0);
-            this.lblAge.Name = "lblAge";
-            this.lblAge.Text = "---";
-            this.lblAge.UseMnemonic = false;
-
+            label9.AutoSize = true;
+            label9.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            label9.ForeColor = Color.FromArgb(30, 36, 48);
+            label9.Location = new Point(23, 131);
+            label9.Name = "label9";
+            label9.Size = new Size(57, 21);
+            label9.TabIndex = 5;
+            label9.Text = "Email:";
+            label9.UseMnemonic = false;
             // 
-            // label3 & lblDOB
+            // lblEmail
             // 
-            this.label3.AutoSize = true;
-            this.label3.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
-            this.label3.ForeColor = System.Drawing.Color.FromArgb(30, 36, 48);
-            this.label3.Location = new System.Drawing.Point(20, 182);
-            this.label3.Name = "label3";
-            this.label3.Text = "Date of Birth:";
-            this.label3.UseMnemonic = false;
-
-            this.lblDOB.AutoSize = true;
-            this.lblDOB.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Regular);
-            this.lblDOB.ForeColor = System.Drawing.Color.FromArgb(65, 72, 84);
-            this.lblDOB.Location = new System.Drawing.Point(155, 182);
-            this.lblDOB.MaximumSize = new System.Drawing.Size(398, 0);
-            this.lblDOB.Name = "lblDOB";
-            this.lblDOB.Text = "---";
-            this.lblDOB.UseMnemonic = false;
-
+            lblEmail.AutoSize = true;
+            lblEmail.Font = new Font("Segoe UI", 9.5F);
+            lblEmail.ForeColor = Color.FromArgb(65, 72, 84);
+            lblEmail.Location = new Point(177, 131);
+            lblEmail.MaximumSize = new Size(455, 0);
+            lblEmail.Name = "lblEmail";
+            lblEmail.Size = new Size(28, 21);
+            lblEmail.TabIndex = 6;
+            lblEmail.Text = "---";
+            lblEmail.UseMnemonic = false;
+            // 
+            // label10
+            // 
+            label10.AutoSize = true;
+            label10.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            label10.ForeColor = Color.FromArgb(30, 36, 48);
+            label10.Location = new Point(23, 168);
+            label10.Name = "label10";
+            label10.Size = new Size(73, 21);
+            label10.TabIndex = 7;
+            label10.Text = "Contact:";
+            label10.UseMnemonic = false;
+            // 
+            // lblContact
+            // 
+            lblContact.AutoSize = true;
+            lblContact.Font = new Font("Segoe UI", 9.5F);
+            lblContact.ForeColor = Color.FromArgb(65, 72, 84);
+            lblContact.Location = new Point(177, 168);
+            lblContact.MaximumSize = new Size(455, 0);
+            lblContact.Name = "lblContact";
+            lblContact.Size = new Size(28, 21);
+            lblContact.TabIndex = 8;
+            lblContact.Text = "---";
+            lblContact.UseMnemonic = false;
+            // 
+            // label2
+            // 
+            label2.AutoSize = true;
+            label2.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            label2.ForeColor = Color.FromArgb(30, 36, 48);
+            label2.Location = new Point(23, 205);
+            label2.Name = "label2";
+            label2.Size = new Size(44, 21);
+            label2.TabIndex = 9;
+            label2.Text = "Age:";
+            label2.UseMnemonic = false;
+            // 
+            // lblAge
+            // 
+            lblAge.AutoSize = true;
+            lblAge.Font = new Font("Segoe UI", 9.5F);
+            lblAge.ForeColor = Color.FromArgb(65, 72, 84);
+            lblAge.Location = new Point(177, 205);
+            lblAge.MaximumSize = new Size(455, 0);
+            lblAge.Name = "lblAge";
+            lblAge.Size = new Size(28, 21);
+            lblAge.TabIndex = 10;
+            lblAge.Text = "---";
+            lblAge.UseMnemonic = false;
+            // 
+            // label3
+            // 
+            label3.AutoSize = true;
+            label3.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            label3.ForeColor = Color.FromArgb(30, 36, 48);
+            label3.Location = new Point(23, 243);
+            label3.Name = "label3";
+            label3.Size = new Size(111, 21);
+            label3.TabIndex = 11;
+            label3.Text = "Date of Birth:";
+            label3.UseMnemonic = false;
+            // 
+            // lblDOB
+            // 
+            lblDOB.AutoSize = true;
+            lblDOB.Font = new Font("Segoe UI", 9.5F);
+            lblDOB.ForeColor = Color.FromArgb(65, 72, 84);
+            lblDOB.Location = new Point(177, 243);
+            lblDOB.MaximumSize = new Size(455, 0);
+            lblDOB.Name = "lblDOB";
+            lblDOB.Size = new Size(28, 21);
+            lblDOB.TabIndex = 12;
+            lblDOB.Text = "---";
+            lblDOB.UseMnemonic = false;
             // 
             // pnlDivider
             // 
-            this.pnlDivider.BackColor = System.Drawing.Color.FromArgb(228, 226, 214);
-            this.pnlDivider.Location = new System.Drawing.Point(20, 216);
-            this.pnlDivider.Name = "pnlDivider";
-            this.pnlDivider.Size = new System.Drawing.Size(536, 1);
-
+            pnlDivider.BackColor = Color.FromArgb(228, 226, 214);
+            pnlDivider.Location = new Point(23, 288);
+            pnlDivider.Margin = new Padding(3, 4, 3, 4);
+            pnlDivider.Name = "pnlDivider";
+            pnlDivider.Size = new Size(613, 1);
+            pnlDivider.TabIndex = 13;
             // 
             // lblSectionStay
             // 
-            this.lblSectionStay.AutoSize = true;
-            this.lblSectionStay.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            this.lblSectionStay.ForeColor = System.Drawing.Color.FromArgb(145, 134, 75);
-            this.lblSectionStay.Location = new System.Drawing.Point(20, 228);
-            this.lblSectionStay.Name = "lblSectionStay";
-            this.lblSectionStay.Text = "STAY & BILLING";
-            this.lblSectionStay.UseMnemonic = false;
-
+            lblSectionStay.AutoSize = true;
+            lblSectionStay.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            lblSectionStay.ForeColor = Color.FromArgb(145, 134, 75);
+            lblSectionStay.Location = new Point(23, 304);
+            lblSectionStay.Name = "lblSectionStay";
+            lblSectionStay.Size = new Size(124, 20);
+            lblSectionStay.TabIndex = 14;
+            lblSectionStay.Text = "STAY & BILLING";
+            lblSectionStay.UseMnemonic = false;
             // 
-            // lblRoomCaption & lblRoomValue
+            // lblRoomCaption
             // 
-            this.lblRoomCaption.AutoSize = true;
-            this.lblRoomCaption.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
-            this.lblRoomCaption.ForeColor = System.Drawing.Color.FromArgb(30, 36, 48);
-            this.lblRoomCaption.Location = new System.Drawing.Point(20, 254);
-            this.lblRoomCaption.Name = "lblRoomCaption";
-            this.lblRoomCaption.Text = "Room:";
-            this.lblRoomCaption.UseMnemonic = false;
-
-            this.lblRoomValue.AutoSize = true;
-            this.lblRoomValue.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Regular);
-            this.lblRoomValue.ForeColor = System.Drawing.Color.FromArgb(65, 72, 84);
-            this.lblRoomValue.Location = new System.Drawing.Point(155, 254);
-            this.lblRoomValue.MaximumSize = new System.Drawing.Size(398, 0);
-            this.lblRoomValue.Name = "lblRoomValue";
-            this.lblRoomValue.Text = "---";
-            this.lblRoomValue.UseMnemonic = false;
-
+            lblRoomCaption.AutoSize = true;
+            lblRoomCaption.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            lblRoomCaption.ForeColor = Color.FromArgb(30, 36, 48);
+            lblRoomCaption.Location = new Point(23, 339);
+            lblRoomCaption.Name = "lblRoomCaption";
+            lblRoomCaption.Size = new Size(59, 21);
+            lblRoomCaption.TabIndex = 15;
+            lblRoomCaption.Text = "Room:";
+            lblRoomCaption.UseMnemonic = false;
             // 
-            // lblStayCaption & lblStayValue
+            // lblRoomValue
             // 
-            this.lblStayCaption.AutoSize = true;
-            this.lblStayCaption.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
-            this.lblStayCaption.ForeColor = System.Drawing.Color.FromArgb(30, 36, 48);
-            this.lblStayCaption.Location = new System.Drawing.Point(20, 282);
-            this.lblStayCaption.Name = "lblStayCaption";
-            this.lblStayCaption.Text = "Stay Schedule:";
-            this.lblStayCaption.UseMnemonic = false;
-
-            this.lblStayValue.AutoSize = true;
-            this.lblStayValue.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Regular);
-            this.lblStayValue.ForeColor = System.Drawing.Color.FromArgb(65, 72, 84);
-            this.lblStayValue.Location = new System.Drawing.Point(155, 282);
-            this.lblStayValue.MaximumSize = new System.Drawing.Size(398, 0);
-            this.lblStayValue.Name = "lblStayValue";
-            this.lblStayValue.Text = "---";
-            this.lblStayValue.UseMnemonic = false;
-
+            lblRoomValue.AutoSize = true;
+            lblRoomValue.Font = new Font("Segoe UI", 9.5F);
+            lblRoomValue.ForeColor = Color.FromArgb(65, 72, 84);
+            lblRoomValue.Location = new Point(177, 339);
+            lblRoomValue.MaximumSize = new Size(455, 0);
+            lblRoomValue.Name = "lblRoomValue";
+            lblRoomValue.Size = new Size(28, 21);
+            lblRoomValue.TabIndex = 16;
+            lblRoomValue.Text = "---";
+            lblRoomValue.UseMnemonic = false;
             // 
-            // lblPaymentCaption & lblPaymentValue
+            // lblStayCaption
             // 
-            this.lblPaymentCaption.AutoSize = true;
-            this.lblPaymentCaption.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
-            this.lblPaymentCaption.ForeColor = System.Drawing.Color.FromArgb(30, 36, 48);
-            this.lblPaymentCaption.Location = new System.Drawing.Point(20, 310);
-            this.lblPaymentCaption.Name = "lblPaymentCaption";
-            this.lblPaymentCaption.Text = "Payment / Total:";
-            this.lblPaymentCaption.UseMnemonic = false;
-
-            this.lblPaymentValue.AutoSize = true;
-            this.lblPaymentValue.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
-            this.lblPaymentValue.ForeColor = System.Drawing.Color.FromArgb(0, 115, 90);
-            this.lblPaymentValue.Location = new System.Drawing.Point(155, 310);
-            this.lblPaymentValue.MaximumSize = new System.Drawing.Size(398, 0);
-            this.lblPaymentValue.Name = "lblPaymentValue";
-            this.lblPaymentValue.Text = "---";
-            this.lblPaymentValue.UseMnemonic = false;
-
+            lblStayCaption.AutoSize = true;
+            lblStayCaption.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            lblStayCaption.ForeColor = Color.FromArgb(30, 36, 48);
+            lblStayCaption.Location = new Point(23, 376);
+            lblStayCaption.Name = "lblStayCaption";
+            lblStayCaption.Size = new Size(121, 21);
+            lblStayCaption.TabIndex = 17;
+            lblStayCaption.Text = "Stay Schedule:";
+            lblStayCaption.UseMnemonic = false;
+            // 
+            // lblStayValue
+            // 
+            lblStayValue.AutoSize = true;
+            lblStayValue.Font = new Font("Segoe UI", 9.5F);
+            lblStayValue.ForeColor = Color.FromArgb(65, 72, 84);
+            lblStayValue.Location = new Point(177, 376);
+            lblStayValue.MaximumSize = new Size(455, 0);
+            lblStayValue.Name = "lblStayValue";
+            lblStayValue.Size = new Size(28, 21);
+            lblStayValue.TabIndex = 18;
+            lblStayValue.Text = "---";
+            lblStayValue.UseMnemonic = false;
+            // 
+            // lblPaymentCaption
+            // 
+            lblPaymentCaption.AutoSize = true;
+            lblPaymentCaption.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            lblPaymentCaption.ForeColor = Color.FromArgb(30, 36, 48);
+            lblPaymentCaption.Location = new Point(23, 413);
+            lblPaymentCaption.Name = "lblPaymentCaption";
+            lblPaymentCaption.Size = new Size(135, 21);
+            lblPaymentCaption.TabIndex = 19;
+            lblPaymentCaption.Text = "Payment / Total:";
+            lblPaymentCaption.UseMnemonic = false;
+            // 
+            // lblPaymentValue
+            // 
+            lblPaymentValue.AutoSize = true;
+            lblPaymentValue.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            lblPaymentValue.ForeColor = Color.FromArgb(0, 115, 90);
+            lblPaymentValue.Location = new Point(177, 413);
+            lblPaymentValue.MaximumSize = new Size(455, 0);
+            lblPaymentValue.Name = "lblPaymentValue";
+            lblPaymentValue.Size = new Size(28, 21);
+            lblPaymentValue.TabIndex = 20;
+            lblPaymentValue.Text = "---";
+            lblPaymentValue.UseMnemonic = false;
             // 
             // btnClose
             // 
-            this.btnClose.BackColor = System.Drawing.Color.FromArgb(184, 172, 102);
-            this.btnClose.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnClose.FlatAppearance.BorderSize = 0;
-            this.btnClose.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnClose.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
-            this.btnClose.ForeColor = System.Drawing.Color.White;
-            this.btnClose.Location = new System.Drawing.Point(498, 528);
-            this.btnClose.Name = "btnClose";
-            this.btnClose.Size = new System.Drawing.Size(100, 34);
-            this.btnClose.TabIndex = 2;
-            this.btnClose.Text = "Close";
-            this.btnClose.UseVisualStyleBackColor = false;
-
+            btnClose.BackColor = Color.FromArgb(184, 172, 102);
+            btnClose.Cursor = Cursors.Hand;
+            btnClose.FlatAppearance.BorderSize = 0;
+            btnClose.FlatStyle = FlatStyle.Flat;
+            btnClose.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            btnClose.ForeColor = Color.White;
+            btnClose.Location = new Point(569, 704);
+            btnClose.Margin = new Padding(3, 4, 3, 4);
+            btnClose.Name = "btnClose";
+            btnClose.Size = new Size(114, 45);
+            btnClose.TabIndex = 2;
+            btnClose.Text = "Close";
+            btnClose.UseVisualStyleBackColor = false;
             // 
             // GuestInfo
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.Color.FromArgb(245, 243, 232);
-            this.CancelButton = this.btnClose;
-            this.ClientSize = new System.Drawing.Size(620, 576);
-            this.Controls.Add(this.pnlHeader);
-            this.Controls.Add(this.pnlCard);
-            this.Controls.Add(this.btnClose);
-            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
-            this.MaximizeBox = false;
-            this.MinimizeBox = false;
-            this.Name = "GuestInfo";
-            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
-            this.Text = "InnovaStay - Guest Information";
-
-            this.pnlHeader.ResumeLayout(false);
-            this.pnlHeader.PerformLayout();
-            this.pnlCard.ResumeLayout(false);
-            this.pnlCard.PerformLayout();
-            this.ResumeLayout(false);
+            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleMode = AutoScaleMode.Font;
+            BackColor = Color.FromArgb(245, 243, 232);
+            CancelButton = btnClose;
+            ClientSize = new Size(709, 768);
+            Controls.Add(pnlHeader);
+            Controls.Add(pnlCard);
+            Controls.Add(btnClose);
+            FormBorderStyle = FormBorderStyle.FixedDialog;
+            Margin = new Padding(3, 4, 3, 4);
+            MaximizeBox = false;
+            MinimizeBox = false;
+            Name = "GuestInfo";
+            StartPosition = FormStartPosition.CenterParent;
+            Text = "InnovaStay - Guest Information";
+            pnlHeader.ResumeLayout(false);
+            pnlHeader.PerformLayout();
+            pnlCard.ResumeLayout(false);
+            pnlCard.PerformLayout();
+            ResumeLayout(false);
         }
 
         #endregion

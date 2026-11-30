@@ -297,9 +297,9 @@ namespace UI
             lblTagline = new Label();
             btnStaffLogin = new Button();
             pnlMainScroll = new Panel();
+            flpFeaturedRooms = new FlowLayoutPanel();
+            lblFeaturedTitle = new Label();
             pnlHero = new Panel();
-            lblHeroTitle = new Label();
-            lblHeroSub = new Label();
             pnlSearchBox = new Panel();
             lblInDate = new Label();
             dtpCheckInDate = new DateTimePicker();
@@ -314,8 +314,8 @@ namespace UI
             lblGuestFilter = new Label();
             nudSearchGuests = new NumericUpDown();
             btnHeroSearch = new Button();
-            lblFeaturedTitle = new Label();
-            flpFeaturedRooms = new FlowLayoutPanel();
+            lblHeroSub = new Label();
+            lblHeroTitle = new Label();
             pnlTopNav.SuspendLayout();
             pnlMainScroll.SuspendLayout();
             pnlHero.SuspendLayout();
@@ -331,8 +331,9 @@ namespace UI
             pnlTopNav.Controls.Add(btnStaffLogin);
             pnlTopNav.Dock = DockStyle.Top;
             pnlTopNav.Location = new Point(0, 0);
+            pnlTopNav.Margin = new Padding(3, 4, 3, 4);
             pnlTopNav.Name = "pnlTopNav";
-            pnlTopNav.Size = new Size(1280, 68);
+            pnlTopNav.Size = new Size(1463, 91);
             pnlTopNav.TabIndex = 0;
             // 
             // lblBrand
@@ -340,9 +341,9 @@ namespace UI
             lblBrand.AutoSize = true;
             lblBrand.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
             lblBrand.ForeColor = Color.FromArgb(20, 26, 40);
-            lblBrand.Location = new Point(36, 14);
+            lblBrand.Location = new Point(41, 19);
             lblBrand.Name = "lblBrand";
-            lblBrand.Size = new Size(155, 30);
+            lblBrand.Size = new Size(186, 37);
             lblBrand.TabIndex = 0;
             lblBrand.Text = "INNOVASTAY";
             // 
@@ -351,9 +352,9 @@ namespace UI
             lblTagline.AutoSize = true;
             lblTagline.Font = new Font("Segoe UI", 8F, FontStyle.Bold);
             lblTagline.ForeColor = Color.FromArgb(156, 144, 78);
-            lblTagline.Location = new Point(38, 42);
+            lblTagline.Location = new Point(43, 56);
             lblTagline.Name = "lblTagline";
-            lblTagline.Size = new Size(134, 13);
+            lblTagline.Size = new Size(169, 19);
             lblTagline.TabIndex = 1;
             lblTagline.Text = "HOTEL & RESORT PORTAL";
             // 
@@ -367,9 +368,10 @@ namespace UI
             btnStaffLogin.FlatStyle = FlatStyle.Flat;
             btnStaffLogin.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
             btnStaffLogin.ForeColor = Color.White;
-            btnStaffLogin.Location = new Point(1116, 16);
+            btnStaffLogin.Location = new Point(1275, 21);
+            btnStaffLogin.Margin = new Padding(3, 4, 3, 4);
             btnStaffLogin.Name = "btnStaffLogin";
-            btnStaffLogin.Size = new Size(128, 36);
+            btnStaffLogin.Size = new Size(146, 48);
             btnStaffLogin.TabIndex = 2;
             btnStaffLogin.Text = "Staff Log In";
             btnStaffLogin.UseVisualStyleBackColor = false;
@@ -383,46 +385,46 @@ namespace UI
             pnlMainScroll.Controls.Add(lblFeaturedTitle);
             pnlMainScroll.Controls.Add(pnlHero);
             pnlMainScroll.Dock = DockStyle.Fill;
-            pnlMainScroll.Location = new Point(0, 68);
+            pnlMainScroll.Location = new Point(0, 91);
+            pnlMainScroll.Margin = new Padding(3, 4, 3, 4);
             pnlMainScroll.Name = "pnlMainScroll";
-            pnlMainScroll.Size = new Size(1280, 752);
+            pnlMainScroll.Size = new Size(1463, 964);
             pnlMainScroll.TabIndex = 1;
+            // 
+            // flpFeaturedRooms
+            // 
+            flpFeaturedRooms.AutoSize = true;
+            flpFeaturedRooms.Location = new Point(91, 549);
+            flpFeaturedRooms.Margin = new Padding(3, 4, 3, 4);
+            flpFeaturedRooms.MaximumSize = new Size(1291, 0);
+            flpFeaturedRooms.Name = "flpFeaturedRooms";
+            flpFeaturedRooms.Padding = new Padding(0, 0, 0, 43);
+            flpFeaturedRooms.Size = new Size(1280, 43);
+            flpFeaturedRooms.TabIndex = 2;
+            // 
+            // lblFeaturedTitle
+            // 
+            lblFeaturedTitle.AutoSize = true;
+            lblFeaturedTitle.Font = new Font("Segoe UI", 15F, FontStyle.Bold);
+            lblFeaturedTitle.ForeColor = Color.FromArgb(20, 26, 40);
+            lblFeaturedTitle.Location = new Point(91, 496);
+            lblFeaturedTitle.Name = "lblFeaturedTitle";
+            lblFeaturedTitle.Size = new Size(294, 35);
+            lblFeaturedTitle.TabIndex = 1;
+            lblFeaturedTitle.Text = "Available Rooms & Suites";
             // 
             // pnlHero
             // 
-            pnlHero.BackColor = Color.FromArgb(20, 26, 40);
+            pnlHero.BackColor = Color.DarkKhaki;
             pnlHero.Controls.Add(pnlSearchBox);
             pnlHero.Controls.Add(lblHeroSub);
             pnlHero.Controls.Add(lblHeroTitle);
             pnlHero.Dock = DockStyle.Top;
             pnlHero.Location = new Point(0, 0);
+            pnlHero.Margin = new Padding(3, 4, 3, 4);
             pnlHero.Name = "pnlHero";
-            pnlHero.Size = new Size(1280, 345);
+            pnlHero.Size = new Size(1463, 460);
             pnlHero.TabIndex = 0;
-            // 
-            // lblHeroTitle
-            // 
-            lblHeroTitle.AutoSize = true;
-            lblHeroTitle.BackColor = Color.Transparent;
-            lblHeroTitle.Font = new Font("Segoe UI", 28F, FontStyle.Bold);
-            lblHeroTitle.ForeColor = Color.White;
-            lblHeroTitle.Location = new Point(80, 40);
-            lblHeroTitle.Name = "lblHeroTitle";
-            lblHeroTitle.Size = new Size(495, 50);
-            lblHeroTitle.TabIndex = 0;
-            lblHeroTitle.Text = "Your world of restful stays";
-            // 
-            // lblHeroSub
-            // 
-            lblHeroSub.AutoSize = true;
-            lblHeroSub.BackColor = Color.Transparent;
-            lblHeroSub.Font = new Font("Segoe UI", 11F, FontStyle.Regular);
-            lblHeroSub.ForeColor = Color.FromArgb(238, 236, 203);
-            lblHeroSub.Location = new Point(84, 94);
-            lblHeroSub.Name = "lblHeroSub";
-            lblHeroSub.Size = new Size(650, 20);
-            lblHeroSub.TabIndex = 1;
-            lblHeroSub.Text = "Select your check-in and check-out date and time to see rooms available for your stay.";
             // 
             // pnlSearchBox
             // 
@@ -440,9 +442,10 @@ namespace UI
             pnlSearchBox.Controls.Add(lblGuestFilter);
             pnlSearchBox.Controls.Add(nudSearchGuests);
             pnlSearchBox.Controls.Add(btnHeroSearch);
-            pnlSearchBox.Location = new Point(84, 130);
+            pnlSearchBox.Location = new Point(96, 173);
+            pnlSearchBox.Margin = new Padding(3, 4, 3, 4);
             pnlSearchBox.Name = "pnlSearchBox";
-            pnlSearchBox.Size = new Size(1060, 142);
+            pnlSearchBox.Size = new Size(1211, 189);
             pnlSearchBox.TabIndex = 2;
             // 
             // lblInDate
@@ -450,9 +453,9 @@ namespace UI
             lblInDate.AutoSize = true;
             lblInDate.Font = new Font("Segoe UI", 8.5F, FontStyle.Bold);
             lblInDate.ForeColor = Color.FromArgb(20, 26, 40);
-            lblInDate.Location = new Point(16, 12);
+            lblInDate.Location = new Point(18, 16);
             lblInDate.Name = "lblInDate";
-            lblInDate.Size = new Size(88, 13);
+            lblInDate.Size = new Size(106, 20);
             lblInDate.TabIndex = 0;
             lblInDate.Text = "Check-In Date";
             // 
@@ -460,9 +463,10 @@ namespace UI
             // 
             dtpCheckInDate.Font = new Font("Segoe UI", 9.5F);
             dtpCheckInDate.Format = DateTimePickerFormat.Short;
-            dtpCheckInDate.Location = new Point(16, 30);
+            dtpCheckInDate.Location = new Point(18, 40);
+            dtpCheckInDate.Margin = new Padding(3, 4, 3, 4);
             dtpCheckInDate.Name = "dtpCheckInDate";
-            dtpCheckInDate.Size = new Size(155, 24);
+            dtpCheckInDate.Size = new Size(177, 29);
             dtpCheckInDate.TabIndex = 1;
             // 
             // lblInTime
@@ -470,9 +474,9 @@ namespace UI
             lblInTime.AutoSize = true;
             lblInTime.Font = new Font("Segoe UI", 8.5F, FontStyle.Bold);
             lblInTime.ForeColor = Color.FromArgb(20, 26, 40);
-            lblInTime.Location = new Point(183, 12);
+            lblInTime.Location = new Point(209, 16);
             lblInTime.Name = "lblInTime";
-            lblInTime.Size = new Size(86, 13);
+            lblInTime.Size = new Size(108, 20);
             lblInTime.TabIndex = 2;
             lblInTime.Text = "Check-In Time";
             // 
@@ -481,10 +485,11 @@ namespace UI
             dtpCheckInTime.CustomFormat = "hh:mm tt";
             dtpCheckInTime.Font = new Font("Segoe UI", 9.5F);
             dtpCheckInTime.Format = DateTimePickerFormat.Custom;
-            dtpCheckInTime.Location = new Point(183, 30);
+            dtpCheckInTime.Location = new Point(209, 40);
+            dtpCheckInTime.Margin = new Padding(3, 4, 3, 4);
             dtpCheckInTime.Name = "dtpCheckInTime";
             dtpCheckInTime.ShowUpDown = true;
-            dtpCheckInTime.Size = new Size(125, 24);
+            dtpCheckInTime.Size = new Size(142, 29);
             dtpCheckInTime.TabIndex = 3;
             // 
             // lblOutDate
@@ -492,9 +497,9 @@ namespace UI
             lblOutDate.AutoSize = true;
             lblOutDate.Font = new Font("Segoe UI", 8.5F, FontStyle.Bold);
             lblOutDate.ForeColor = Color.FromArgb(20, 26, 40);
-            lblOutDate.Location = new Point(324, 12);
+            lblOutDate.Location = new Point(370, 16);
             lblOutDate.Name = "lblOutDate";
-            lblOutDate.Size = new Size(98, 13);
+            lblOutDate.Size = new Size(118, 20);
             lblOutDate.TabIndex = 4;
             lblOutDate.Text = "Check-Out Date";
             // 
@@ -502,9 +507,10 @@ namespace UI
             // 
             dtpCheckOutDate.Font = new Font("Segoe UI", 9.5F);
             dtpCheckOutDate.Format = DateTimePickerFormat.Short;
-            dtpCheckOutDate.Location = new Point(324, 30);
+            dtpCheckOutDate.Location = new Point(370, 40);
+            dtpCheckOutDate.Margin = new Padding(3, 4, 3, 4);
             dtpCheckOutDate.Name = "dtpCheckOutDate";
-            dtpCheckOutDate.Size = new Size(155, 24);
+            dtpCheckOutDate.Size = new Size(177, 29);
             dtpCheckOutDate.TabIndex = 5;
             // 
             // lblOutTime
@@ -512,9 +518,9 @@ namespace UI
             lblOutTime.AutoSize = true;
             lblOutTime.Font = new Font("Segoe UI", 8.5F, FontStyle.Bold);
             lblOutTime.ForeColor = Color.FromArgb(20, 26, 40);
-            lblOutTime.Location = new Point(491, 12);
+            lblOutTime.Location = new Point(561, 16);
             lblOutTime.Name = "lblOutTime";
-            lblOutTime.Size = new Size(96, 13);
+            lblOutTime.Size = new Size(120, 20);
             lblOutTime.TabIndex = 6;
             lblOutTime.Text = "Check-Out Time";
             // 
@@ -523,10 +529,11 @@ namespace UI
             dtpCheckOutTime.CustomFormat = "hh:mm tt";
             dtpCheckOutTime.Font = new Font("Segoe UI", 9.5F);
             dtpCheckOutTime.Format = DateTimePickerFormat.Custom;
-            dtpCheckOutTime.Location = new Point(491, 30);
+            dtpCheckOutTime.Location = new Point(561, 40);
+            dtpCheckOutTime.Margin = new Padding(3, 4, 3, 4);
             dtpCheckOutTime.Name = "dtpCheckOutTime";
             dtpCheckOutTime.ShowUpDown = true;
-            dtpCheckOutTime.Size = new Size(125, 24);
+            dtpCheckOutTime.Size = new Size(142, 29);
             dtpCheckOutTime.TabIndex = 7;
             // 
             // lblTypeFilter
@@ -534,9 +541,9 @@ namespace UI
             lblTypeFilter.AutoSize = true;
             lblTypeFilter.Font = new Font("Segoe UI", 8.5F, FontStyle.Bold);
             lblTypeFilter.ForeColor = Color.FromArgb(20, 26, 40);
-            lblTypeFilter.Location = new Point(16, 72);
+            lblTypeFilter.Location = new Point(18, 96);
             lblTypeFilter.Name = "lblTypeFilter";
-            lblTypeFilter.Size = new Size(73, 13);
+            lblTypeFilter.Size = new Size(88, 20);
             lblTypeFilter.TabIndex = 8;
             lblTypeFilter.Text = "Room Type";
             // 
@@ -547,9 +554,10 @@ namespace UI
             cmbSearchRoomType.Font = new Font("Segoe UI", 9.5F);
             cmbSearchRoomType.FormattingEnabled = true;
             cmbSearchRoomType.Items.AddRange(new object[] { "All Room Types", "Single", "Deluxe", "Suite" });
-            cmbSearchRoomType.Location = new Point(16, 90);
+            cmbSearchRoomType.Location = new Point(18, 120);
+            cmbSearchRoomType.Margin = new Padding(3, 4, 3, 4);
             cmbSearchRoomType.Name = "cmbSearchRoomType";
-            cmbSearchRoomType.Size = new Size(210, 25);
+            cmbSearchRoomType.Size = new Size(239, 29);
             cmbSearchRoomType.TabIndex = 9;
             // 
             // lblGuestFilter
@@ -557,9 +565,9 @@ namespace UI
             lblGuestFilter.AutoSize = true;
             lblGuestFilter.Font = new Font("Segoe UI", 8.5F, FontStyle.Bold);
             lblGuestFilter.ForeColor = Color.FromArgb(20, 26, 40);
-            lblGuestFilter.Location = new Point(242, 72);
+            lblGuestFilter.Location = new Point(277, 96);
             lblGuestFilter.Name = "lblGuestFilter";
-            lblGuestFilter.Size = new Size(46, 13);
+            lblGuestFilter.Size = new Size(57, 20);
             lblGuestFilter.TabIndex = 10;
             lblGuestFilter.Text = "Guests";
             // 
@@ -567,11 +575,12 @@ namespace UI
             // 
             nudSearchGuests.BorderStyle = BorderStyle.FixedSingle;
             nudSearchGuests.Font = new Font("Segoe UI", 9.5F);
-            nudSearchGuests.Location = new Point(242, 90);
+            nudSearchGuests.Location = new Point(277, 120);
+            nudSearchGuests.Margin = new Padding(3, 4, 3, 4);
             nudSearchGuests.Maximum = new decimal(new int[] { 12, 0, 0, 0 });
             nudSearchGuests.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
             nudSearchGuests.Name = "nudSearchGuests";
-            nudSearchGuests.Size = new Size(110, 24);
+            nudSearchGuests.Size = new Size(126, 29);
             nudSearchGuests.TabIndex = 11;
             nudSearchGuests.Value = new decimal(new int[] { 1, 0, 0, 0 });
             // 
@@ -584,44 +593,49 @@ namespace UI
             btnHeroSearch.FlatStyle = FlatStyle.Flat;
             btnHeroSearch.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             btnHeroSearch.ForeColor = Color.White;
-            btnHeroSearch.Location = new Point(866, 78);
+            btnHeroSearch.Location = new Point(990, 104);
+            btnHeroSearch.Margin = new Padding(3, 4, 3, 4);
             btnHeroSearch.Name = "btnHeroSearch";
-            btnHeroSearch.Size = new Size(176, 42);
+            btnHeroSearch.Size = new Size(201, 56);
             btnHeroSearch.TabIndex = 12;
             btnHeroSearch.Text = "Check Availability";
             btnHeroSearch.UseVisualStyleBackColor = false;
             btnHeroSearch.Click += btnHeroSearch_Click;
             // 
-            // lblFeaturedTitle
+            // lblHeroSub
             // 
-            lblFeaturedTitle.AutoSize = true;
-            lblFeaturedTitle.Font = new Font("Segoe UI", 15F, FontStyle.Bold);
-            lblFeaturedTitle.ForeColor = Color.FromArgb(20, 26, 40);
-            lblFeaturedTitle.Location = new Point(80, 372);
-            lblFeaturedTitle.Name = "lblFeaturedTitle";
-            lblFeaturedTitle.Size = new Size(248, 28);
-            lblFeaturedTitle.TabIndex = 1;
-            lblFeaturedTitle.Text = "Available Rooms & Suites";
+            lblHeroSub.AutoSize = true;
+            lblHeroSub.BackColor = Color.Transparent;
+            lblHeroSub.Font = new Font("Segoe UI", 11F);
+            lblHeroSub.ForeColor = Color.FromArgb(238, 236, 203);
+            lblHeroSub.Location = new Point(96, 125);
+            lblHeroSub.Name = "lblHeroSub";
+            lblHeroSub.Size = new Size(736, 25);
+            lblHeroSub.TabIndex = 1;
+            lblHeroSub.Text = "Select your check-in and check-out date and time to see rooms available for your stay.";
             // 
-            // flpFeaturedRooms
+            // lblHeroTitle
             // 
-            flpFeaturedRooms.AutoSize = true;
-            flpFeaturedRooms.Location = new Point(80, 412);
-            flpFeaturedRooms.MaximumSize = new Size(1130, 0);
-            flpFeaturedRooms.Name = "flpFeaturedRooms";
-            flpFeaturedRooms.Padding = new Padding(0, 0, 0, 32);
-            flpFeaturedRooms.Size = new Size(1120, 340);
-            flpFeaturedRooms.TabIndex = 2;
+            lblHeroTitle.AutoSize = true;
+            lblHeroTitle.BackColor = Color.Transparent;
+            lblHeroTitle.Font = new Font("Segoe UI", 28F, FontStyle.Bold);
+            lblHeroTitle.ForeColor = Color.White;
+            lblHeroTitle.Location = new Point(91, 53);
+            lblHeroTitle.Name = "lblHeroTitle";
+            lblHeroTitle.Size = new Size(605, 62);
+            lblHeroTitle.TabIndex = 0;
+            lblHeroTitle.Text = "Your world of restful stays";
             // 
             // LandingForm
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.White;
-            ClientSize = new Size(1280, 820);
+            ClientSize = new Size(1463, 1055);
             Controls.Add(pnlMainScroll);
             Controls.Add(pnlTopNav);
-            MinimumSize = new Size(1160, 740);
+            Margin = new Padding(3, 4, 3, 4);
+            MinimumSize = new Size(1323, 971);
             Name = "LandingForm";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "InnovaStay - Book Your Stay";
@@ -636,8 +650,6 @@ namespace UI
             pnlSearchBox.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)nudSearchGuests).EndInit();
             ResumeLayout(false);
-
-            ApplyLandingThemeAndControls();
         }
 
         #endregion
