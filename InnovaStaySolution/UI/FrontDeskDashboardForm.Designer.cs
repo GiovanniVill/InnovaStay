@@ -466,6 +466,7 @@ namespace UI
             Name = "FrontDeskDashboardForm";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "InnovaStay - Front Desk Dashboard";
+            WindowState = FormWindowState.Maximized;
             Load += FrontDeskDashboardForm_Load;
             panelSidebar.ResumeLayout(false);
             panelSidebar.PerformLayout();
