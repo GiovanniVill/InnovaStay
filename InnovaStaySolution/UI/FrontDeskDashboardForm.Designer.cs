@@ -62,6 +62,8 @@ namespace UI
             if (sidePanel == null) return;
 
             sidePanel.BackColor = SidebarCream;
+            sidePanel.Dock = DockStyle.Left;
+            sidePanel.Width = 210;
 
             foreach (Control c in sidePanel.Controls)
             {
@@ -79,6 +81,8 @@ namespace UI
             void ApplyNavButtonStyle(Button? btn, Color backColor, bool isLogout = false)
             {
                 if (btn == null) return;
+                btn.Enabled = true;
+                btn.Visible = true;
                 btn.UseVisualStyleBackColor = false;
                 btn.FlatStyle = FlatStyle.Flat;
                 btn.FlatAppearance.BorderSize = 0;
@@ -149,6 +153,19 @@ namespace UI
                     availableWidth,
                     Math.Max(220, pnlDashboardWorkspace.ClientSize.Height - activityTop - 20)
                 );
+
+                if (dgvActivity != null)
+                {
+                    int gridLeft = 14;
+                    int gridTop = 42;
+                    int rightPad = 14;
+                    int bottomPad = 14;
+                    dgvActivity.Location = new Point(gridLeft, gridTop);
+                    dgvActivity.Size = new Size(
+                        Math.Max(200, pnlActivityCard.ClientSize.Width - gridLeft - rightPad),
+                        Math.Max(140, pnlActivityCard.ClientSize.Height - gridTop - bottomPad)
+                    );
+                }
             }
         }
 
