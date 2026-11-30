@@ -139,7 +139,6 @@ namespace UI
                 return;
             }
 
-
             TimeSpan duration = checkOut - checkIn;
             int nights = Math.Max(1, (int)Math.Ceiling(duration.TotalHours / 24.0));
             decimal total = nights * _room.PricePerNight;
@@ -157,9 +156,10 @@ namespace UI
             DialogResult = DialogResult.OK;
             Close();
         }
+
         private void btnCancel_Click(object? sender, EventArgs e)
         {
             Close();
         }
     }
-}   
+}

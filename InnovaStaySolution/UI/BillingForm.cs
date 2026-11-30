@@ -139,103 +139,20 @@ namespace UI
             }
         }
 
-        private sealed class CashlessPaymentWindow : Form
+        private sealed partial class CashlessPaymentWindow : Form
         {
             public string ReferenceId { get; private set; } = "";
 
             public CashlessPaymentWindow(string method, string bookingSummary, string guestName, decimal amountToPay)
             {
+                InitializeComponent();
+
                 Text = $"InnovaStay - {method} Payment";
-                Size = new Size(420, 430);
-                StartPosition = FormStartPosition.CenterParent;
-                FormBorderStyle = FormBorderStyle.FixedDialog;
-                MaximizeBox = false;
-                MinimizeBox = false;
-                BackColor = Color.White;
-
-                var pnlTop = new Panel
-                {
-                    Dock = DockStyle.Top,
-                    Height = 62,
-                    BackColor = Color.FromArgb(20, 26, 40)
-                };
-                var lblHead = new Label
-                {
-                    Text = $"{method} QR Payment",
-                    Font = new Font("Segoe UI", 13F, FontStyle.Bold),
-                    ForeColor = Color.White,
-                    Location = new Point(18, 10),
-                    AutoSize = true
-                };
-                var lblSub = new Label
-                {
-                    Text = $"{guestName}  •  Booking {bookingSummary}",
-                    Font = new Font("Segoe UI", 8.75F),
-                    ForeColor = Color.FromArgb(215, 210, 175),
-                    Location = new Point(18, 36),
-                    AutoSize = true
-                };
-                pnlTop.Controls.AddRange(new Control[] { lblHead, lblSub });
-
-                var lblAmt = new Label
-                {
-                    Text = $"Amount to Pay: PHP {amountToPay:N2}",
-                    Font = new Font("Segoe UI", 10.5F, FontStyle.Bold),
-                    ForeColor = Color.FromArgb(46, 125, 50),
-                    Location = new Point(22, 74),
-                    AutoSize = true
-                };
-
-                var pbQr = new PictureBox
-                {
-                    Location = new Point(125, 104),
-                    Size = new Size(150, 150),
-                    BorderStyle = BorderStyle.FixedSingle,
-                    SizeMode = PictureBoxSizeMode.Zoom,
-                    Image = BuildQrMatrixBitmap($"INNOVASTAY|{method.ToUpperInvariant()}|RES:{bookingSummary}|AMT:{amountToPay:0.00}", 150, 150)
-                };
-
-                var lblRef = new Label
-                {
-                    Text = "Reference ID *:",
-                    Font = new Font("Segoe UI", 9.25F, FontStyle.Bold),
-                    ForeColor = Color.FromArgb(20, 26, 40),
-                    Location = new Point(22, 270),
-                    AutoSize = true
-                };
-
-                var txtRef = new TextBox
-                {
-                    Location = new Point(22, 294),
-                    Size = new Size(360, 28),
-                    Font = new Font("Segoe UI", 9.5F),
-                    PlaceholderText = $"Enter {method} Reference ID..."
-                };
-
-                var btnConfirm = new Button
-                {
-                    Text = "Confirm Payment",
-                    Location = new Point(150, 340),
-                    Size = new Size(145, 36),
-                    BackColor = Color.FromArgb(46, 125, 50),
-                    ForeColor = Color.White,
-                    Font = new Font("Segoe UI", 9.25F, FontStyle.Bold),
-                    FlatStyle = FlatStyle.Flat,
-                    Cursor = Cursors.Hand
-                };
-                btnConfirm.FlatAppearance.BorderSize = 0;
-
-                var btnCancel = new Button
-                {
-                    Text = "Cancel",
-                    Location = new Point(302, 340),
-                    Size = new Size(80, 36),
-                    BackColor = Color.White,
-                    ForeColor = Color.FromArgb(20, 26, 40),
-                    Font = new Font("Segoe UI", 9.25F),
-                    FlatStyle = FlatStyle.Flat,
-                    Cursor = Cursors.Hand
-                };
+                lblHead.Text = $"{method} QR Payment";
+                lblSub.Text = $"{guestName}  •  Booking {bookingSummary}";
+                lblAmt.Text = $"Amount to Pay: PHP {amountToPay:N2}";
+                txtRef.PlaceholderText = $"Enter {method} Reference ID...";
+                pbQr.Image = BuildQrMatrixBitmap($"INNOVASTAY|{method.ToUpperInvariant()}|RES:{bookingSummary}|AMT:{amountToPay:0.00}", 150, 150);
 
                 btnConfirm.Click += (s, e) =>
                 {
@@ -256,10 +173,42 @@ namespace UI
                     DialogResult = DialogResult.Cancel;
                     Close();
                 };
+            }
+        }
 
-                AcceptButton = btnConfirm;
-                CancelButton = btnCancel;
-                Controls.AddRange(new Control[] { pnlTop, lblAmt, pbQr, lblRef, txtRef, btnConfirm, btnCancel });
+        private sealed partial class AddExtraChargeWindow : Form
+        {
+            public string Description { get; private set; } = "";
+            public decimal Amount { get; private set; }
+
+            public AddExtraChargeWindow(string guestName)
+            {
+                InitializeComponent();
+
+                Text = $"Add Food / Laundry — {guestName}";
+
+                btnSave.Click += (s, e) =>
+                {
+                    string desc = cmbPreset.Text.Trim();
+                    if (string.IsNullOrWhiteSpace(desc) ||
+                        !decimal.TryParse(txtAmount.Text.Trim(), NumberStyles.Any, CultureInfo.InvariantCulture, out decimal amt) ||
+                        amt <= 0)
+                    {
+                        MessageBox.Show("Enter a valid description and amount greater than 0.", "Invalid Input", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        return;
+                    }
+
+                    Description = desc;
+                    Amount = amt;
+                    DialogResult = DialogResult.OK;
+                    Close();
+                };
+
+                btnCancel.Click += (s, e) =>
+                {
+                    DialogResult = DialogResult.Cancel;
+                    Close();
+                };
             }
         }
 
@@ -273,7 +222,6 @@ namespace UI
             btnSearchGuest.Click += (s, e) => FilterStays();
             txtGuestSearch.TextChanged += (s, e) => FilterStays();
             btnAddFoodLaundry.Click += BtnAddFoodLaundry_Click;
-            btnViewAddOns.Click += BtnViewAddOns_Click;
             btnPay.Click += BtnPay_Click;
             cmbPaymentMethod.SelectedIndexChanged += (s, e) => UpdateAmountReceivedState();
             txtPaymentAmount.TextChanged += (s, e) => UpdateChange();
@@ -865,152 +813,12 @@ namespace UI
                 return;
             }
 
-            using var dlg = new Form
-            {
-                Text = $"Add Food / Laundry — {stay.GuestName}",
-                Size = new Size(420, 240),
-                StartPosition = FormStartPosition.CenterParent,
-                FormBorderStyle = FormBorderStyle.FixedDialog,
-                MaximizeBox = false,
-                MinimizeBox = false,
-                BackColor = Color.White
-            };
-
-            var lblD = new Label { Text = "Item / Service:", Location = new Point(20, 26), AutoSize = true, Font = new Font("Segoe UI", 9F, FontStyle.Bold) };
-            var cmbPreset = new ComboBox
-            {
-                Location = new Point(130, 23),
-                Width = 250,
-                Font = new Font("Segoe UI", 9.5F),
-                Text = "Food / Room Service"
-            };
-            cmbPreset.Items.AddRange(new object[]
-            {
-                "Food / Room Service",
-                "Laundry Service",
-                "Extra Bed / Pillow",
-                "Mini-Bar Consumption",
-                "Late Check-Out Fee"
-            });
-
-            var lblA = new Label { Text = "Amount (PHP):", Location = new Point(20, 68), AutoSize = true, Font = new Font("Segoe UI", 9F, FontStyle.Bold) };
-            var txtA = new TextBox { Location = new Point(130, 65), Width = 150, Text = "250.00", Font = new Font("Segoe UI", 9.5F) };
-
-            var btnSave = new Button
-            {
-                Text = "Add to Balance",
-                Location = new Point(130, 118),
-                Size = new Size(145, 36),
-                BackColor = Color.FromArgb(20, 26, 40),
-                ForeColor = Color.White,
-                Font = new Font("Segoe UI", 9F, FontStyle.Bold),
-                FlatStyle = FlatStyle.Flat,
-                Cursor = Cursors.Hand
-            };
-            btnSave.FlatAppearance.BorderSize = 0;
-
-            var btnCancel = new Button
-            {
-                Text = "Cancel",
-                Location = new Point(285, 118),
-                Size = new Size(95, 36),
-                BackColor = Color.White,
-                ForeColor = Color.FromArgb(20, 26, 40),
-                Font = new Font("Segoe UI", 9F),
-                FlatStyle = FlatStyle.Flat,
-                Cursor = Cursors.Hand
-            };
-
-            btnSave.Click += (s, ev) =>
-            {
-                string desc = cmbPreset.Text.Trim();
-                if (string.IsNullOrWhiteSpace(desc) ||
-                    !decimal.TryParse(txtA.Text.Trim(), NumberStyles.Any, CultureInfo.InvariantCulture, out decimal amt) ||
-                    amt <= 0)
-                {
-                    MessageBox.Show("Enter a valid description and amount greater than 0.", "Invalid Input", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                    return;
-                }
-
-                if (!InsertExtraCharge(stay.PrimaryReservationId, desc, amt))
-                    return;
-
-                dlg.DialogResult = DialogResult.OK;
-                dlg.Close();
-            };
-
-            btnCancel.Click += (s, ev) =>
-            {
-                dlg.DialogResult = DialogResult.Cancel;
-                dlg.Close();
-            };
-
-            dlg.AcceptButton = btnSave;
-            dlg.CancelButton = btnCancel;
-            dlg.Controls.AddRange(new Control[] { lblD, cmbPreset, lblA, txtA, btnSave, btnCancel });
-
-            if (dlg.ShowDialog(this) == DialogResult.OK)
+            using var dlg = new AddExtraChargeWindow(stay.GuestName);
+            if (dlg.ShowDialog(this) == DialogResult.OK &&
+                InsertExtraCharge(stay.PrimaryReservationId, dlg.Description, dlg.Amount))
             {
                 RefreshSelectedFolio();
             }
-        }
-
-        private void BtnViewAddOns_Click(object? sender, EventArgs e)
-        {
-            var stay = GetCurrentStay();
-            if (stay == null) return;
-
-            var addOns = LoadAddOns(stay.Rooms.Select(r => r.ReservationId));
-            using var dlg = new Form
-            {
-                Text = $"Add-ons — {stay.GuestName}",
-                Size = new Size(540, 320),
-                StartPosition = FormStartPosition.CenterParent,
-                FormBorderStyle = FormBorderStyle.FixedDialog,
-                MaximizeBox = false,
-                MinimizeBox = false,
-                BackColor = Color.White
-            };
-
-            var dgv = new DataGridView
-            {
-                Location = new Point(16, 16),
-                Size = new Size(492, 210),
-                ReadOnly = true,
-                AllowUserToAddRows = false,
-                RowHeadersVisible = false,
-                AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill,
-                BackgroundColor = Color.White
-            };
-            dgv.DataSource = addOns.Select(a => new
-            {
-                a.Description,
-                AmountPhp = $"PHP {a.Amount:N2}",
-                Date = a.DateCharged.ToString("MMM dd, yyyy h:mm tt")
-            }).ToList();
-
-            var lblSum = new Label
-            {
-                Text = $"Total Add-ons: PHP {addOns.Sum(a => a.Amount):N2} ({addOns.Count} item(s))",
-                Location = new Point(16, 238),
-                AutoSize = true,
-                Font = new Font("Segoe UI", 9.5F, FontStyle.Bold)
-            };
-
-            var btnOk = new Button
-            {
-                Text = "Close",
-                Location = new Point(418, 232),
-                Size = new Size(90, 32),
-                BackColor = Color.FromArgb(20, 26, 40),
-                ForeColor = Color.White,
-                FlatStyle = FlatStyle.Flat
-            };
-            btnOk.FlatAppearance.BorderSize = 0;
-            btnOk.Click += (s, ev) => dlg.Close();
-
-            dlg.Controls.AddRange(new Control[] { dgv, lblSum, btnOk });
-            dlg.ShowDialog(this);
         }
 
         private void BtnPay_Click(object? sender, EventArgs e)

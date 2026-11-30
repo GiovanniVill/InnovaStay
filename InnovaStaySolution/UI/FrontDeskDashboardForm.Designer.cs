@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Drawing;
+using System.Drawing.Drawing2D;
 using System.Linq;
 using System.Windows.Forms;
 
@@ -11,14 +12,17 @@ namespace UI
         private System.ComponentModel.IContainer components = null;
 
         // InnovaStay Theme Colors
-        private readonly Color DeepNavy = Color.FromArgb(20, 26, 40);
-        private readonly Color OliveGold = Color.FromArgb(184, 172, 102);
-        private readonly Color OliveDark = Color.FromArgb(145, 134, 75);
-        private readonly Color BorderColor = Color.FromArgb(228, 231, 236);
-        private readonly Color TextDark = Color.FromArgb(28, 34, 46);
-        private readonly Color TextMuted = Color.FromArgb(115, 122, 134);
-        private readonly Color StatusGreen = Color.FromArgb(46, 125, 50);
-        private readonly Color DangerRed = Color.FromArgb(220, 53, 69);
+        private static readonly Color DeepNavy = Color.FromArgb(20, 26, 40);
+        private static readonly Color OliveGold = Color.FromArgb(184, 172, 102);
+        private static readonly Color OliveDark = Color.FromArgb(145, 134, 75);
+        private static readonly Color NavCheckInGreen = Color.FromArgb(34, 110, 68);
+        private static readonly Color NavLogoutRed = Color.FromArgb(180, 55, 45);
+        private static readonly Color NavSubtleText = Color.FromArgb(195, 200, 212);
+        private static readonly Color BorderColor = Color.FromArgb(228, 231, 236);
+        private static readonly Color TextDark = Color.FromArgb(28, 34, 46);
+        private static readonly Color TextMuted = Color.FromArgb(115, 122, 134);
+        private static readonly Color StatusGreen = Color.FromArgb(46, 125, 50);
+        private static readonly Color DangerRed = Color.FromArgb(220, 53, 69);
 
         protected override void Dispose(bool disposing)
         {
@@ -31,6 +35,9 @@ namespace UI
 
         private void ApplyFrontDeskThemeAndControls()
         {
+            DoubleBuffered = true;
+            WindowState = FormWindowState.Maximized;
+
             foreach (var btn in GetAllDescendantControls(this).OfType<Button>())
             {
                 if (string.Equals(btn.Name, "btnCheckIn", StringComparison.OrdinalIgnoreCase) ||
@@ -40,6 +47,125 @@ namespace UI
                     btn.Enabled = false;
                 }
             }
+
+            StyleSidePanel();
+            Resize += (s, e) => StyleSidePanel();
+            dgvActivity.CellFormatting += DgvActivity_CellFormatting;
+            pnlRingCanvas.Paint += PnlRingCanvas_Paint;
+        }
+
+        private void StyleSidePanel()
+        {
+            Control? sidePanel = panelSidebar
+                              ?? this.Controls.Find("pnlSidebar", true).FirstOrDefault()
+                              ?? this.Controls.Find("pnlSideMenu", true).FirstOrDefault()
+                              ?? this.Controls.Find("panel1", true).FirstOrDefault();
+
+            if (sidePanel == null) return;
+
+            sidePanel.BackColor = DeepNavy;
+
+            foreach (Control c in sidePanel.Controls)
+            {
+                if (c is Label lbl)
+                {
+                    lbl.ForeColor = lbl.Text.Contains("INNOVASTAY", StringComparison.OrdinalIgnoreCase)
+                        ? Color.White
+                        : NavSubtleText;
+                }
+            }
+
+            int btnWidth = Math.Max(140, sidePanel.ClientSize.Width - 28);
+            int y = 115;
+
+            void ApplyNavButtonStyle(Button? btn, Color backColor, bool isLogout = false)
+            {
+                if (btn == null) return;
+                btn.UseVisualStyleBackColor = false;
+                btn.FlatStyle = FlatStyle.Flat;
+                btn.FlatAppearance.BorderSize = 0;
+                btn.BackColor = backColor;
+                btn.ForeColor = Color.White;
+                btn.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+                btn.Size = new Size(btnWidth, 42);
+                btn.Cursor = Cursors.Hand;
+
+                if (isLogout)
+                {
+                    btn.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+                    btn.Location = new Point(14, Math.Max(y + 40, sidePanel.ClientSize.Height - 62));
+                }
+                else
+                {
+                    btn.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+                    btn.Location = new Point(14, y);
+                    y += 52;
+                }
+            }
+
+            ApplyNavButtonStyle(btnDashboard, OliveGold);
+            ApplyNavButtonStyle(btnBilling, OliveGold);
+            ApplyNavButtonStyle(btnCheckInOut, NavCheckInGreen);
+            ApplyNavButtonStyle(btnLogout, NavLogoutRed, isLogout: true);
+        }
+
+        private void DgvActivity_CellFormatting(object? sender, DataGridViewCellFormattingEventArgs e)
+        {
+            if (dgvActivity.Columns[e.ColumnIndex].Name == "colStatus" && e.Value != null)
+            {
+                string val = e.Value.ToString()!;
+
+                if (val.Equals("Checked-In", StringComparison.OrdinalIgnoreCase) || val.Equals("CheckedIn", StringComparison.OrdinalIgnoreCase))
+                    e.CellStyle.ForeColor = StatusGreen;
+                else if (val.Equals("Pending", StringComparison.OrdinalIgnoreCase) || val.Equals("Confirmed", StringComparison.OrdinalIgnoreCase))
+                    e.CellStyle.ForeColor = OliveDark;
+                else if (val.Equals("Checked-Out", StringComparison.OrdinalIgnoreCase) || val.Equals("CheckedOut", StringComparison.OrdinalIgnoreCase))
+                    e.CellStyle.ForeColor = TextMuted;
+                else if (val.Equals("Maintenance", StringComparison.OrdinalIgnoreCase) || val.Equals("Cancelled", StringComparison.OrdinalIgnoreCase))
+                    e.CellStyle.ForeColor = DangerRed;
+
+                e.CellStyle.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            }
+        }
+
+        private void PnlRingCanvas_Paint(object? sender, PaintEventArgs e)
+        {
+            Graphics g = e.Graphics;
+            g.SmoothingMode = SmoothingMode.AntiAlias;
+
+            int size = 76;
+            Rectangle rect = new Rectangle(6, 6, size, size);
+
+            using var bgPen = new Pen(BorderColor, 8);
+            using var activePen = new Pen(OliveGold, 8)
+            {
+                StartCap = LineCap.Round,
+                EndCap = LineCap.Round
+            };
+
+            g.DrawArc(bgPen, rect, 0, 360);
+            g.DrawArc(activePen, rect, -90, (int)(360 * (_occupancyPercent / 100.0)));
+
+            using var font = new Font("Segoe UI", 12F, FontStyle.Bold);
+            using var navyBrush = new SolidBrush(DeepNavy);
+            string text = $"{_occupancyPercent}%";
+            SizeF tSize = g.MeasureString(text, font);
+            g.DrawString(text, font, navyBrush, rect.X + (size / 2) - (tSize.Width / 2), rect.Y + (size / 2) - (tSize.Height / 2));
+
+            int legX = 100;
+            DrawLegendItem(g, $"Occupied: {_checkedInCount}", DeepNavy, legX, 10);
+            DrawLegendItem(g, $"Checked Out: {_checkedOutToday}", OliveDark, legX, 34);
+            DrawLegendItem(g, $"Available: {_availableCount}", StatusGreen, legX, 58);
+        }
+
+        private static void DrawLegendItem(Graphics g, string text, Color color, int x, int y)
+        {
+            using var b = new SolidBrush(color);
+            g.FillRectangle(b, x, y + 3, 8, 8);
+
+            using var textBrush = new SolidBrush(TextDark);
+            using var font = new Font("Segoe UI", 8.5F);
+            g.DrawString(text, font, textBrush, x + 14, y);
         }
 
         private static IEnumerable<Control> GetAllDescendantControls(Control parent)
@@ -349,6 +475,8 @@ namespace UI
             pnlActivityCard.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)dgvActivity).EndInit();
             ResumeLayout(false);
+
+            ApplyFrontDeskThemeAndControls();
         }
 
         #endregion

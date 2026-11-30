@@ -24,32 +24,23 @@ namespace UI
 
         private void AdminDashboardForm_Load(object sender, EventArgs e)
         {
-            this.WindowState = FormWindowState.Maximized;
-
-            _hostPanel = this.Controls.Find("pnlContentHost", true).FirstOrDefault() as Panel
-                      ?? this.Controls.Find("pnlDashboardHome", true).FirstOrDefault() as Panel
-                      ?? this.Controls.Find("panelContainer", true).FirstOrDefault() as Panel
-                      ?? this.Controls.Find("pnlDynamicContentHost", true).FirstOrDefault() as Panel
+            _hostPanel = pnlContentHost
+                      ?? this.Controls.Find("pnlContentHost", true).FirstOrDefault() as Panel
                       ?? this.Controls.OfType<Panel>().FirstOrDefault(p => p.Dock == DockStyle.Fill);
 
-            if (_hostPanel != null && _hostPanel.Controls.Count > 0)
-            {
-                _dashboardMainContent = _hostPanel.Controls[0];
-            }
+            _dashboardMainContent = pnlMainDashboard
+                                 ?? (_hostPanel != null && _hostPanel.Controls.Count > 0 ? _hostPanel.Controls[0] : null);
 
             ShowDashboardView();
         }
 
         public void ShowDashboardView()
         {
-            if (_hostPanel != null)
+            if (_hostPanel != null && _dashboardMainContent != null && !_hostPanel.Controls.Contains(_dashboardMainContent))
             {
-                if (_dashboardMainContent != null && !_hostPanel.Controls.Contains(_dashboardMainContent))
-                {
-                    _hostPanel.Controls.Clear();
-                    _hostPanel.Controls.Add(_dashboardMainContent);
-                    _dashboardMainContent.BringToFront();
-                }
+                _hostPanel.Controls.Clear();
+                _hostPanel.Controls.Add(_dashboardMainContent);
+                _dashboardMainContent.BringToFront();
             }
 
             LoadDashboardMetrics();
@@ -72,92 +63,24 @@ namespace UI
                 int totalUsers = users.Count;
                 int activeUsers = users.Count(u => !u.IsLocked);
 
-                var allControls = GetAllControls(this).ToList();
-                var allLabels = allControls.OfType<Label>().ToList();
+                lblCardRoomsVal.Text = $"{totalRooms} Rooms";
+                lblCardRoomsSub.Text = $"{availableRooms} Available";
 
-                UpdateCardMetrics(allLabels, "Total Rooms", $"{totalRooms} Rooms", $"{availableRooms} Available");
-                UpdateCardMetrics(allLabels, "Total Users", $"{totalUsers} Registered", $"{activeUsers} Active Accounts");
+                lblCardUsersVal.Text = $"{totalUsers} Registered";
+                lblCardUsersSub.Text = $"{activeUsers} Active Accounts";
 
-                UpdateRoomBreakdown(allLabels, singleCount, deluxeCount, suiteCount);
+                lblSingleName.Text = "Single Rooms";
+                lblSingleCount.Text = $"{singleCount} rooms";
+
+                lblDoubleName.Text = "Deluxe Rooms";
+                lblDoubleCount.Text = $"{deluxeCount} rooms";
+
+                lblSuiteName.Text = "Suites";
+                lblSuiteCount.Text = $"{suiteCount} rooms";
             }
             catch (Exception ex)
             {
                 System.Diagnostics.Debug.WriteLine($"[AdminDashboardForm] Error: {ex.Message}");
-            }
-        }
-
-        private void UpdateCardMetrics(List<Label> allLabels, string headerKeyword, string mainValue, string subValue)
-        {
-            var headerLbl = allLabels.FirstOrDefault(l => l.Text.IndexOf(headerKeyword, StringComparison.OrdinalIgnoreCase) >= 0);
-            if (headerLbl?.Parent != null)
-            {
-                var cardLabels = headerLbl.Parent.Controls.OfType<Label>()
-                    .Where(l => l != headerLbl)
-                    .OrderBy(l => l.Top)
-                    .ToList();
-
-                if (cardLabels.Count >= 2)
-                {
-                    cardLabels[0].Text = mainValue;
-                    cardLabels[1].Text = subValue;
-                }
-                else if (cardLabels.Count == 1)
-                {
-                    cardLabels[0].Text = mainValue;
-                }
-            }
-        }
-
-        private void UpdateRoomBreakdown(List<Label> allLabels, int singleCount, int deluxeCount, int suiteCount)
-        {
-            var breakdownHeader = allLabels.FirstOrDefault(l => l.Text.IndexOf("Room Quick Breakdown", StringComparison.OrdinalIgnoreCase) >= 0);
-            Control? container = breakdownHeader?.Parent;
-
-            var labelsToInspect = container != null
-                ? container.Controls.OfType<Label>().ToList()
-                : allLabels;
-
-            foreach (var titleLbl in labelsToInspect)
-            {
-                string text = titleLbl.Text.Trim();
-
-                if (text.IndexOf("Single", StringComparison.OrdinalIgnoreCase) >= 0 && !text.Contains("rooms"))
-                {
-                    FindAndSetCountLabel(labelsToInspect, titleLbl, $"{singleCount} rooms");
-                }
-                else if ((text.IndexOf("Deluxe", StringComparison.OrdinalIgnoreCase) >= 0 || text.IndexOf("Double", StringComparison.OrdinalIgnoreCase) >= 0) && !text.Contains("rooms"))
-                {
-                    titleLbl.Text = "Deluxe Rooms";
-                    FindAndSetCountLabel(labelsToInspect, titleLbl, $"{deluxeCount} rooms");
-                }
-                else if (text.IndexOf("Suite", StringComparison.OrdinalIgnoreCase) >= 0 && !text.Contains("rooms"))
-                {
-                    FindAndSetCountLabel(labelsToInspect, titleLbl, $"{suiteCount} rooms");
-                }
-            }
-        }
-
-        private void FindAndSetCountLabel(List<Label> labels, Label titleLbl, string countText)
-        {
-            var countLbl = labels.FirstOrDefault(l => l != titleLbl
-                && Math.Abs(l.Top - titleLbl.Top) <= 12
-                && l.Left > titleLbl.Left);
-
-            if (countLbl != null)
-            {
-                countLbl.Text = countText;
-            }
-        }
-
-        private IEnumerable<Control> GetAllControls(Control root)
-        {
-            foreach (Control c in root.Controls)
-            {
-                yield return c;
-                foreach (Control child in GetAllControls(c))
-                {
-                    yield return child;
-                }
             }
         }
 
@@ -176,8 +99,6 @@ namespace UI
             _hostPanel.Controls.Add(form);
             form.Show();
         }
-
-        // --- Sidebar Navigation Handlers ---
 
         private void btnDashboard_Click(object sender, EventArgs e)
         {

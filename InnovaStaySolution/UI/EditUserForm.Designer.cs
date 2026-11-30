@@ -1,8 +1,17 @@
-﻿namespace UI
+﻿using System;
+using System.Drawing;
+using System.Windows.Forms;
+
+namespace UI
 {
     partial class EditUserForm
     {
         private System.ComponentModel.IContainer components = null;
+
+        private static readonly Color OliveGold = Color.FromArgb(184, 172, 102);
+        private static readonly Color OliveHover = Color.FromArgb(160, 150, 85);
+        private static readonly Color NeutralGray = Color.FromArgb(160, 165, 170);
+        private static readonly Color NeutralHover = Color.FromArgb(135, 140, 145);
 
         protected override void Dispose(bool disposing)
         {
@@ -11,6 +20,26 @@
                 components.Dispose();
             }
             base.Dispose(disposing);
+        }
+
+        private void BtnSave_MouseEnter(object? sender, EventArgs e)
+        {
+            btnSave.BackColor = OliveHover;
+        }
+
+        private void BtnSave_MouseLeave(object? sender, EventArgs e)
+        {
+            btnSave.BackColor = OliveGold;
+        }
+
+        private void BtnCancel_MouseEnter(object? sender, EventArgs e)
+        {
+            btnCancel.BackColor = NeutralHover;
+        }
+
+        private void BtnCancel_MouseLeave(object? sender, EventArgs e)
+        {
+            btnCancel.BackColor = NeutralGray;
         }
 
         #region Windows Form Designer generated code
@@ -142,7 +171,7 @@
             // 
             // btnSave
             // 
-            btnSave.BackColor = Color.FromArgb(184, 172, 102);
+            btnSave.BackColor = OliveGold;
             btnSave.Cursor = Cursors.Hand;
             btnSave.FlatAppearance.BorderSize = 0;
             btnSave.FlatStyle = FlatStyle.Flat;
@@ -154,11 +183,13 @@
             btnSave.TabIndex = 9;
             btnSave.Text = "Save Changes";
             btnSave.UseVisualStyleBackColor = false;
+            btnSave.MouseEnter += BtnSave_MouseEnter;
+            btnSave.MouseLeave += BtnSave_MouseLeave;
             btnSave.Click += btnSave_Click;
             // 
             // btnCancel
             // 
-            btnCancel.BackColor = Color.FromArgb(160, 165, 170);
+            btnCancel.BackColor = NeutralGray;
             btnCancel.Cursor = Cursors.Hand;
             btnCancel.FlatAppearance.BorderSize = 0;
             btnCancel.FlatStyle = FlatStyle.Flat;
@@ -170,6 +201,8 @@
             btnCancel.TabIndex = 10;
             btnCancel.Text = "Cancel";
             btnCancel.UseVisualStyleBackColor = false;
+            btnCancel.MouseEnter += BtnCancel_MouseEnter;
+            btnCancel.MouseLeave += BtnCancel_MouseLeave;
             btnCancel.Click += btnCancel_Click;
             // 
             // EditUserForm

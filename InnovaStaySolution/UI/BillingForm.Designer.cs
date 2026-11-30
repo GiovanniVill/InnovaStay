@@ -674,59 +674,59 @@ namespace UI
 
         #endregion
 
-        private System.Windows.Forms.Panel pnlTopBar;
-        private System.Windows.Forms.Label lblTitle;
-        private System.Windows.Forms.Label lblSubtitle;
+        private Panel pnlTopBar;
+        private Label lblTitle;
+        private Label lblSubtitle;
 
-        private System.Windows.Forms.Panel pnlLeftCol;
-        private System.Windows.Forms.Label lblSearchSection;
-        private System.Windows.Forms.TextBox txtGuestSearch;
-        private System.Windows.Forms.Button btnSearchGuest;
-        private System.Windows.Forms.ComboBox cmbActiveStays;
-        private System.Windows.Forms.Panel pnlStayMeta;
-        private System.Windows.Forms.Label lblResIdValue;
-        private System.Windows.Forms.Label lblStatusValue;
-        private System.Windows.Forms.Label lblGuestValue;
-        private System.Windows.Forms.Label lblRoomValue;
-        private System.Windows.Forms.Label lblStayValue;
-        private System.Windows.Forms.Label lblCheckInValue;
-        private System.Windows.Forms.Label lblCheckOutValue;
+        private Panel pnlLeftCol;
+        private Label lblSearchSection;
+        private TextBox txtGuestSearch;
+        private Button btnSearchGuest;
+        private ComboBox cmbActiveStays;
+        private Panel pnlStayMeta;
+        private Label lblResIdValue;
+        private Label lblStatusValue;
+        private Label lblGuestValue;
+        private Label lblRoomValue;
+        private Label lblStayValue;
+        private Label lblCheckInValue;
+        private Label lblCheckOutValue;
 
-        private System.Windows.Forms.Label lblPaySection;
-        private System.Windows.Forms.Label lblPMethod;
-        private System.Windows.Forms.ComboBox cmbPaymentMethod;
-        private System.Windows.Forms.Label lblAmountDueCaption;
-        private System.Windows.Forms.Label lblAmountDueValue;
-        private System.Windows.Forms.Label lblAmountReceivedCaption;
-        private System.Windows.Forms.TextBox txtPaymentAmount;
-        private System.Windows.Forms.Label lblChangeCaption;
-        private System.Windows.Forms.Label lblChangeValue;
-        private System.Windows.Forms.Button btnPay;
+        private Label lblPaySection;
+        private Label lblPMethod;
+        private ComboBox cmbPaymentMethod;
+        private Label lblAmountDueCaption;
+        private Label lblAmountDueValue;
+        private Label lblAmountReceivedCaption;
+        private TextBox txtPaymentAmount;
+        private Label lblChangeCaption;
+        private Label lblChangeValue;
+        private Button btnPay;
 
-        private System.Windows.Forms.Panel pnlRightCol;
-        private System.Windows.Forms.Label lblFolioSection;
-        private System.Windows.Forms.Button btnAddFoodLaundry;
-        private System.Windows.Forms.Label lblColDesc;
-        private System.Windows.Forms.Label lblColRate;
-        private System.Windows.Forms.Label lblColQty;
-        private System.Windows.Forms.Label lblColAmount;
-        private System.Windows.Forms.Panel pnlHeaderLine;
-        private System.Windows.Forms.Label lblRoomChargesDesc;
-        private System.Windows.Forms.Label lblRoomRateVal;
-        private System.Windows.Forms.Label lblRoomQtyVal;
-        private System.Windows.Forms.Label lblRoomAmountVal;
-        private System.Windows.Forms.Label lblOtherChargesDesc;
-        private System.Windows.Forms.Label lblOtherChargesHint;
-        private System.Windows.Forms.Label lblOtherRateVal;
-        private System.Windows.Forms.Label lblOtherQtyVal;
-        private System.Windows.Forms.Label lblOtherAmountVal;
-        private System.Windows.Forms.Label lblFeeCreditDesc;
-        private System.Windows.Forms.Label lblFeeCreditHint;
-        private System.Windows.Forms.Label lblFeeCreditAmountVal;
-        private System.Windows.Forms.Panel pnlTotalLine;
-        private System.Windows.Forms.Label lblBalanceDueCaption;
-        private System.Windows.Forms.Label lblBalanceDue;
-        private System.Windows.Forms.Label lblFeeNoteLine;
+        private Panel pnlRightCol;
+        private Label lblFolioSection;
+        private Button btnAddFoodLaundry;
+        private Label lblColDesc;
+        private Label lblColRate;
+        private Label lblColQty;
+        private Label lblColAmount;
+        private Panel pnlHeaderLine;
+        private Label lblRoomChargesDesc;
+        private Label lblRoomRateVal;
+        private Label lblRoomQtyVal;
+        private Label lblRoomAmountVal;
+        private Label lblOtherChargesDesc;
+        private Label lblOtherChargesHint;
+        private Label lblOtherRateVal;
+        private Label lblOtherQtyVal;
+        private Label lblOtherAmountVal;
+        private Label lblFeeCreditDesc;
+        private Label lblFeeCreditHint;
+        private Label lblFeeCreditAmountVal;
+        private Panel pnlTotalLine;
+        private Label lblBalanceDueCaption;
+        private Label lblBalanceDue;
+        private Label lblFeeNoteLine;
 
         private sealed partial class PrintableReceiptWindow : Form
         {
@@ -760,7 +760,6 @@ namespace UI
                 pnlReceiptHeader.SuspendLayout();
                 SuspendLayout();
 
-                // pnlReceiptHeader
                 pnlReceiptHeader.BackColor = Color.FromArgb(20, 26, 40);
                 pnlReceiptHeader.Controls.Add(lblReceiptTitle);
                 pnlReceiptHeader.Controls.Add(lblReceiptSubtitle);
@@ -769,7 +768,6 @@ namespace UI
                 pnlReceiptHeader.Name = "pnlReceiptHeader";
                 pnlReceiptHeader.Size = new Size(460, 62);
 
-                // lblReceiptTitle
                 lblReceiptTitle.AutoSize = true;
                 lblReceiptTitle.Font = new Font("Segoe UI", 13F, FontStyle.Bold);
                 lblReceiptTitle.ForeColor = Color.White;
@@ -777,7 +775,6 @@ namespace UI
                 lblReceiptTitle.Name = "lblReceiptTitle";
                 lblReceiptTitle.Text = "INNOVASTAY — OFFICIAL RECEIPT";
 
-                // lblReceiptSubtitle
                 lblReceiptSubtitle.AutoSize = true;
                 lblReceiptSubtitle.Font = new Font("Segoe UI", 8.75F);
                 lblReceiptSubtitle.ForeColor = Color.FromArgb(215, 210, 175);
@@ -785,7 +782,6 @@ namespace UI
                 lblReceiptSubtitle.Name = "lblReceiptSubtitle";
                 lblReceiptSubtitle.Text = "Billing & Settlement Receipt";
 
-                // txtReceiptBody
                 txtReceiptBody.BackColor = Color.FromArgb(250, 250, 246);
                 txtReceiptBody.BorderStyle = BorderStyle.FixedSingle;
                 txtReceiptBody.Font = new Font("Consolas", 9.5F);
@@ -797,7 +793,6 @@ namespace UI
                 txtReceiptBody.ScrollBars = ScrollBars.Vertical;
                 txtReceiptBody.Size = new Size(422, 308);
 
-                // btnPrintReceipt
                 btnPrintReceipt.BackColor = Color.FromArgb(46, 125, 50);
                 btnPrintReceipt.Cursor = Cursors.Hand;
                 btnPrintReceipt.FlatAppearance.BorderSize = 0;
@@ -810,7 +805,6 @@ namespace UI
                 btnPrintReceipt.Text = "Print Receipt";
                 btnPrintReceipt.UseVisualStyleBackColor = false;
 
-                // btnCloseReceipt
                 btnCloseReceipt.BackColor = Color.FromArgb(238, 236, 203);
                 btnCloseReceipt.Cursor = Cursors.Hand;
                 btnCloseReceipt.FlatAppearance.BorderSize = 0;
@@ -823,7 +817,6 @@ namespace UI
                 btnCloseReceipt.Text = "Close";
                 btnCloseReceipt.UseVisualStyleBackColor = false;
 
-                // PrintableReceiptWindow
                 AcceptButton = btnPrintReceipt;
                 AutoScaleDimensions = new SizeF(7F, 15F);
                 AutoScaleMode = AutoScaleMode.Font;
@@ -845,6 +838,256 @@ namespace UI
                 pnlReceiptHeader.ResumeLayout(false);
                 pnlReceiptHeader.PerformLayout();
                 ResumeLayout(false);
+            }
+        }
+
+        private sealed partial class CashlessPaymentWindow : Form
+        {
+            private System.ComponentModel.IContainer components = null;
+
+            private Panel pnlTop;
+            private Label lblHead;
+            private Label lblSub;
+            private Label lblAmt;
+            private PictureBox pbQr;
+            private Label lblRef;
+            private TextBox txtRef;
+            private Button btnConfirm;
+            private Button btnCancel;
+
+            protected override void Dispose(bool disposing)
+            {
+                if (disposing && (components != null))
+                {
+                    components.Dispose();
+                }
+                base.Dispose(disposing);
+            }
+
+            private void InitializeComponent()
+            {
+                pnlTop = new Panel();
+                lblHead = new Label();
+                lblSub = new Label();
+                lblAmt = new Label();
+                pbQr = new PictureBox();
+                lblRef = new Label();
+                txtRef = new TextBox();
+                btnConfirm = new Button();
+                btnCancel = new Button();
+
+                pnlTop.SuspendLayout();
+                ((System.ComponentModel.ISupportInitialize)pbQr).BeginInit();
+                SuspendLayout();
+
+                pnlTop.BackColor = Color.FromArgb(20, 26, 40);
+                pnlTop.Controls.Add(lblHead);
+                pnlTop.Controls.Add(lblSub);
+                pnlTop.Dock = DockStyle.Top;
+                pnlTop.Location = new Point(0, 0);
+                pnlTop.Name = "pnlTop";
+                pnlTop.Size = new Size(420, 62);
+
+                lblHead.AutoSize = true;
+                lblHead.Font = new Font("Segoe UI", 13F, FontStyle.Bold);
+                lblHead.ForeColor = Color.White;
+                lblHead.Location = new Point(18, 10);
+                lblHead.Name = "lblHead";
+                lblHead.Text = "QR Payment";
+
+                lblSub.AutoSize = true;
+                lblSub.Font = new Font("Segoe UI", 8.75F);
+                lblSub.ForeColor = Color.FromArgb(215, 210, 175);
+                lblSub.Location = new Point(18, 36);
+                lblSub.Name = "lblSub";
+                lblSub.Text = "Guest • Booking";
+
+                lblAmt.AutoSize = true;
+                lblAmt.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
+                lblAmt.ForeColor = Color.FromArgb(46, 125, 50);
+                lblAmt.Location = new Point(22, 74);
+                lblAmt.Name = "lblAmt";
+                lblAmt.Text = "Amount to Pay: PHP 0.00";
+
+                pbQr.BorderStyle = BorderStyle.FixedSingle;
+                pbQr.Location = new Point(125, 104);
+                pbQr.Name = "pbQr";
+                pbQr.Size = new Size(150, 150);
+                pbQr.SizeMode = PictureBoxSizeMode.Zoom;
+
+                lblRef.AutoSize = true;
+                lblRef.Font = new Font("Segoe UI", 9.25F, FontStyle.Bold);
+                lblRef.ForeColor = Color.FromArgb(20, 26, 40);
+                lblRef.Location = new Point(22, 270);
+                lblRef.Name = "lblRef";
+                lblRef.Text = "Reference ID *:";
+
+                txtRef.Font = new Font("Segoe UI", 9.5F);
+                txtRef.Location = new Point(22, 294);
+                txtRef.Name = "txtRef";
+                txtRef.Size = new Size(360, 28);
+
+                btnConfirm.BackColor = Color.FromArgb(46, 125, 50);
+                btnConfirm.Cursor = Cursors.Hand;
+                btnConfirm.FlatAppearance.BorderSize = 0;
+                btnConfirm.FlatStyle = FlatStyle.Flat;
+                btnConfirm.Font = new Font("Segoe UI", 9.25F, FontStyle.Bold);
+                btnConfirm.ForeColor = Color.White;
+                btnConfirm.Location = new Point(150, 340);
+                btnConfirm.Name = "btnConfirm";
+                btnConfirm.Size = new Size(145, 36);
+                btnConfirm.Text = "Confirm Payment";
+                btnConfirm.UseVisualStyleBackColor = false;
+
+                btnCancel.BackColor = Color.White;
+                btnCancel.Cursor = Cursors.Hand;
+                btnCancel.FlatAppearance.BorderSize = 0;
+                btnCancel.FlatStyle = FlatStyle.Flat;
+                btnCancel.Font = new Font("Segoe UI", 9.25F, FontStyle.Bold);
+                btnCancel.ForeColor = Color.FromArgb(20, 26, 40);
+                btnCancel.Location = new Point(302, 340);
+                btnCancel.Name = "btnCancel";
+                btnCancel.Size = new Size(80, 36);
+                btnCancel.Text = "Cancel";
+                btnCancel.UseVisualStyleBackColor = false;
+
+                AcceptButton = btnConfirm;
+                AutoScaleDimensions = new SizeF(7F, 15F);
+                AutoScaleMode = AutoScaleMode.Font;
+                BackColor = Color.White;
+                CancelButton = btnCancel;
+                ClientSize = new Size(404, 391);
+                Controls.Add(pnlTop);
+                Controls.Add(lblAmt);
+                Controls.Add(pbQr);
+                Controls.Add(lblRef);
+                Controls.Add(txtRef);
+                Controls.Add(btnConfirm);
+                Controls.Add(btnCancel);
+                Font = new Font("Segoe UI", 9F);
+                FormBorderStyle = FormBorderStyle.FixedDialog;
+                MaximizeBox = false;
+                MinimizeBox = false;
+                Name = "CashlessPaymentWindow";
+                StartPosition = FormStartPosition.CenterParent;
+                Text = "InnovaStay - QR Payment";
+
+                pnlTop.ResumeLayout(false);
+                pnlTop.PerformLayout();
+                ((System.ComponentModel.ISupportInitialize)pbQr).EndInit();
+                ResumeLayout(false);
+                PerformLayout();
+            }
+        }
+
+        private sealed partial class AddExtraChargeWindow : Form
+        {
+            private System.ComponentModel.IContainer components = null;
+
+            private Label lblItem;
+            private ComboBox cmbPreset;
+            private Label lblAmount;
+            private TextBox txtAmount;
+            private Button btnSave;
+            private Button btnCancel;
+
+            protected override void Dispose(bool disposing)
+            {
+                if (disposing && (components != null))
+                {
+                    components.Dispose();
+                }
+                base.Dispose(disposing);
+            }
+
+            private void InitializeComponent()
+            {
+                lblItem = new Label();
+                cmbPreset = new ComboBox();
+                lblAmount = new Label();
+                txtAmount = new TextBox();
+                btnSave = new Button();
+                btnCancel = new Button();
+
+                SuspendLayout();
+
+                lblItem.AutoSize = true;
+                lblItem.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+                lblItem.Location = new Point(20, 26);
+                lblItem.Name = "lblItem";
+                lblItem.Text = "Item / Service:";
+
+                cmbPreset.Font = new Font("Segoe UI", 9.5F);
+                cmbPreset.Items.AddRange(new object[]
+                {
+                    "Food / Room Service",
+                    "Laundry Service",
+                    "Extra Bed / Pillow",
+                    "Mini-Bar Consumption"
+                });
+                cmbPreset.Location = new Point(130, 23);
+                cmbPreset.Name = "cmbPreset";
+                cmbPreset.Size = new Size(250, 24);
+                cmbPreset.Text = "Food / Room Service";
+
+                lblAmount.AutoSize = true;
+                lblAmount.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+                lblAmount.Location = new Point(20, 68);
+                lblAmount.Name = "lblAmount";
+                lblAmount.Text = "Amount (PHP):";
+
+                txtAmount.Font = new Font("Segoe UI", 9.5F);
+                txtAmount.Location = new Point(130, 65);
+                txtAmount.Name = "txtAmount";
+                txtAmount.Size = new Size(150, 24);
+                txtAmount.Text = "250.00";
+
+                btnSave.BackColor = Color.FromArgb(20, 26, 40);
+                btnSave.Cursor = Cursors.Hand;
+                btnSave.FlatAppearance.BorderSize = 0;
+                btnSave.FlatStyle = FlatStyle.Flat;
+                btnSave.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+                btnSave.ForeColor = Color.White;
+                btnSave.Location = new Point(130, 118);
+                btnSave.Name = "btnSave";
+                btnSave.Size = new Size(145, 36);
+                btnSave.Text = "Add to Balance";
+                btnSave.UseVisualStyleBackColor = false;
+
+                btnCancel.BackColor = Color.White;
+                btnCancel.Cursor = Cursors.Hand;
+                btnCancel.FlatAppearance.BorderSize = 0;
+                btnCancel.FlatStyle = FlatStyle.Flat;
+                btnCancel.Font = new Font("Segoe UI", 9F);
+                btnCancel.ForeColor = Color.FromArgb(20, 26, 40);
+                btnCancel.Location = new Point(285, 118);
+                btnCancel.Name = "btnCancel";
+                btnCancel.Size = new Size(95, 36);
+                btnCancel.Text = "Cancel";
+                btnCancel.UseVisualStyleBackColor = false;
+
+                AcceptButton = btnSave;
+                AutoScaleDimensions = new SizeF(7F, 15F);
+                AutoScaleMode = AutoScaleMode.Font;
+                BackColor = Color.White;
+                CancelButton = btnCancel;
+                ClientSize = new Size(404, 201);
+                Controls.Add(lblItem);
+                Controls.Add(cmbPreset);
+                Controls.Add(lblAmount);
+                Controls.Add(txtAmount);
+                Controls.Add(btnSave);
+                Controls.Add(btnCancel);
+                Font = new Font("Segoe UI", 9F);
+                FormBorderStyle = FormBorderStyle.FixedDialog;
+                MaximizeBox = false;
+                MinimizeBox = false;
+                Name = "AddExtraChargeWindow";
+                StartPosition = FormStartPosition.CenterParent;
+                Text = "Add Food / Laundry";
+
+                ResumeLayout(false);
+                PerformLayout();
             }
         }
     }

@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
 using BusinessLogic.Controller;
@@ -14,23 +13,6 @@ namespace UI
         private int _selectedUserId = 0;
         private List<UserModel> _allUsers = new List<UserModel>();
 
-        // InnovaStay Theme Colors
-        private readonly Color OliveGold = Color.FromArgb(184, 172, 102);
-        private readonly Color OliveHover = Color.FromArgb(160, 150, 85);
-        private readonly Color SidebarCream = Color.FromArgb(238, 236, 203);
-        private readonly Color TableHeaderNavy = Color.FromArgb(20, 26, 40);
-        private readonly Color SelectionTan = Color.FromArgb(226, 222, 190);
-        private readonly Color DangerRed = Color.FromArgb(220, 53, 69);
-        private readonly Color DangerHover = Color.FromArgb(200, 35, 51);
-        private readonly Color HeaderGray = Color.FromArgb(195, 198, 202);
-
-        // Header and Search Controls
-        private Panel? _headerPanel;
-        private Label? _lblHeaderTitle;
-        private Label? _lblSearch;
-        private TextBox? _txtSearch;
-        private Button? _btnClearSearch;
-
         public UserManagementForm()
         {
             InitializeComponent();
@@ -39,202 +21,9 @@ namespace UI
 
         private void UserManagementForm_Load(object sender, EventArgs e)
         {
-            InitializeDropdowns();
-            ApplyInnovaStayStyling();
-            BuildTopHeaderAndSearchBar();
+            ApplyUserManagementDesign();
             HookGridEvents();
             RefreshGridAndInputs();
-        }
-
-        private void InitializeDropdowns()
-        {
-            if (cmbRole != null && cmbRole.Items.Count == 0)
-            {
-                cmbRole.Items.AddRange(new object[] { "Admin", "FrontDesk" });
-            }
-        }
-
-        private void ApplyInnovaStayStyling()
-        {
-            this.BackColor = SidebarCream;
-            this.Font = new Font("Segoe UI", 9.5F, FontStyle.Regular);
-
-            // 1. Flush Left Panel Setup & Hide Full Name + Status Controls
-            if (this.Controls.Find("panel1", true).FirstOrDefault() is Panel leftPanel)
-            {
-                leftPanel.BorderStyle = BorderStyle.None;
-                leftPanel.Dock = DockStyle.Left;
-                leftPanel.BackColor = SidebarCream;
-
-                foreach (Control c in leftPanel.Controls)
-                {
-                    string nameLower = c.Name.ToLower();
-                    string textLower = c.Text.ToLower();
-
-                    if (nameLower.Contains("status") || textLower == "status")
-                    {
-                        c.Visible = false;
-                    }
-                }
-            }
-
-            // 2. Input Fields
-            TextBoxBase[] textboxes = { txtFullName, txtUsername, txtPassword };
-            foreach (var tb in textboxes.Where(t => t != null))
-            {
-                tb.Font = new Font("Segoe UI", 10F);
-                tb.BorderStyle = BorderStyle.FixedSingle;
-            }
-
-            if (txtPassword != null)
-            {
-                txtPassword.UseSystemPasswordChar = true;
-            }
-
-            // Role Dropdown
-            if (cmbRole != null)
-            {
-                cmbRole.Font = new Font("Segoe UI", 10F);
-                cmbRole.FlatStyle = FlatStyle.Flat;
-            }
-
-            // Primary Olive Buttons
-            Button[] primaryBtns = { btnAddUser, btnUpdateUser, btnClearUser };
-            foreach (var btn in primaryBtns.Where(b => b != null))
-            {
-                btn.FlatStyle = FlatStyle.Flat;
-                btn.FlatAppearance.BorderSize = 0;
-                btn.BackColor = OliveGold;
-                btn.ForeColor = Color.White;
-                btn.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-                btn.Cursor = Cursors.Hand;
-                btn.MouseEnter += (s, e) => btn.BackColor = OliveHover;
-                btn.MouseLeave += (s, e) => btn.BackColor = OliveGold;
-            }
-
-            // Danger Delete Button
-            if (btnDeleteUser != null)
-            {
-                btnDeleteUser.FlatStyle = FlatStyle.Flat;
-                btnDeleteUser.FlatAppearance.BorderSize = 0;
-                btnDeleteUser.BackColor = DangerRed;
-                btnDeleteUser.ForeColor = Color.White;
-                btnDeleteUser.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-                btnDeleteUser.Cursor = Cursors.Hand;
-                btnDeleteUser.MouseEnter += (s, e) => btnDeleteUser.BackColor = DangerHover;
-                btnDeleteUser.MouseLeave += (s, e) => btnDeleteUser.BackColor = DangerRed;
-            }
-
-            // 3. DataGridView Flush Right Setup
-            if (dgvUsers != null)
-            {
-                dgvUsers.Dock = DockStyle.Fill;
-                dgvUsers.BackgroundColor = Color.White;
-                dgvUsers.BorderStyle = BorderStyle.None;
-                dgvUsers.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
-                dgvUsers.GridColor = Color.FromArgb(230, 233, 236);
-                dgvUsers.RowHeadersVisible = false;
-                dgvUsers.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-                dgvUsers.MultiSelect = false;
-                dgvUsers.AllowUserToResizeRows = false;
-                dgvUsers.RowTemplate.Height = 36;
-                dgvUsers.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-
-                dgvUsers.EnableHeadersVisualStyles = false;
-                dgvUsers.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
-                dgvUsers.ColumnHeadersHeight = 38;
-                dgvUsers.ColumnHeadersDefaultCellStyle.BackColor = TableHeaderNavy;
-                dgvUsers.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
-                dgvUsers.ColumnHeadersDefaultCellStyle.SelectionBackColor = TableHeaderNavy;
-                dgvUsers.ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.White;
-                dgvUsers.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-
-                dgvUsers.DefaultCellStyle.Font = new Font("Segoe UI", 9.5F);
-                dgvUsers.DefaultCellStyle.ForeColor = Color.FromArgb(40, 40, 40);
-                dgvUsers.DefaultCellStyle.SelectionBackColor = SelectionTan;
-                dgvUsers.DefaultCellStyle.SelectionForeColor = TableHeaderNavy;
-                dgvUsers.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(250, 250, 246);
-                dgvUsers.AlternatingRowsDefaultCellStyle.SelectionBackColor = SelectionTan;
-                dgvUsers.AlternatingRowsDefaultCellStyle.SelectionForeColor = TableHeaderNavy;
-            }
-        }
-
-        private void BuildTopHeaderAndSearchBar()
-        {
-            if (dgvUsers == null) return;
-
-            _headerPanel = new Panel
-            {
-                Name = "pnlUserHeader",
-                Dock = DockStyle.Top,
-                Height = 44,
-                BackColor = HeaderGray
-            };
-
-            _lblHeaderTitle = new Label
-            {
-                Text = "User Accounts List",
-                Font = new Font("Segoe UI", 11.5F, FontStyle.Bold),
-                ForeColor = TableHeaderNavy,
-                AutoSize = true,
-                Location = new Point(14, 11)
-            };
-
-            _lblSearch = new Label
-            {
-                Text = "Search:",
-                Font = new Font("Segoe UI", 9F, FontStyle.Bold),
-                ForeColor = TableHeaderNavy,
-                AutoSize = true,
-                Anchor = AnchorStyles.Top | AnchorStyles.Right
-            };
-
-            _txtSearch = new TextBox
-            {
-                Name = "txtSearchUsersDynamic",
-                PlaceholderText = "Username or role...",
-                Font = new Font("Segoe UI", 9.5F, FontStyle.Regular),
-                Size = new Size(230, 26),
-                BorderStyle = BorderStyle.FixedSingle,
-                Anchor = AnchorStyles.Top | AnchorStyles.Right
-            };
-
-            _btnClearSearch = new Button
-            {
-                Name = "btnClearSearchUsersDynamic",
-                Text = "Clear",
-                Size = new Size(65, 26),
-                FlatStyle = FlatStyle.Flat,
-                BackColor = OliveGold,
-                ForeColor = Color.White,
-                Font = new Font("Segoe UI", 9F, FontStyle.Bold),
-                Cursor = Cursors.Hand,
-                Anchor = AnchorStyles.Top | AnchorStyles.Right
-            };
-            _btnClearSearch.FlatAppearance.BorderSize = 0;
-            _btnClearSearch.MouseEnter += (s, e) => _btnClearSearch.BackColor = OliveHover;
-            _btnClearSearch.MouseLeave += (s, e) => _btnClearSearch.BackColor = OliveGold;
-
-            int headerW = _headerPanel.Width > 0 ? _headerPanel.Width : 800;
-            _btnClearSearch.Location = new Point(headerW - 80, 9);
-            _txtSearch.Location = new Point(_btnClearSearch.Left - 238, 9);
-            _lblSearch.Location = new Point(_txtSearch.Left - 58, 13);
-
-            _txtSearch.TextChanged += (s, e) => ApplySearchFilter();
-            _btnClearSearch.Click += (s, e) =>
-            {
-                if (_txtSearch != null) _txtSearch.Text = string.Empty;
-                ApplySearchFilter();
-            };
-
-            _headerPanel.Controls.Add(_lblHeaderTitle);
-            _headerPanel.Controls.Add(_lblSearch);
-            _headerPanel.Controls.Add(_txtSearch);
-            _headerPanel.Controls.Add(_btnClearSearch);
-
-            this.Controls.Add(_headerPanel);
-            _headerPanel.BringToFront();
-            dgvUsers.BringToFront();
         }
 
         private void ApplySearchFilter()
@@ -260,30 +49,7 @@ namespace UI
                 dgvUsers.DataSource = filtered;
             }
 
-            FormatColumns();
-        }
-
-        private void FormatColumns()
-        {
-            if (dgvUsers == null || dgvUsers.Columns.Count == 0) return;
-
-            if (dgvUsers.Columns.Contains("UserID"))
-                dgvUsers.Columns["UserID"].Visible = false;
-
-            if (dgvUsers.Columns.Contains("FullName"))
-            {
-                dgvUsers.Columns["FullName"].Visible = true;
-                dgvUsers.Columns["FullName"].HeaderText = "Full Name";
-            }
-
-            if (dgvUsers.Columns.Contains("IsLocked"))
-                dgvUsers.Columns["IsLocked"].Visible = false;
-
-            if (dgvUsers.Columns.Contains("PasswordHash"))
-                dgvUsers.Columns["PasswordHash"].Visible = false;
-
-            if (dgvUsers.Columns.Contains("CreatedAt"))
-                dgvUsers.Columns["CreatedAt"].DefaultCellStyle.Format = "MM/dd/yyyy hh:mm tt";
+            FormatGridColumnsDesign();
         }
 
         private void HookGridEvents()
@@ -323,8 +89,6 @@ namespace UI
             ResetForm();
         }
 
-        // --- Visual Designer Wired Events ---
-
         public void dgvUsers_CellClick(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex < 0 || dgvUsers == null) return;
@@ -361,7 +125,6 @@ namespace UI
                 return;
             }
 
-            // Defaults fullName to username and status to "Active"
             var (success, errorMsg) = _userController.AddUser(username, password, fullName, role, "Active");
 
             if (success)

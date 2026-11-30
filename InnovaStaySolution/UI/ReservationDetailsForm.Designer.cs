@@ -312,49 +312,45 @@ namespace UI
             btnLoadReturningGuest.Text = "Find by ID Number";
             btnLoadReturningGuest.UseVisualStyleBackColor = false;
 
-            int y = 94;
-            int gap = 60;
-
             // Row 1: Full Name (Last *, First *, M.I. optional)
             lblFullNameCaption.AutoSize = true;
             lblFullNameCaption.Font = new Font("Segoe UI", 8.75F, FontStyle.Bold);
             lblFullNameCaption.ForeColor = NavyDark;
-            lblFullNameCaption.Location = new Point(22, y);
+            lblFullNameCaption.Location = new Point(22, 94);
             lblFullNameCaption.Name = "lblFullNameCaption";
             lblFullNameCaption.Text = "Full name (Last *, First *, M.I. optional)";
 
             txtLastName.Font = new Font("Segoe UI", 9.5F);
-            txtLastName.Location = new Point(22, y + 20);
+            txtLastName.Location = new Point(22, 114);
             txtLastName.Name = "txtLastName";
             txtLastName.PlaceholderText = "Last name *";
             txtLastName.Size = new Size(192, 28);
 
             txtFirstName.Font = new Font("Segoe UI", 9.5F);
-            txtFirstName.Location = new Point(222, y + 20);
+            txtFirstName.Location = new Point(222, 114);
             txtFirstName.Name = "txtFirstName";
             txtFirstName.PlaceholderText = "First name *";
             txtFirstName.Size = new Size(192, 28);
 
             txtMiddleInitial.CharacterCasing = CharacterCasing.Upper;
             txtMiddleInitial.Font = new Font("Segoe UI", 9.5F);
-            txtMiddleInitial.Location = new Point(422, y + 20);
+            txtMiddleInitial.Location = new Point(422, 114);
             txtMiddleInitial.MaxLength = 1;
             txtMiddleInitial.Name = "txtMiddleInitial";
             txtMiddleInitial.PlaceholderText = "M.I.";
             txtMiddleInitial.Size = new Size(68, 28);
             txtMiddleInitial.TextAlign = HorizontalAlignment.Center;
-            y += gap;
 
             // Row 2: Contact Number * & Email Address *
             lblContactCaption.AutoSize = true;
             lblContactCaption.Font = new Font("Segoe UI", 8.75F, FontStyle.Bold);
             lblContactCaption.ForeColor = NavyDark;
-            lblContactCaption.Location = new Point(22, y);
+            lblContactCaption.Location = new Point(22, 154);
             lblContactCaption.Name = "lblContactCaption";
             lblContactCaption.Text = "Contact number *";
 
             txtContactNumber.Font = new Font("Segoe UI", 9.5F);
-            txtContactNumber.Location = new Point(22, y + 20);
+            txtContactNumber.Location = new Point(22, 174);
             txtContactNumber.Name = "txtContactNumber";
             txtContactNumber.PlaceholderText = "e.g. 09171234567";
             txtContactNumber.Size = new Size(210, 28);
@@ -362,56 +358,54 @@ namespace UI
             lblEmailCaption.AutoSize = true;
             lblEmailCaption.Font = new Font("Segoe UI", 8.75F, FontStyle.Bold);
             lblEmailCaption.ForeColor = NavyDark;
-            lblEmailCaption.Location = new Point(242, y);
+            lblEmailCaption.Location = new Point(242, 154);
             lblEmailCaption.Name = "lblEmailCaption";
             lblEmailCaption.Text = "Email address *";
 
             txtEmailAddress.Font = new Font("Segoe UI", 9.5F);
-            txtEmailAddress.Location = new Point(242, y + 20);
+            txtEmailAddress.Location = new Point(242, 174);
             txtEmailAddress.Name = "txtEmailAddress";
             txtEmailAddress.PlaceholderText = "name@example.com";
             txtEmailAddress.Size = new Size(248, 28);
             txtEmailAddress.TextChanged += TxtEmailAddress_TextChanged;
-            y += gap;
 
             // Row 3: Address (Barangay *, Municipality *, Province *)
             lblAddressCaption.AutoSize = true;
             lblAddressCaption.Font = new Font("Segoe UI", 8.75F, FontStyle.Bold);
             lblAddressCaption.ForeColor = NavyDark;
-            lblAddressCaption.Location = new Point(22, y);
+            lblAddressCaption.Location = new Point(22, 214);
             lblAddressCaption.Name = "lblAddressCaption";
             lblAddressCaption.Text = "Address (Barangay *, Municipality *, Province *)";
 
             txtBarangay.Font = new Font("Segoe UI", 9.5F);
-            txtBarangay.Location = new Point(22, y + 20);
+            txtBarangay.Location = new Point(22, 234);
             txtBarangay.Name = "txtBarangay";
             txtBarangay.PlaceholderText = "Barangay *";
             txtBarangay.Size = new Size(150, 28);
 
             txtMunicipality.Font = new Font("Segoe UI", 9.5F);
-            txtMunicipality.Location = new Point(180, y + 20);
+            txtMunicipality.Location = new Point(180, 234);
             txtMunicipality.Name = "txtMunicipality";
             txtMunicipality.PlaceholderText = "Municipality *";
             txtMunicipality.Size = new Size(150, 28);
 
             txtProvince.Font = new Font("Segoe UI", 9.5F);
-            txtProvince.Location = new Point(338, y + 20);
+            txtProvince.Location = new Point(338, 234);
             txtProvince.Name = "txtProvince";
             txtProvince.PlaceholderText = "Province *";
             txtProvince.Size = new Size(152, 28);
-            y += gap;
 
             // Row 4: Date of Birth * & Age *
             lblDobCaption.AutoSize = true;
             lblDobCaption.Font = new Font("Segoe UI", 8.75F, FontStyle.Bold);
             lblDobCaption.ForeColor = NavyDark;
-            lblDobCaption.Location = new Point(22, y);
+            lblDobCaption.Location = new Point(22, 274);
             lblDobCaption.Name = "lblDobCaption";
             lblDobCaption.Text = "Date of birth *";
 
             dtpDateOfBirth.Font = new Font("Segoe UI", 9.5F);
             dtpDateOfBirth.Format = DateTimePickerFormat.Short;
-            dtpDateOfBirth.Location = new Point(22, y + 20);
+            dtpDateOfBirth.Location = new Point(22, 294);
             dtpDateOfBirth.Name = "dtpDateOfBirth";
             dtpDateOfBirth.Size = new Size(210, 28);
             dtpDateOfBirth.ValueChanged += DtpDateOfBirth_ValueChanged;
@@ -419,23 +413,22 @@ namespace UI
             lblAgeCaption.AutoSize = true;
             lblAgeCaption.Font = new Font("Segoe UI", 8.75F, FontStyle.Bold);
             lblAgeCaption.ForeColor = NavyDark;
-            lblAgeCaption.Location = new Point(242, y);
+            lblAgeCaption.Location = new Point(242, 274);
             lblAgeCaption.Name = "lblAgeCaption";
             lblAgeCaption.Text = "Age *";
 
             txtAge.BackColor = Color.FromArgb(245, 246, 248);
             txtAge.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-            txtAge.Location = new Point(242, y + 20);
+            txtAge.Location = new Point(242, 294);
             txtAge.Name = "txtAge";
             txtAge.ReadOnly = true;
             txtAge.Size = new Size(90, 28);
-            y += gap;
 
             // Row 5: ID Type * & ID Number *
             lblIdTypeCaption.AutoSize = true;
             lblIdTypeCaption.Font = new Font("Segoe UI", 8.75F, FontStyle.Bold);
             lblIdTypeCaption.ForeColor = NavyDark;
-            lblIdTypeCaption.Location = new Point(22, y);
+            lblIdTypeCaption.Location = new Point(22, 334);
             lblIdTypeCaption.Name = "lblIdTypeCaption";
             lblIdTypeCaption.Text = "ID type *";
 
@@ -450,7 +443,7 @@ namespace UI
                 "Postal ID",
                 "Voter's ID"
             });
-            cmbIdType.Location = new Point(22, y + 20);
+            cmbIdType.Location = new Point(22, 354);
             cmbIdType.Name = "cmbIdType";
             cmbIdType.SelectedIndex = 0;
             cmbIdType.Size = new Size(210, 28);
@@ -458,12 +451,12 @@ namespace UI
             lblIdNumberCaption.AutoSize = true;
             lblIdNumberCaption.Font = new Font("Segoe UI", 8.75F, FontStyle.Bold);
             lblIdNumberCaption.ForeColor = NavyDark;
-            lblIdNumberCaption.Location = new Point(242, y);
+            lblIdNumberCaption.Location = new Point(242, 334);
             lblIdNumberCaption.Name = "lblIdNumberCaption";
             lblIdNumberCaption.Text = "ID number *";
 
             txtIdNumber.Font = new Font("Segoe UI", 9.5F);
-            txtIdNumber.Location = new Point(242, y + 20);
+            txtIdNumber.Location = new Point(242, 354);
             txtIdNumber.Name = "txtIdNumber";
             txtIdNumber.PlaceholderText = "Government ID number";
             txtIdNumber.Size = new Size(248, 28);

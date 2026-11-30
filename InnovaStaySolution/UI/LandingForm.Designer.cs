@@ -1,8 +1,35 @@
-﻿namespace UI
+﻿using System;
+using System.Drawing;
+using System.Drawing.Drawing2D;
+using System.IO;
+using System.Windows.Forms;
+
+namespace UI
 {
     partial class LandingForm
     {
         private System.ComponentModel.IContainer components = null;
+
+        private Image? _heroBannerBg;
+
+        private NumericUpDown? _nudAdults;
+        private NumericUpDown? _nudChildren;
+        private NumericUpDown? _nudRoomsWanted;
+        private Label? _lblAdults;
+        private Label? _lblChildren;
+        private Label? _lblRoomsWanted;
+
+        private Panel? _pnlRoomCart;
+        private Label? _lblCartSummary;
+        private Button? _btnClearCart;
+        private Button? _btnCheckoutCart;
+
+        private static readonly Color NavyDark = Color.FromArgb(20, 26, 40);
+        private static readonly Color OliveGold = Color.FromArgb(184, 172, 102);
+        private static readonly Color InCartTeal = Color.FromArgb(0, 128, 105);
+        private static readonly Color ReservedBadgeRed = Color.FromArgb(180, 55, 45);
+        private static readonly Color ReservedButtonGray = Color.FromArgb(145, 148, 154);
+        private static readonly Color BorderLight = Color.FromArgb(222, 226, 232);
 
         protected override void Dispose(bool disposing)
         {
@@ -11,6 +38,254 @@
                 components.Dispose();
             }
             base.Dispose(disposing);
+        }
+
+        private void ApplyLandingThemeAndControls()
+        {
+            WindowState = FormWindowState.Maximized;
+
+            if (_nudAdults == null)
+            {
+                try
+                {
+                    nudSearchGuests.Visible = false;
+                    nudSearchGuests.Enabled = false;
+                }
+                catch
+                {
+                    // Ignore if designer control name differs
+                }
+
+                foreach (Control ctrl in pnlSearchBox.Controls)
+                {
+                    if (ctrl is Label lbl &&
+                        string.Equals(lbl.Text?.Trim(), "Guests", StringComparison.OrdinalIgnoreCase))
+                    {
+                        lbl.Visible = false;
+                    }
+                }
+
+                int rowTopLabel = cmbSearchRoomType.Top - 18;
+                int rowTopInput = cmbSearchRoomType.Top;
+                int inputHeight = cmbSearchRoomType.Height;
+                int baseLeft = cmbSearchRoomType.Right + 18;
+                int boxWidth = 88;
+                int gap = 14;
+
+                Label MakeLabel(string text, int x) => new Label
+                {
+                    Text = text,
+                    Font = new Font("Segoe UI", 8.5F, FontStyle.Bold),
+                    ForeColor = NavyDark,
+                    Location = new Point(x, rowTopLabel),
+                    AutoSize = true
+                };
+
+                NumericUpDown MakeCounter(string name, int x, int min, int max, int initial) => new NumericUpDown
+                {
+                    Name = name,
+                    Minimum = min,
+                    Maximum = max,
+                    Value = initial,
+                    Font = new Font("Segoe UI", 9F),
+                    Size = new Size(boxWidth, inputHeight),
+                    Location = new Point(x, rowTopInput)
+                };
+
+                int xAdults = baseLeft;
+                int xChildren = xAdults + boxWidth + gap;
+                int xRooms = xChildren + boxWidth + gap;
+
+                _lblAdults = MakeLabel("Adults", xAdults);
+                _nudAdults = MakeCounter("nudAdults", xAdults, 1, 20, 1);
+
+                _lblChildren = MakeLabel("Children", xChildren);
+                _nudChildren = MakeCounter("nudChildren", xChildren, 0, 20, 0);
+
+                _lblRoomsWanted = MakeLabel("Rooms wanted", xRooms);
+                _nudRoomsWanted = MakeCounter("nudRoomsWanted", xRooms, 1, 10, 1);
+                _nudRoomsWanted.ValueChanged += (s, e) => HandleRoomsWantedChanged();
+
+                pnlSearchBox.Controls.AddRange(new Control[]
+                {
+                    _lblAdults, _nudAdults,
+                    _lblChildren, _nudChildren,
+                    _lblRoomsWanted, _nudRoomsWanted
+                });
+            }
+
+            if (_pnlRoomCart == null)
+            {
+                Control parent = flpFeaturedRooms.Parent ?? pnlMainScroll;
+
+                _pnlRoomCart = new Panel
+                {
+                    Name = "pnlRoomCart",
+                    Size = new Size(1094, 52),
+                    BackColor = NavyDark,
+                    Visible = false
+                };
+
+                _lblCartSummary = new Label
+                {
+                    Text = "Room Cart: 0 / 1 rooms selected",
+                    Font = new Font("Segoe UI", 9.5F, FontStyle.Bold),
+                    ForeColor = Color.White,
+                    Location = new Point(16, 16),
+                    AutoSize = true
+                };
+
+                _btnClearCart = new Button
+                {
+                    Text = "Clear Cart",
+                    Size = new Size(92, 32),
+                    BackColor = Color.FromArgb(62, 70, 88),
+                    ForeColor = Color.White,
+                    FlatStyle = FlatStyle.Flat,
+                    Font = new Font("Segoe UI", 8.75F, FontStyle.Bold),
+                    Cursor = Cursors.Hand
+                };
+                _btnClearCart.FlatAppearance.BorderSize = 0;
+                _btnClearCart.Click += (s, e) => ClearRoomCart();
+
+                _btnCheckoutCart = new Button
+                {
+                    Text = "Reserve Selected Rooms",
+                    Size = new Size(188, 32),
+                    BackColor = OliveGold,
+                    ForeColor = Color.White,
+                    FlatStyle = FlatStyle.Flat,
+                    Font = new Font("Segoe UI", 9F, FontStyle.Bold),
+                    Cursor = Cursors.Hand
+                };
+                _btnCheckoutCart.FlatAppearance.BorderSize = 0;
+                _btnCheckoutCart.Click += (s, e) => OpenCartReservationModal();
+
+                _pnlRoomCart.Controls.AddRange(new Control[] { _lblCartSummary, _btnClearCart, _btnCheckoutCart });
+                parent.Controls.Add(_pnlRoomCart);
+                _pnlRoomCart.BringToFront();
+            }
+
+            LoadHeroBannerImage();
+            pnlHero.Paint += PnlHero_Paint;
+            Resize += (s, e) => CenterLandingSections();
+            pnlMainScroll.Resize += (s, e) => CenterLandingSections();
+        }
+
+        private void LoadHeroBannerImage()
+        {
+            if (_heroBannerBg != null) return;
+
+            string folder = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "RoomImages");
+            string[] candidates = { "suite.png", "suite.jpg", "deluxe.png", "deluxe.jpg" };
+
+            foreach (string file in candidates)
+            {
+                string fullPath = Path.Combine(folder, file);
+                if (File.Exists(fullPath))
+                {
+                    byte[] bytes = File.ReadAllBytes(fullPath);
+                    using var ms = new MemoryStream(bytes);
+                    _heroBannerBg = Image.FromStream(ms);
+                    break;
+                }
+            }
+        }
+
+        private void PnlHero_Paint(object? sender, PaintEventArgs e)
+        {
+            if (_heroBannerBg == null) return;
+
+            Graphics g = e.Graphics;
+            g.InterpolationMode = InterpolationMode.HighQualityBicubic;
+
+            float srcRatio = (float)_heroBannerBg.Width / _heroBannerBg.Height;
+            float destRatio = (float)pnlHero.Width / pnlHero.Height;
+
+            Rectangle srcRect = srcRatio > destRatio
+                ? new Rectangle((_heroBannerBg.Width - (int)(_heroBannerBg.Height * destRatio)) / 2, 0, (int)(_heroBannerBg.Height * destRatio), _heroBannerBg.Height)
+                : new Rectangle(0, (_heroBannerBg.Height - (int)(_heroBannerBg.Width / destRatio)) / 2, _heroBannerBg.Width, (int)(_heroBannerBg.Width / destRatio));
+
+            g.DrawImage(_heroBannerBg, pnlHero.ClientRectangle, srcRect, GraphicsUnit.Pixel);
+
+            using var overlay = new LinearGradientBrush(
+                pnlHero.ClientRectangle,
+                Color.FromArgb(215, 20, 26, 40),
+                Color.FromArgb(115, 20, 26, 40),
+                LinearGradientMode.Horizontal);
+            g.FillRectangle(overlay, pnlHero.ClientRectangle);
+        }
+
+        private void CenterLandingSections()
+        {
+            int viewportWidth = Math.Max(1000, pnlMainScroll.ClientSize.Width);
+            int contentWidth = 1102;
+            int leftMargin = Math.Max(24, (viewportWidth - contentWidth) / 2);
+
+            lblHeroTitle.Left = leftMargin;
+            lblHeroSub.Left = leftMargin + 4;
+            pnlSearchBox.Left = leftMargin + 4;
+            pnlSearchBox.Width = contentWidth - 8;
+            btnHeroSearch.Left = pnlSearchBox.Width - btnHeroSearch.Width - 18;
+
+            lblFeaturedTitle.Left = leftMargin;
+
+            int cardsTop = lblFeaturedTitle.Bottom + 12;
+            if (_pnlRoomCart != null && _pnlRoomCart.Visible)
+            {
+                _pnlRoomCart.Left = leftMargin;
+                _pnlRoomCart.Top = lblFeaturedTitle.Bottom + 10;
+                _pnlRoomCart.Width = contentWidth - 8;
+
+                if (_btnCheckoutCart != null && _btnClearCart != null)
+                {
+                    _btnCheckoutCart.Left = _pnlRoomCart.Width - _btnCheckoutCart.Width - 14;
+                    _btnClearCart.Left = _btnCheckoutCart.Left - _btnClearCart.Width - 10;
+                }
+
+                cardsTop = _pnlRoomCart.Bottom + 14;
+            }
+
+            flpFeaturedRooms.Left = leftMargin;
+            flpFeaturedRooms.Top = cardsTop;
+            flpFeaturedRooms.MaximumSize = new Size(contentWidth + 20, 0);
+        }
+
+        private static Image? LoadCardPhoto(string roomType, int width, int height)
+        {
+            string baseName = roomType.Trim().ToLower() switch
+            {
+                "deluxe" => "deluxe",
+                "suite" => "suite",
+                _ => "single"
+            };
+
+            string folder = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "RoomImages");
+            foreach (string ext in new[] { ".png", ".jpg", ".jpeg" })
+            {
+                string fullPath = Path.Combine(folder, baseName + ext);
+                if (File.Exists(fullPath))
+                {
+                    byte[] bytes = File.ReadAllBytes(fullPath);
+                    using var ms = new MemoryStream(bytes);
+                    using var raw = Image.FromStream(ms);
+
+                    var bmp = new Bitmap(width, height);
+                    using (var g = Graphics.FromImage(bmp))
+                    {
+                        float srcRatio = (float)raw.Width / raw.Height;
+                        float destRatio = (float)width / height;
+                        Rectangle srcRect = srcRatio > destRatio
+                            ? new Rectangle((raw.Width - (int)(raw.Height * destRatio)) / 2, 0, (int)(raw.Height * destRatio), raw.Height)
+                            : new Rectangle(0, (raw.Height - (int)(raw.Width / destRatio)) / 2, raw.Width, (int)(raw.Width / destRatio));
+
+                        g.InterpolationMode = InterpolationMode.HighQualityBicubic;
+                        g.DrawImage(raw, new Rectangle(0, 0, width, height), srcRect, GraphicsUnit.Pixel);
+                    }
+                    return bmp;
+                }
+            }
+            return null;
         }
 
         #region Windows Form Designer generated code
@@ -361,6 +636,8 @@
             pnlSearchBox.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)nudSearchGuests).EndInit();
             ResumeLayout(false);
+
+            ApplyLandingThemeAndControls();
         }
 
         #endregion

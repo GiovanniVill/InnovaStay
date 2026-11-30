@@ -1,8 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Drawing;
-using System.Drawing.Drawing2D;
-using System.IO;
 using System.Linq;
 using System.Windows.Forms;
 using BusinessLogic.Controller;
@@ -16,26 +14,7 @@ namespace UI
         private readonly ReservationController _reservationController;
         private List<RoomModel> _allRooms = new List<RoomModel>();
         private readonly List<RoomModel> _selectedRoomCart = new List<RoomModel>();
-        private Image? _heroBannerBg;
-
-        private NumericUpDown? _nudAdults;
-        private NumericUpDown? _nudChildren;
-        private NumericUpDown? _nudRoomsWanted;
-        private Label? _lblAdults;
-        private Label? _lblChildren;
-        private Label? _lblRoomsWanted;
-
-        private Panel? _pnlRoomCart;
-        private Label? _lblCartSummary;
-        private Button? _btnClearCart;
-        private Button? _btnCheckoutCart;
-
-        private static readonly Color NavyDark = Color.FromArgb(20, 26, 40);
-        private static readonly Color OliveGold = Color.FromArgb(184, 172, 102);
-        private static readonly Color InCartTeal = Color.FromArgb(0, 128, 105);
-        private static readonly Color ReservedBadgeRed = Color.FromArgb(180, 55, 45);
-        private static readonly Color ReservedButtonGray = Color.FromArgb(145, 148, 154);
-        private static readonly Color BorderLight = Color.FromArgb(222, 226, 232);
+        private bool _isShowingInvalidWindowWarning = false;
 
         public LandingForm()
         {
@@ -46,178 +25,54 @@ namespace UI
 
         private void LandingForm_Load(object sender, EventArgs e)
         {
-            this.WindowState = FormWindowState.Maximized;
             cmbSearchRoomType.SelectedIndex = 0;
 
-            ConfigureStaySearchControls();
-            EnsureRoomCartBarExists();
+            DateTime now = DateTime.Now;
+            DateTime today = now.Date;
+            DateTime tomorrow = today.AddDays(1);
 
-            dtpCheckInDate.MinDate = DateTime.Today;
-            dtpCheckInDate.Value = DateTime.Today;
-            dtpCheckInTime.Value = DateTime.Today.AddHours(14);
+            dtpCheckInDate.MinDate = today;
+            dtpCheckInDate.Value = today;
+            dtpCheckInTime.Value = now;
 
-            dtpCheckOutDate.MinDate = DateTime.Today;
-            dtpCheckOutDate.Value = DateTime.Today.AddDays(1);
-            dtpCheckOutTime.Value = DateTime.Today.AddHours(12);
+            dtpCheckOutDate.MinDate = tomorrow;
+            dtpCheckOutDate.Value = tomorrow;
+            dtpCheckOutTime.Value = now;
 
             dtpCheckInDate.ValueChanged += (s, ev) =>
             {
-                if (dtpCheckOutDate.Value.Date < dtpCheckInDate.Value.Date)
-                    dtpCheckOutDate.Value = dtpCheckInDate.Value.Date.AddDays(1);
+                DateTime minOut = dtpCheckInDate.Value.Date.AddDays(1);
+                if (dtpCheckOutDate.MinDate != minOut)
+                    dtpCheckOutDate.MinDate = minOut;
+                if (dtpCheckOutDate.Value.Date < minOut)
+                    dtpCheckOutDate.Value = minOut;
             };
-
-            this.Resize += (s, ev) => CenterLandingSections();
-            pnlMainScroll.Resize += (s, ev) => CenterLandingSections();
 
             this.VisibleChanged += (s, ev) =>
             {
                 if (this.Visible)
-                    LoadAvailableRoomCards();
+                    LoadAvailableRoomCards(suppressWarning: true);
             };
-            this.Activated += (s, ev) => LoadAvailableRoomCards();
 
-            LoadHeroBannerImage();
-            LoadAvailableRoomCards();
+            LoadAvailableRoomCards(suppressWarning: true);
             CenterLandingSections();
         }
 
-        private void ConfigureStaySearchControls()
+        private void HandleRoomsWantedChanged()
         {
-            if (_nudAdults != null) return;
+            int wanted = GetRoomsWanted();
+            while (_selectedRoomCart.Count > wanted)
+                _selectedRoomCart.RemoveAt(_selectedRoomCart.Count - 1);
 
-            try
-            {
-                nudSearchGuests.Visible = false;
-                nudSearchGuests.Enabled = false;
-            }
-            catch
-            {
-                // Ignore if designer control name differs
-            }
-
-            foreach (Control ctrl in pnlSearchBox.Controls)
-            {
-                if (ctrl is Label lbl &&
-                    string.Equals(lbl.Text?.Trim(), "Guests", StringComparison.OrdinalIgnoreCase))
-                {
-                    lbl.Visible = false;
-                }
-            }
-
-            int rowTopLabel = cmbSearchRoomType.Top - 18;
-            int rowTopInput = cmbSearchRoomType.Top;
-            int inputHeight = cmbSearchRoomType.Height;
-            int baseLeft = cmbSearchRoomType.Right + 18;
-            int boxWidth = 88;
-            int gap = 14;
-
-            Label MakeLabel(string text, int x) => new Label
-            {
-                Text = text,
-                Font = new Font("Segoe UI", 8.5F, FontStyle.Bold),
-                ForeColor = NavyDark,
-                Location = new Point(x, rowTopLabel),
-                AutoSize = true
-            };
-
-            NumericUpDown MakeCounter(string name, int x, int min, int max, int initial) => new NumericUpDown
-            {
-                Name = name,
-                Minimum = min,
-                Maximum = max,
-                Value = initial,
-                Font = new Font("Segoe UI", 9F),
-                Size = new Size(boxWidth, inputHeight),
-                Location = new Point(x, rowTopInput)
-            };
-
-            int xAdults = baseLeft;
-            int xChildren = xAdults + boxWidth + gap;
-            int xRooms = xChildren + boxWidth + gap;
-
-            _lblAdults = MakeLabel("Adults", xAdults);
-            _nudAdults = MakeCounter("nudAdults", xAdults, 1, 20, 1);
-
-            _lblChildren = MakeLabel("Children", xChildren);
-            _nudChildren = MakeCounter("nudChildren", xChildren, 0, 20, 0);
-
-            _lblRoomsWanted = MakeLabel("Rooms wanted", xRooms);
-            _nudRoomsWanted = MakeCounter("nudRoomsWanted", xRooms, 1, 10, 1);
-            _nudRoomsWanted.ValueChanged += (s, e) =>
-            {
-                int wanted = GetRoomsWanted();
-                while (_selectedRoomCart.Count > wanted)
-                    _selectedRoomCart.RemoveAt(_selectedRoomCart.Count - 1);
-
-                RefreshRoomCartBar();
-                LoadAvailableRoomCards();
-            };
-
-            pnlSearchBox.Controls.AddRange(new Control[]
-            {
-                _lblAdults, _nudAdults,
-                _lblChildren, _nudChildren,
-                _lblRoomsWanted, _nudRoomsWanted
-            });
+            RefreshRoomCartBar();
+            LoadAvailableRoomCards(suppressWarning: true);
         }
 
-        private void EnsureRoomCartBarExists()
+        private void ClearRoomCart()
         {
-            if (_pnlRoomCart != null) return;
-
-            Control parent = flpFeaturedRooms.Parent ?? pnlMainScroll;
-
-            _pnlRoomCart = new Panel
-            {
-                Name = "pnlRoomCart",
-                Size = new Size(1094, 52),
-                BackColor = NavyDark,
-                Visible = false
-            };
-
-            _lblCartSummary = new Label
-            {
-                Text = "Room Cart: 0 / 1 rooms selected",
-                Font = new Font("Segoe UI", 9.5F, FontStyle.Bold),
-                ForeColor = Color.White,
-                Location = new Point(16, 16),
-                AutoSize = true
-            };
-
-            _btnClearCart = new Button
-            {
-                Text = "Clear Cart",
-                Size = new Size(92, 32),
-                BackColor = Color.FromArgb(62, 70, 88),
-                ForeColor = Color.White,
-                FlatStyle = FlatStyle.Flat,
-                Font = new Font("Segoe UI", 8.75F, FontStyle.Bold),
-                Cursor = Cursors.Hand
-            };
-            _btnClearCart.FlatAppearance.BorderSize = 0;
-            _btnClearCart.Click += (s, e) =>
-            {
-                _selectedRoomCart.Clear();
-                RefreshRoomCartBar();
-                LoadAvailableRoomCards();
-            };
-
-            _btnCheckoutCart = new Button
-            {
-                Text = "Reserve Selected Rooms",
-                Size = new Size(188, 32),
-                BackColor = OliveGold,
-                ForeColor = Color.White,
-                FlatStyle = FlatStyle.Flat,
-                Font = new Font("Segoe UI", 9F, FontStyle.Bold),
-                Cursor = Cursors.Hand
-            };
-            _btnCheckoutCart.FlatAppearance.BorderSize = 0;
-            _btnCheckoutCart.Click += (s, e) => OpenCartReservationModal();
-
-            _pnlRoomCart.Controls.AddRange(new Control[] { _lblCartSummary, _btnClearCart, _btnCheckoutCart });
-            parent.Controls.Add(_pnlRoomCart);
-            _pnlRoomCart.BringToFront();
+            _selectedRoomCart.Clear();
+            RefreshRoomCartBar();
+            LoadAvailableRoomCards(suppressWarning: true);
         }
 
         private int GetTotalGuestsRequested()
@@ -260,11 +115,6 @@ namespace UI
                 ? $"Proceed to Reserve ({_selectedRoomCart.Count} Rooms)"
                 : $"Reserve ({_selectedRoomCart.Count}/{wanted} Rooms)";
 
-            _btnCheckoutCart.Left = _pnlRoomCart.Width - _btnCheckoutCart.Width - 14;
-            _btnCheckoutCart.Top = 10;
-            _btnClearCart.Left = _btnCheckoutCart.Left - _btnClearCart.Width - 10;
-            _btnClearCart.Top = 10;
-
             CenterLandingSections();
         }
 
@@ -289,43 +139,8 @@ namespace UI
             {
                 _selectedRoomCart.Clear();
                 RefreshRoomCartBar();
-                LoadAvailableRoomCards();
+                LoadAvailableRoomCards(suppressWarning: true);
             }
-        }
-
-        private void CenterLandingSections()
-        {
-            int viewportWidth = Math.Max(1000, pnlMainScroll.ClientSize.Width);
-            int contentWidth = 1102;
-            int leftMargin = Math.Max(24, (viewportWidth - contentWidth) / 2);
-
-            lblHeroTitle.Left = leftMargin;
-            lblHeroSub.Left = leftMargin + 4;
-            pnlSearchBox.Left = leftMargin + 4;
-            pnlSearchBox.Width = contentWidth - 8;
-            btnHeroSearch.Left = pnlSearchBox.Width - btnHeroSearch.Width - 18;
-
-            lblFeaturedTitle.Left = leftMargin;
-
-            int cardsTop = lblFeaturedTitle.Bottom + 12;
-            if (_pnlRoomCart != null && _pnlRoomCart.Visible)
-            {
-                _pnlRoomCart.Left = leftMargin;
-                _pnlRoomCart.Top = lblFeaturedTitle.Bottom + 10;
-                _pnlRoomCart.Width = contentWidth - 8;
-
-                if (_btnCheckoutCart != null && _btnClearCart != null)
-                {
-                    _btnCheckoutCart.Left = _pnlRoomCart.Width - _btnCheckoutCart.Width - 14;
-                    _btnClearCart.Left = _btnCheckoutCart.Left - _btnClearCart.Width - 10;
-                }
-
-                cardsTop = _pnlRoomCart.Bottom + 14;
-            }
-
-            flpFeaturedRooms.Left = leftMargin;
-            flpFeaturedRooms.Top = cardsTop;
-            flpFeaturedRooms.MaximumSize = new Size(contentWidth + 20, 0);
         }
 
         private DateTime GetSelectedCheckIn()
@@ -351,7 +166,6 @@ namespace UI
             var pending = _reservationController.GetPendingCheckIns() ?? new List<ReservationModel>();
             var active = _reservationController.GetActiveStays() ?? new List<ReservationModel>();
 
-            // Deduplicate by ReservationId so the latest status wins
             var latestByReservation = new Dictionary<int, ReservationModel>();
             foreach (var res in recent.Concat(pending).Concat(active))
             {
@@ -371,7 +185,6 @@ namespace UI
             {
                 string status = (res.Status ?? string.Empty).Trim();
 
-                // Checked-Out and Cancelled bookings release the room completely
                 if (status.Equals("Cancelled", StringComparison.OrdinalIgnoreCase) ||
                     status.Equals("Canceled", StringComparison.OrdinalIgnoreCase) ||
                     status.Equals("Checked-Out", StringComparison.OrdinalIgnoreCase) ||
@@ -380,7 +193,6 @@ namespace UI
                     continue;
                 }
 
-                // Active Checked-In rooms must be hidden from the landing page until Check-Out
                 if (status.Equals("Checked-In", StringComparison.OrdinalIgnoreCase) ||
                     status.Equals("CheckedIn", StringComparison.OrdinalIgnoreCase) ||
                     status.Equals("Occupied", StringComparison.OrdinalIgnoreCase))
@@ -389,7 +201,6 @@ namespace UI
                     continue;
                 }
 
-                // Reserved / Confirmed / Pending bookings show the RESERVED badge for overlapping dates
                 if (status.Equals("Reserved", StringComparison.OrdinalIgnoreCase) ||
                     status.Equals("Confirmed", StringComparison.OrdinalIgnoreCase) ||
                     status.Equals("Pending", StringComparison.OrdinalIgnoreCase))
@@ -420,97 +231,60 @@ namespace UI
             return reservedRoomIds.Contains(room.RoomId);
         }
 
-        private void LoadHeroBannerImage()
+        private void ShowInvalidStayWindowWarning(string message, bool suppressWarning = false)
         {
-            string folder = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "RoomImages");
-            string[] candidates = { "suite.png", "suite.jpg", "deluxe.png", "deluxe.jpg" };
+            lblFeaturedTitle.Text = "Available Rooms (No rooms shown for past or invalid stay dates)";
+            flpFeaturedRooms.Controls.Clear();
+            RefreshRoomCartBar();
 
-            foreach (string file in candidates)
+            var emptyLbl = new Label
             {
-                string fullPath = Path.Combine(folder, file);
-                if (File.Exists(fullPath))
-                {
-                    byte[] bytes = File.ReadAllBytes(fullPath);
-                    using var ms = new MemoryStream(bytes);
-                    _heroBannerBg = Image.FromStream(ms);
-                    break;
-                }
-            }
-
-            pnlHero.Paint += (s, e) =>
-            {
-                if (_heroBannerBg == null) return;
-
-                Graphics g = e.Graphics;
-                g.InterpolationMode = InterpolationMode.HighQualityBicubic;
-
-                float srcRatio = (float)_heroBannerBg.Width / _heroBannerBg.Height;
-                float destRatio = (float)pnlHero.Width / pnlHero.Height;
-
-                Rectangle srcRect = srcRatio > destRatio
-                    ? new Rectangle((_heroBannerBg.Width - (int)(_heroBannerBg.Height * destRatio)) / 2, 0, (int)(_heroBannerBg.Height * destRatio), _heroBannerBg.Height)
-                    : new Rectangle(0, (_heroBannerBg.Height - (int)(_heroBannerBg.Width / destRatio)) / 2, _heroBannerBg.Width, (int)(_heroBannerBg.Width / destRatio));
-
-                g.DrawImage(_heroBannerBg, pnlHero.ClientRectangle, srcRect, GraphicsUnit.Pixel);
-
-                using var overlay = new LinearGradientBrush(
-                    pnlHero.ClientRectangle,
-                    Color.FromArgb(215, 20, 26, 40),
-                    Color.FromArgb(115, 20, 26, 40),
-                    LinearGradientMode.Horizontal);
-                g.FillRectangle(overlay, pnlHero.ClientRectangle);
+                Text = "No rooms available. Please select a valid check-in and check-out date and time that is not in the past.",
+                Font = new Font("Segoe UI", 10.5F),
+                ForeColor = Color.FromArgb(95, 102, 114),
+                AutoSize = true,
+                Margin = new Padding(0, 12, 0, 20)
             };
+            flpFeaturedRooms.Controls.Add(emptyLbl);
+            CenterLandingSections();
+
+            if (suppressWarning || _isShowingInvalidWindowWarning) return;
+
+            _isShowingInvalidWindowWarning = true;
+            try
+            {
+                MessageBox.Show(
+                    message,
+                    "Invalid Stay Window",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+            }
+            finally
+            {
+                _isShowingInvalidWindowWarning = false;
+            }
         }
 
-        private static Image? LoadCardPhoto(string roomType, int width, int height)
-        {
-            string baseName = roomType.Trim().ToLower() switch
-            {
-                "deluxe" => "deluxe",
-                "suite" => "suite",
-                _ => "single"
-            };
-
-            string folder = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "RoomImages");
-            foreach (string ext in new[] { ".png", ".jpg", ".jpeg" })
-            {
-                string fullPath = Path.Combine(folder, baseName + ext);
-                if (File.Exists(fullPath))
-                {
-                    byte[] bytes = File.ReadAllBytes(fullPath);
-                    using var ms = new MemoryStream(bytes);
-                    using var raw = Image.FromStream(ms);
-
-                    var bmp = new Bitmap(width, height);
-                    using (var g = Graphics.FromImage(bmp))
-                    {
-                        float srcRatio = (float)raw.Width / raw.Height;
-                        float destRatio = (float)width / height;
-                        Rectangle srcRect = srcRatio > destRatio
-                            ? new Rectangle((raw.Width - (int)(raw.Height * destRatio)) / 2, 0, (int)(raw.Height * destRatio), raw.Height)
-                            : new Rectangle(0, (raw.Height - (int)(raw.Width / destRatio)) / 2, raw.Width, (int)(raw.Width / destRatio));
-
-                        g.InterpolationMode = InterpolationMode.HighQualityBicubic;
-                        g.DrawImage(raw, new Rectangle(0, 0, width, height), srcRect, GraphicsUnit.Pixel);
-                    }
-                    return bmp;
-                }
-            }
-            return null;
-        }
-
-        private void LoadAvailableRoomCards()
+        private void LoadAvailableRoomCards(bool suppressWarning = false)
         {
             DateTime checkIn = GetSelectedCheckIn();
             DateTime checkOut = GetSelectedCheckOut();
 
+            if (dtpCheckInDate.Value.Date < DateTime.Today)
+            {
+                ShowInvalidStayWindowWarning("Check-in date cannot be a past date.", suppressWarning);
+                return;
+            }
+
+            if (dtpCheckOutDate.Value.Date < DateTime.Today)
+            {
+                ShowInvalidStayWindowWarning("Check-out date cannot be a past date.", suppressWarning);
+                return;
+            }
+
             if (checkOut <= checkIn)
             {
-                MessageBox.Show(
-                    "Check-out date and time must be later than check-in date and time.",
-                    "Invalid Stay Window",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Warning);
+                ShowInvalidStayWindowWarning("Check-out date and time must be later than check-in date and time.", suppressWarning);
                 return;
             }
 
@@ -533,7 +307,6 @@ namespace UI
             var filtered = _allRooms
                 .Where(r => !string.Equals(r.Status, "Maintenance", StringComparison.OrdinalIgnoreCase)
                           && !string.Equals(r.Status, "Out of Service", StringComparison.OrdinalIgnoreCase))
-                // Hide rooms that are currently Checked-In / Occupied; show again only after Check-Out
                 .Where(r => !IsRoomCheckedInOrOccupied(r, checkedInRoomIds))
                 .Where(r => typeFilter == "All Room Types" || string.Equals(r.RoomType, typeFilter, StringComparison.OrdinalIgnoreCase))
                 .Where(r => RoomMaintenanceForm.ResolveRoomSpecs(r).MaxGuests >= minGuestsPerRoom)
@@ -705,7 +478,7 @@ namespace UI
 
                         if (detailsForm.ShowDialog(this) == DialogResult.OK)
                         {
-                            LoadAvailableRoomCards();
+                            LoadAvailableRoomCards(suppressWarning: true);
                         }
                         return;
                     }
@@ -715,7 +488,7 @@ namespace UI
                     {
                         _selectedRoomCart.RemoveAt(existingIndex);
                         RefreshRoomCartBar();
-                        LoadAvailableRoomCards();
+                        LoadAvailableRoomCards(suppressWarning: true);
                         return;
                     }
 
@@ -731,7 +504,7 @@ namespace UI
 
                     _selectedRoomCart.Add(room);
                     RefreshRoomCartBar();
-                    LoadAvailableRoomCards();
+                    LoadAvailableRoomCards(suppressWarning: true);
                 };
 
                 if (lblStatusBadge != null)
@@ -766,7 +539,7 @@ namespace UI
                 if (!this.IsDisposed)
                 {
                     this.Show();
-                    LoadAvailableRoomCards();
+                    LoadAvailableRoomCards(suppressWarning: true);
                 }
             };
             this.Hide();
