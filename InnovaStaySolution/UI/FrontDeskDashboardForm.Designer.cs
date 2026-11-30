@@ -215,7 +215,7 @@ namespace UI
             // 
             // panelSidebar
             // 
-            panelSidebar.BackColor = Color.FromArgb(236, 232, 204);
+            panelSidebar.BackColor = Color.DarkKhaki;
             panelSidebar.Controls.Add(lblBrandTitle);
             panelSidebar.Controls.Add(lblBrandSub);
             panelSidebar.Controls.Add(btnDashboard);
@@ -224,17 +224,18 @@ namespace UI
             panelSidebar.Controls.Add(btnLogout);
             panelSidebar.Dock = DockStyle.Left;
             panelSidebar.Location = new Point(0, 0);
+            panelSidebar.Margin = new Padding(3, 4, 3, 4);
             panelSidebar.Name = "panelSidebar";
-            panelSidebar.Size = new Size(210, 720);
+            panelSidebar.Size = new Size(240, 960);
             panelSidebar.TabIndex = 0;
             // 
             // lblBrandTitle
             // 
             lblBrandTitle.AutoSize = true;
             lblBrandTitle.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
-            lblBrandTitle.Location = new Point(20, 22);
+            lblBrandTitle.Location = new Point(23, 29);
             lblBrandTitle.Name = "lblBrandTitle";
-            lblBrandTitle.Size = new Size(149, 30);
+            lblBrandTitle.Size = new Size(186, 37);
             lblBrandTitle.TabIndex = 0;
             lblBrandTitle.Text = "INNOVASTAY";
             // 
@@ -242,9 +243,9 @@ namespace UI
             // 
             lblBrandSub.AutoSize = true;
             lblBrandSub.Font = new Font("Segoe UI", 8.25F, FontStyle.Bold);
-            lblBrandSub.Location = new Point(22, 52);
+            lblBrandSub.Location = new Point(25, 69);
             lblBrandSub.Name = "lblBrandSub";
-            lblBrandSub.Size = new Size(123, 13);
+            lblBrandSub.Size = new Size(157, 19);
             lblBrandSub.TabIndex = 1;
             lblBrandSub.Text = "FRONTDESK CONSOLE";
             // 
@@ -255,9 +256,10 @@ namespace UI
             btnDashboard.FlatStyle = FlatStyle.Flat;
             btnDashboard.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
             btnDashboard.ForeColor = Color.White;
-            btnDashboard.Location = new Point(16, 100);
+            btnDashboard.Location = new Point(18, 133);
+            btnDashboard.Margin = new Padding(3, 4, 3, 4);
             btnDashboard.Name = "btnDashboard";
-            btnDashboard.Size = new Size(178, 40);
+            btnDashboard.Size = new Size(203, 53);
             btnDashboard.TabIndex = 1;
             btnDashboard.Text = "Dashboard";
             btnDashboard.UseVisualStyleBackColor = false;
@@ -270,9 +272,10 @@ namespace UI
             btnBilling.FlatStyle = FlatStyle.Flat;
             btnBilling.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
             btnBilling.ForeColor = Color.White;
-            btnBilling.Location = new Point(16, 150);
+            btnBilling.Location = new Point(18, 200);
+            btnBilling.Margin = new Padding(3, 4, 3, 4);
             btnBilling.Name = "btnBilling";
-            btnBilling.Size = new Size(178, 40);
+            btnBilling.Size = new Size(203, 53);
             btnBilling.TabIndex = 2;
             btnBilling.Text = "Billing / Payment";
             btnBilling.UseVisualStyleBackColor = false;
@@ -286,9 +289,10 @@ namespace UI
             btnCheckInOut.FlatStyle = FlatStyle.Flat;
             btnCheckInOut.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
             btnCheckInOut.ForeColor = Color.White;
-            btnCheckInOut.Location = new Point(16, 216);
+            btnCheckInOut.Location = new Point(18, 288);
+            btnCheckInOut.Margin = new Padding(3, 4, 3, 4);
             btnCheckInOut.Name = "btnCheckInOut";
-            btnCheckInOut.Size = new Size(178, 40);
+            btnCheckInOut.Size = new Size(203, 53);
             btnCheckInOut.TabIndex = 3;
             btnCheckInOut.Text = "Check-In / Check-Out";
             btnCheckInOut.UseVisualStyleBackColor = false;
@@ -302,9 +306,10 @@ namespace UI
             btnLogout.FlatStyle = FlatStyle.Flat;
             btnLogout.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
             btnLogout.ForeColor = Color.White;
-            btnLogout.Location = new Point(16, 656);
+            btnLogout.Location = new Point(18, 875);
+            btnLogout.Margin = new Padding(3, 4, 3, 4);
             btnLogout.Name = "btnLogout";
-            btnLogout.Size = new Size(178, 40);
+            btnLogout.Size = new Size(203, 53);
             btnLogout.TabIndex = 4;
             btnLogout.Text = "Log Out";
             btnLogout.UseVisualStyleBackColor = false;
@@ -315,9 +320,10 @@ namespace UI
             panelMainContent.BackColor = Color.FromArgb(245, 244, 238);
             panelMainContent.Controls.Add(pnlDashboardWorkspace);
             panelMainContent.Dock = DockStyle.Fill;
-            panelMainContent.Location = new Point(210, 0);
+            panelMainContent.Location = new Point(240, 0);
+            panelMainContent.Margin = new Padding(3, 4, 3, 4);
             panelMainContent.Name = "panelMainContent";
-            panelMainContent.Size = new Size(1070, 720);
+            panelMainContent.Size = new Size(1223, 960);
             panelMainContent.TabIndex = 1;
             // 
             // pnlDashboardWorkspace
@@ -328,17 +334,18 @@ namespace UI
             pnlDashboardWorkspace.Controls.Add(pnlActivityCard);
             pnlDashboardWorkspace.Dock = DockStyle.Fill;
             pnlDashboardWorkspace.Location = new Point(0, 0);
+            pnlDashboardWorkspace.Margin = new Padding(3, 4, 3, 4);
             pnlDashboardWorkspace.Name = "pnlDashboardWorkspace";
-            pnlDashboardWorkspace.Size = new Size(1070, 720);
+            pnlDashboardWorkspace.Size = new Size(1223, 960);
             pnlDashboardWorkspace.TabIndex = 0;
             // 
             // lblWorkspaceTitle
             // 
             lblWorkspaceTitle.AutoSize = true;
             lblWorkspaceTitle.Font = new Font("Segoe UI", 15F, FontStyle.Bold);
-            lblWorkspaceTitle.Location = new Point(24, 18);
+            lblWorkspaceTitle.Location = new Point(27, 24);
             lblWorkspaceTitle.Name = "lblWorkspaceTitle";
-            lblWorkspaceTitle.Size = new Size(222, 28);
+            lblWorkspaceTitle.Size = new Size(275, 35);
             lblWorkspaceTitle.TabIndex = 0;
             lblWorkspaceTitle.Text = "Front Desk Dashboard";
             // 
@@ -348,27 +355,29 @@ namespace UI
             pnlOccupancyCard.BorderStyle = BorderStyle.FixedSingle;
             pnlOccupancyCard.Controls.Add(lblOccupancyTitle);
             pnlOccupancyCard.Controls.Add(pnlRingCanvas);
-            pnlOccupancyCard.Location = new Point(24, 62);
+            pnlOccupancyCard.Location = new Point(27, 83);
+            pnlOccupancyCard.Margin = new Padding(3, 4, 3, 4);
             pnlOccupancyCard.Name = "pnlOccupancyCard";
-            pnlOccupancyCard.Size = new Size(320, 148);
+            pnlOccupancyCard.Size = new Size(365, 197);
             pnlOccupancyCard.TabIndex = 1;
             // 
             // lblOccupancyTitle
             // 
             lblOccupancyTitle.AutoSize = true;
             lblOccupancyTitle.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-            lblOccupancyTitle.Location = new Point(14, 12);
+            lblOccupancyTitle.Location = new Point(16, 16);
             lblOccupancyTitle.Name = "lblOccupancyTitle";
-            lblOccupancyTitle.Size = new Size(176, 17);
+            lblOccupancyTitle.Size = new Size(220, 21);
             lblOccupancyTitle.TabIndex = 0;
             lblOccupancyTitle.Text = "Room Occupancy Overview";
             // 
             // pnlRingCanvas
             // 
             pnlRingCanvas.BackColor = Color.White;
-            pnlRingCanvas.Location = new Point(14, 38);
+            pnlRingCanvas.Location = new Point(16, 51);
+            pnlRingCanvas.Margin = new Padding(3, 4, 3, 4);
             pnlRingCanvas.Name = "pnlRingCanvas";
-            pnlRingCanvas.Size = new Size(290, 96);
+            pnlRingCanvas.Size = new Size(331, 128);
             pnlRingCanvas.TabIndex = 0;
             // 
             // pnlActivityCard
@@ -378,18 +387,19 @@ namespace UI
             pnlActivityCard.BorderStyle = BorderStyle.FixedSingle;
             pnlActivityCard.Controls.Add(lblActivityTitle);
             pnlActivityCard.Controls.Add(dgvActivity);
-            pnlActivityCard.Location = new Point(24, 224);
+            pnlActivityCard.Location = new Point(27, 299);
+            pnlActivityCard.Margin = new Padding(3, 4, 3, 4);
             pnlActivityCard.Name = "pnlActivityCard";
-            pnlActivityCard.Size = new Size(1022, 472);
+            pnlActivityCard.Size = new Size(1168, 629);
             pnlActivityCard.TabIndex = 2;
             // 
             // lblActivityTitle
             // 
             lblActivityTitle.AutoSize = true;
             lblActivityTitle.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            lblActivityTitle.Location = new Point(14, 12);
+            lblActivityTitle.Location = new Point(16, 16);
             lblActivityTitle.Name = "lblActivityTitle";
-            lblActivityTitle.Size = new Size(190, 19);
+            lblActivityTitle.Size = new Size(229, 23);
             lblActivityTitle.TabIndex = 0;
             lblActivityTitle.Text = "Active Stays & Guest Activity";
             // 
@@ -403,63 +413,73 @@ namespace UI
             dgvActivity.BorderStyle = BorderStyle.None;
             dgvActivity.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvActivity.Columns.AddRange(new DataGridViewColumn[] { colGuestId, colGuestName, colRoomNumber, colCheckIn, colCheckOut, colTotal, colStatus });
-            dgvActivity.Location = new Point(14, 42);
+            dgvActivity.Location = new Point(16, 56);
+            dgvActivity.Margin = new Padding(3, 4, 3, 4);
             dgvActivity.Name = "dgvActivity";
             dgvActivity.ReadOnly = true;
             dgvActivity.RowHeadersVisible = false;
+            dgvActivity.RowHeadersWidth = 51;
             dgvActivity.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvActivity.Size = new Size(994, 416);
+            dgvActivity.Size = new Size(1136, 555);
             dgvActivity.TabIndex = 0;
             // 
             // colGuestId
             // 
             colGuestId.HeaderText = "Guest ID";
+            colGuestId.MinimumWidth = 6;
             colGuestId.Name = "colGuestId";
             colGuestId.ReadOnly = true;
             // 
             // colGuestName
             // 
             colGuestName.HeaderText = "Guest Name";
+            colGuestName.MinimumWidth = 6;
             colGuestName.Name = "colGuestName";
             colGuestName.ReadOnly = true;
             // 
             // colRoomNumber
             // 
             colRoomNumber.HeaderText = "Room";
+            colRoomNumber.MinimumWidth = 6;
             colRoomNumber.Name = "colRoomNumber";
             colRoomNumber.ReadOnly = true;
             // 
             // colCheckIn
             // 
             colCheckIn.HeaderText = "Check-In";
+            colCheckIn.MinimumWidth = 6;
             colCheckIn.Name = "colCheckIn";
             colCheckIn.ReadOnly = true;
             // 
             // colCheckOut
             // 
             colCheckOut.HeaderText = "Check-Out";
+            colCheckOut.MinimumWidth = 6;
             colCheckOut.Name = "colCheckOut";
             colCheckOut.ReadOnly = true;
             // 
             // colTotal
             // 
             colTotal.HeaderText = "Total";
+            colTotal.MinimumWidth = 6;
             colTotal.Name = "colTotal";
             colTotal.ReadOnly = true;
             // 
             // colStatus
             // 
             colStatus.HeaderText = "Status";
+            colStatus.MinimumWidth = 6;
             colStatus.Name = "colStatus";
             colStatus.ReadOnly = true;
             // 
             // FrontDeskDashboardForm
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1280, 720);
+            ClientSize = new Size(1463, 960);
             Controls.Add(panelMainContent);
             Controls.Add(panelSidebar);
+            Margin = new Padding(3, 4, 3, 4);
             Name = "FrontDeskDashboardForm";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "InnovaStay - Front Desk Dashboard";
@@ -475,8 +495,6 @@ namespace UI
             pnlActivityCard.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)dgvActivity).EndInit();
             ResumeLayout(false);
-
-            ApplyFrontDeskThemeAndControls();
         }
 
         #endregion

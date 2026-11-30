@@ -183,7 +183,7 @@ namespace UI
                 MessageBox.Show(
                     $"Cannot delete {guestName} (Guest ID #{guestId}) because their stay is currently \"{blockingStatus}\".\n" +
                     "Only guests who have already checked out can be deleted.",
-                    "Delete Blocked — Active Stay",
+                    "Delete Blocked ï¿½ Active Stay",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Warning);
                 return;
@@ -317,7 +317,7 @@ namespace UI
             string status = GetCellString(row, "Status", "status");
 
             string staysText = string.IsNullOrWhiteSpace(totalStays) ? "0 stays" : $"{totalStays} stay(s)";
-            string paymentInfo = $"Inventory Summary • {staysText}";
+            string paymentInfo = $"Inventory Summary ï¿½ {staysText}";
 
             using var infoForm = new GuestInfo(
                 guestId: guestId,

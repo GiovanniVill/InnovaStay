@@ -63,12 +63,13 @@ namespace UI
             // 
             // pnlHeader
             // 
-            pnlHeader.BackColor = Color.FromArgb(20, 26, 40);
+            pnlHeader.BackColor = Color.DarkKhaki;
             pnlHeader.Controls.Add(lblHeaderTitle);
             pnlHeader.Dock = DockStyle.Top;
             pnlHeader.Location = new Point(0, 0);
+            pnlHeader.Margin = new Padding(3, 4, 3, 4);
             pnlHeader.Name = "pnlHeader";
-            pnlHeader.Size = new Size(380, 53);
+            pnlHeader.Size = new Size(434, 71);
             pnlHeader.TabIndex = 0;
             // 
             // lblHeaderTitle
@@ -76,9 +77,9 @@ namespace UI
             lblHeaderTitle.AutoSize = true;
             lblHeaderTitle.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
             lblHeaderTitle.ForeColor = Color.White;
-            lblHeaderTitle.Location = new Point(20, 14);
+            lblHeaderTitle.Location = new Point(23, 19);
             lblHeaderTitle.Name = "lblHeaderTitle";
-            lblHeaderTitle.Size = new Size(145, 21);
+            lblHeaderTitle.Size = new Size(181, 28);
             lblHeaderTitle.TabIndex = 0;
             lblHeaderTitle.Text = "Edit User Account";
             // 
@@ -87,9 +88,9 @@ namespace UI
             lblUserId.AutoSize = true;
             lblUserId.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             lblUserId.ForeColor = Color.FromArgb(20, 26, 40);
-            lblUserId.Location = new Point(24, 68);
+            lblUserId.Location = new Point(27, 91);
             lblUserId.Name = "lblUserId";
-            lblUserId.Size = new Size(52, 15);
+            lblUserId.Size = new Size(65, 20);
             lblUserId.TabIndex = 1;
             lblUserId.Text = "User ID:";
             // 
@@ -98,10 +99,11 @@ namespace UI
             txtUserId.BackColor = Color.FromArgb(245, 245, 240);
             txtUserId.BorderStyle = BorderStyle.FixedSingle;
             txtUserId.Font = new Font("Segoe UI", 10F);
-            txtUserId.Location = new Point(24, 88);
+            txtUserId.Location = new Point(27, 117);
+            txtUserId.Margin = new Padding(3, 4, 3, 4);
             txtUserId.Name = "txtUserId";
             txtUserId.ReadOnly = true;
-            txtUserId.Size = new Size(330, 25);
+            txtUserId.Size = new Size(377, 30);
             txtUserId.TabIndex = 2;
             // 
             // lblUsername
@@ -109,9 +111,9 @@ namespace UI
             lblUsername.AutoSize = true;
             lblUsername.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             lblUsername.ForeColor = Color.FromArgb(20, 26, 40);
-            lblUsername.Location = new Point(24, 126);
+            lblUsername.Location = new Point(27, 168);
             lblUsername.Name = "lblUsername";
-            lblUsername.Size = new Size(67, 15);
+            lblUsername.Size = new Size(84, 20);
             lblUsername.TabIndex = 3;
             lblUsername.Text = "Username:";
             // 
@@ -119,9 +121,10 @@ namespace UI
             // 
             txtUsername.BorderStyle = BorderStyle.FixedSingle;
             txtUsername.Font = new Font("Segoe UI", 10F);
-            txtUsername.Location = new Point(24, 146);
+            txtUsername.Location = new Point(27, 195);
+            txtUsername.Margin = new Padding(3, 4, 3, 4);
             txtUsername.Name = "txtUsername";
-            txtUsername.Size = new Size(330, 25);
+            txtUsername.Size = new Size(377, 30);
             txtUsername.TabIndex = 4;
             // 
             // lblPassword
@@ -129,9 +132,9 @@ namespace UI
             lblPassword.AutoSize = true;
             lblPassword.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             lblPassword.ForeColor = Color.FromArgb(20, 26, 40);
-            lblPassword.Location = new Point(24, 184);
+            lblPassword.Location = new Point(27, 245);
             lblPassword.Name = "lblPassword";
-            lblPassword.Size = new Size(149, 15);
+            lblPassword.Size = new Size(192, 20);
             lblPassword.TabIndex = 5;
             lblPassword.Text = "New Password (Optional):";
             // 
@@ -139,10 +142,11 @@ namespace UI
             // 
             txtPassword.BorderStyle = BorderStyle.FixedSingle;
             txtPassword.Font = new Font("Segoe UI", 10F);
-            txtPassword.Location = new Point(24, 204);
+            txtPassword.Location = new Point(27, 272);
+            txtPassword.Margin = new Padding(3, 4, 3, 4);
             txtPassword.Name = "txtPassword";
             txtPassword.PlaceholderText = "Leave blank to keep current password";
-            txtPassword.Size = new Size(330, 25);
+            txtPassword.Size = new Size(377, 30);
             txtPassword.TabIndex = 6;
             txtPassword.UseSystemPasswordChar = true;
             // 
@@ -151,9 +155,9 @@ namespace UI
             lblRole.AutoSize = true;
             lblRole.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             lblRole.ForeColor = Color.FromArgb(20, 26, 40);
-            lblRole.Location = new Point(24, 242);
+            lblRole.Location = new Point(27, 323);
             lblRole.Name = "lblRole";
-            lblRole.Size = new Size(35, 15);
+            lblRole.Size = new Size(44, 20);
             lblRole.TabIndex = 7;
             lblRole.Text = "Role:";
             // 
@@ -164,53 +168,54 @@ namespace UI
             cmbRole.Font = new Font("Segoe UI", 10F);
             cmbRole.FormattingEnabled = true;
             cmbRole.Items.AddRange(new object[] { "Admin", "Front Desk" });
-            cmbRole.Location = new Point(24, 262);
+            cmbRole.Location = new Point(27, 349);
+            cmbRole.Margin = new Padding(3, 4, 3, 4);
             cmbRole.Name = "cmbRole";
-            cmbRole.Size = new Size(330, 25);
+            cmbRole.Size = new Size(377, 31);
             cmbRole.TabIndex = 8;
             // 
             // btnSave
             // 
-            btnSave.BackColor = OliveGold;
             btnSave.Cursor = Cursors.Hand;
             btnSave.FlatAppearance.BorderSize = 0;
             btnSave.FlatStyle = FlatStyle.Flat;
             btnSave.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
             btnSave.ForeColor = Color.White;
-            btnSave.Location = new Point(24, 314);
+            btnSave.Location = new Point(27, 419);
+            btnSave.Margin = new Padding(3, 4, 3, 4);
             btnSave.Name = "btnSave";
-            btnSave.Size = new Size(158, 38);
+            btnSave.Size = new Size(181, 51);
             btnSave.TabIndex = 9;
             btnSave.Text = "Save Changes";
             btnSave.UseVisualStyleBackColor = false;
+            btnSave.Click += btnSave_Click;
             btnSave.MouseEnter += BtnSave_MouseEnter;
             btnSave.MouseLeave += BtnSave_MouseLeave;
-            btnSave.Click += btnSave_Click;
             // 
             // btnCancel
             // 
-            btnCancel.BackColor = NeutralGray;
             btnCancel.Cursor = Cursors.Hand;
             btnCancel.FlatAppearance.BorderSize = 0;
             btnCancel.FlatStyle = FlatStyle.Flat;
             btnCancel.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
             btnCancel.ForeColor = Color.White;
-            btnCancel.Location = new Point(196, 314);
+            btnCancel.Location = new Point(224, 419);
+            btnCancel.Margin = new Padding(3, 4, 3, 4);
             btnCancel.Name = "btnCancel";
-            btnCancel.Size = new Size(158, 38);
+            btnCancel.Size = new Size(181, 51);
             btnCancel.TabIndex = 10;
             btnCancel.Text = "Cancel";
             btnCancel.UseVisualStyleBackColor = false;
+            btnCancel.Click += btnCancel_Click;
             btnCancel.MouseEnter += BtnCancel_MouseEnter;
             btnCancel.MouseLeave += BtnCancel_MouseLeave;
-            btnCancel.Click += btnCancel_Click;
             // 
             // EditUserForm
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(238, 236, 203);
-            ClientSize = new Size(380, 374);
+            ClientSize = new Size(434, 499);
             Controls.Add(btnCancel);
             Controls.Add(btnSave);
             Controls.Add(cmbRole);
@@ -223,6 +228,7 @@ namespace UI
             Controls.Add(lblUserId);
             Controls.Add(pnlHeader);
             FormBorderStyle = FormBorderStyle.FixedDialog;
+            Margin = new Padding(3, 4, 3, 4);
             MaximizeBox = false;
             MinimizeBox = false;
             Name = "EditUserForm";

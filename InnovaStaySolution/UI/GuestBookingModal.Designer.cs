@@ -21,207 +21,215 @@ namespace UI
 
         private void InitializeComponent()
         {
-            this.pnlBanner = new Panel();
-            this.lblHeader = new Label();
-            this.lblRoomSummary = new Label();
-            this.lblCheckInDate = new Label();
-            this.dtpCheckInDate = new DateTimePicker();
-            this.lblCheckInTime = new Label();
-            this.dtpCheckInTime = new DateTimePicker();
-            this.lblCheckOutDate = new Label();
-            this.dtpCheckOutDate = new DateTimePicker();
-            this.lblCheckOutTime = new Label();
-            this.dtpCheckOutTime = new DateTimePicker();
-            this.lblTotalEstimate = new Label();
-            this.btnConfirmBooking = new Button();
-            this.btnCancel = new Button();
-            this.pnlBanner.SuspendLayout();
-            this.SuspendLayout();
+            pnlBanner = new Panel();
+            lblHeader = new Label();
+            lblRoomSummary = new Label();
+            lblCheckInDate = new Label();
+            dtpCheckInDate = new DateTimePicker();
+            lblCheckInTime = new Label();
+            dtpCheckInTime = new DateTimePicker();
+            lblCheckOutDate = new Label();
+            dtpCheckOutDate = new DateTimePicker();
+            lblCheckOutTime = new Label();
+            dtpCheckOutTime = new DateTimePicker();
+            lblTotalEstimate = new Label();
+            btnConfirmBooking = new Button();
+            btnCancel = new Button();
+            pnlBanner.SuspendLayout();
+            SuspendLayout();
             // 
             // pnlBanner
             // 
-            this.pnlBanner.BackColor = Color.FromArgb(20, 26, 40);
-            this.pnlBanner.Controls.Add(this.lblHeader);
-            this.pnlBanner.Controls.Add(this.lblRoomSummary);
-            this.pnlBanner.Dock = DockStyle.Top;
-            this.pnlBanner.Location = new Point(0, 0);
-            this.pnlBanner.Name = "pnlBanner";
-            this.pnlBanner.Size = new Size(510, 82);
-            this.pnlBanner.TabIndex = 0;
+            pnlBanner.BackColor = Color.DarkKhaki;
+            pnlBanner.Controls.Add(lblHeader);
+            pnlBanner.Controls.Add(lblRoomSummary);
+            pnlBanner.Dock = DockStyle.Top;
+            pnlBanner.Location = new Point(0, 0);
+            pnlBanner.Margin = new Padding(3, 4, 3, 4);
+            pnlBanner.Name = "pnlBanner";
+            pnlBanner.Size = new Size(583, 109);
+            pnlBanner.TabIndex = 0;
             // 
             // lblHeader
             // 
-            this.lblHeader.AutoSize = true;
-            this.lblHeader.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
-            this.lblHeader.ForeColor = Color.White;
-            this.lblHeader.Location = new Point(26, 15);
-            this.lblHeader.Name = "lblHeader";
-            this.lblHeader.Size = new Size(192, 25);
-            this.lblHeader.TabIndex = 0;
-            this.lblHeader.Text = "Quick Room Booking";
+            lblHeader.AutoSize = true;
+            lblHeader.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
+            lblHeader.ForeColor = Color.White;
+            lblHeader.Location = new Point(30, 20);
+            lblHeader.Name = "lblHeader";
+            lblHeader.Size = new Size(255, 32);
+            lblHeader.TabIndex = 0;
+            lblHeader.Text = "Quick Room Booking";
             // 
             // lblRoomSummary
             // 
-            this.lblRoomSummary.AutoSize = true;
-            this.lblRoomSummary.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-            this.lblRoomSummary.ForeColor = Color.FromArgb(238, 236, 203);
-            this.lblRoomSummary.Location = new Point(28, 45);
-            this.lblRoomSummary.Name = "lblRoomSummary";
-            this.lblRoomSummary.Size = new Size(265, 17);
-            this.lblRoomSummary.TabIndex = 1;
-            this.lblRoomSummary.Text = "Single Room #101  •  PHP 2,500.00 / night";
+            lblRoomSummary.AutoSize = true;
+            lblRoomSummary.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            lblRoomSummary.ForeColor = Color.FromArgb(238, 236, 203);
+            lblRoomSummary.Location = new Point(32, 60);
+            lblRoomSummary.Name = "lblRoomSummary";
+            lblRoomSummary.Size = new Size(324, 21);
+            lblRoomSummary.TabIndex = 1;
+            lblRoomSummary.Text = "Single Room #101  •  PHP 2,500.00 / night";
             // 
             // lblCheckInDate
             // 
-            this.lblCheckInDate.AutoSize = true;
-            this.lblCheckInDate.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-            this.lblCheckInDate.Location = new Point(28, 108);
-            this.lblCheckInDate.Name = "lblCheckInDate";
-            this.lblCheckInDate.Size = new Size(106, 17);
-            this.lblCheckInDate.TabIndex = 1;
-            this.lblCheckInDate.Text = "Check-In Date:";
+            lblCheckInDate.AutoSize = true;
+            lblCheckInDate.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            lblCheckInDate.Location = new Point(32, 144);
+            lblCheckInDate.Name = "lblCheckInDate";
+            lblCheckInDate.Size = new Size(120, 21);
+            lblCheckInDate.TabIndex = 1;
+            lblCheckInDate.Text = "Check-In Date:";
             // 
             // dtpCheckInDate
             // 
-            this.dtpCheckInDate.Font = new Font("Segoe UI", 9.5F);
-            this.dtpCheckInDate.Format = DateTimePickerFormat.Short;
-            this.dtpCheckInDate.Location = new Point(28, 128);
-            this.dtpCheckInDate.Name = "dtpCheckInDate";
-            this.dtpCheckInDate.Size = new Size(125, 24);
-            this.dtpCheckInDate.TabIndex = 2;
+            dtpCheckInDate.Font = new Font("Segoe UI", 9.5F);
+            dtpCheckInDate.Format = DateTimePickerFormat.Short;
+            dtpCheckInDate.Location = new Point(32, 171);
+            dtpCheckInDate.Margin = new Padding(3, 4, 3, 4);
+            dtpCheckInDate.Name = "dtpCheckInDate";
+            dtpCheckInDate.Size = new Size(142, 29);
+            dtpCheckInDate.TabIndex = 2;
             // 
             // lblCheckInTime
             // 
-            this.lblCheckInTime.AutoSize = true;
-            this.lblCheckInTime.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-            this.lblCheckInTime.Location = new Point(161, 108);
-            this.lblCheckInTime.Name = "lblCheckInTime";
-            this.lblCheckInTime.Size = new Size(104, 17);
-            this.lblCheckInTime.TabIndex = 3;
-            this.lblCheckInTime.Text = "Check-In Time:";
+            lblCheckInTime.AutoSize = true;
+            lblCheckInTime.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            lblCheckInTime.Location = new Point(184, 144);
+            lblCheckInTime.Name = "lblCheckInTime";
+            lblCheckInTime.Size = new Size(122, 21);
+            lblCheckInTime.TabIndex = 3;
+            lblCheckInTime.Text = "Check-In Time:";
             // 
             // dtpCheckInTime
             // 
-            this.dtpCheckInTime.CustomFormat = "hh:mm tt";
-            this.dtpCheckInTime.Font = new Font("Segoe UI", 9.5F);
-            this.dtpCheckInTime.Format = DateTimePickerFormat.Custom;
-            this.dtpCheckInTime.Location = new Point(161, 128);
-            this.dtpCheckInTime.Name = "dtpCheckInTime";
-            this.dtpCheckInTime.ShowUpDown = true;
-            this.dtpCheckInTime.Size = new Size(100, 24);
-            this.dtpCheckInTime.TabIndex = 4;
+            dtpCheckInTime.CustomFormat = "hh:mm tt";
+            dtpCheckInTime.Font = new Font("Segoe UI", 9.5F);
+            dtpCheckInTime.Format = DateTimePickerFormat.Custom;
+            dtpCheckInTime.Location = new Point(184, 171);
+            dtpCheckInTime.Margin = new Padding(3, 4, 3, 4);
+            dtpCheckInTime.Name = "dtpCheckInTime";
+            dtpCheckInTime.ShowUpDown = true;
+            dtpCheckInTime.Size = new Size(114, 29);
+            dtpCheckInTime.TabIndex = 4;
             // 
             // lblCheckOutDate
             // 
-            this.lblCheckOutDate.AutoSize = true;
-            this.lblCheckOutDate.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-            this.lblCheckOutDate.Location = new Point(271, 108);
-            this.lblCheckOutDate.Name = "lblCheckOutDate";
-            this.lblCheckOutDate.Size = new Size(116, 17);
-            this.lblCheckOutDate.TabIndex = 5;
-            this.lblCheckOutDate.Text = "Check-Out Date:";
+            lblCheckOutDate.AutoSize = true;
+            lblCheckOutDate.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            lblCheckOutDate.Location = new Point(310, 144);
+            lblCheckOutDate.Name = "lblCheckOutDate";
+            lblCheckOutDate.Size = new Size(133, 21);
+            lblCheckOutDate.TabIndex = 5;
+            lblCheckOutDate.Text = "Check-Out Date:";
             // 
             // dtpCheckOutDate
             // 
-            this.dtpCheckOutDate.Font = new Font("Segoe UI", 9.5F);
-            this.dtpCheckOutDate.Format = DateTimePickerFormat.Short;
-            this.dtpCheckOutDate.Location = new Point(271, 128);
-            this.dtpCheckOutDate.Name = "dtpCheckOutDate";
-            this.dtpCheckOutDate.Size = new Size(122, 24);
-            this.dtpCheckOutDate.TabIndex = 6;
+            dtpCheckOutDate.Font = new Font("Segoe UI", 9.5F);
+            dtpCheckOutDate.Format = DateTimePickerFormat.Short;
+            dtpCheckOutDate.Location = new Point(310, 171);
+            dtpCheckOutDate.Margin = new Padding(3, 4, 3, 4);
+            dtpCheckOutDate.Name = "dtpCheckOutDate";
+            dtpCheckOutDate.Size = new Size(139, 29);
+            dtpCheckOutDate.TabIndex = 6;
             // 
             // lblCheckOutTime
             // 
-            this.lblCheckOutTime.AutoSize = true;
-            this.lblCheckOutTime.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-            this.lblCheckOutTime.Location = new Point(401, 108);
-            this.lblCheckOutTime.Name = "lblCheckOutTime";
-            this.lblCheckOutTime.Size = new Size(76, 17);
-            this.lblCheckOutTime.TabIndex = 7;
-            this.lblCheckOutTime.Text = "Out Time:";
+            lblCheckOutTime.AutoSize = true;
+            lblCheckOutTime.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            lblCheckOutTime.Location = new Point(458, 144);
+            lblCheckOutTime.Name = "lblCheckOutTime";
+            lblCheckOutTime.Size = new Size(84, 21);
+            lblCheckOutTime.TabIndex = 7;
+            lblCheckOutTime.Text = "Out Time:";
             // 
             // dtpCheckOutTime
             // 
-            this.dtpCheckOutTime.CustomFormat = "hh:mm tt";
-            this.dtpCheckOutTime.Font = new Font("Segoe UI", 9.5F);
-            this.dtpCheckOutTime.Format = DateTimePickerFormat.Custom;
-            this.dtpCheckOutTime.Location = new Point(401, 128);
-            this.dtpCheckOutTime.Name = "dtpCheckOutTime";
-            this.dtpCheckOutTime.ShowUpDown = true;
-            this.dtpCheckOutTime.Size = new Size(81, 24);
-            this.dtpCheckOutTime.TabIndex = 8;
+            dtpCheckOutTime.CustomFormat = "hh:mm tt";
+            dtpCheckOutTime.Font = new Font("Segoe UI", 9.5F);
+            dtpCheckOutTime.Format = DateTimePickerFormat.Custom;
+            dtpCheckOutTime.Location = new Point(458, 171);
+            dtpCheckOutTime.Margin = new Padding(3, 4, 3, 4);
+            dtpCheckOutTime.Name = "dtpCheckOutTime";
+            dtpCheckOutTime.ShowUpDown = true;
+            dtpCheckOutTime.Size = new Size(92, 29);
+            dtpCheckOutTime.TabIndex = 8;
             // 
             // lblTotalEstimate
             // 
-            this.lblTotalEstimate.AutoSize = true;
-            this.lblTotalEstimate.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
-            this.lblTotalEstimate.ForeColor = Color.FromArgb(0, 128, 105);
-            this.lblTotalEstimate.Location = new Point(28, 172);
-            this.lblTotalEstimate.Name = "lblTotalEstimate";
-            this.lblTotalEstimate.Size = new Size(228, 20);
-            this.lblTotalEstimate.TabIndex = 9;
-            this.lblTotalEstimate.Text = "Total (1 Night): PHP 2,500.00";
+            lblTotalEstimate.AutoSize = true;
+            lblTotalEstimate.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
+            lblTotalEstimate.ForeColor = Color.FromArgb(0, 128, 105);
+            lblTotalEstimate.Location = new Point(32, 229);
+            lblTotalEstimate.Name = "lblTotalEstimate";
+            lblTotalEstimate.Size = new Size(270, 25);
+            lblTotalEstimate.TabIndex = 9;
+            lblTotalEstimate.Text = "Total (1 Night): PHP 2,500.00";
             // 
             // btnConfirmBooking
             // 
-            this.btnConfirmBooking.BackColor = Color.FromArgb(184, 172, 102);
-            this.btnConfirmBooking.Cursor = Cursors.Hand;
-            this.btnConfirmBooking.FlatAppearance.BorderSize = 0;
-            this.btnConfirmBooking.FlatStyle = FlatStyle.Flat;
-            this.btnConfirmBooking.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-            this.btnConfirmBooking.ForeColor = Color.White;
-            this.btnConfirmBooking.Location = new Point(28, 212);
-            this.btnConfirmBooking.Name = "btnConfirmBooking";
-            this.btnConfirmBooking.Size = new Size(318, 38);
-            this.btnConfirmBooking.TabIndex = 10;
-            this.btnConfirmBooking.Text = "Confirm Reservation";
-            this.btnConfirmBooking.UseVisualStyleBackColor = false;
-            this.btnConfirmBooking.Click += new EventHandler(this.btnConfirmBooking_Click);
+            btnConfirmBooking.BackColor = Color.FromArgb(184, 172, 102);
+            btnConfirmBooking.Cursor = Cursors.Hand;
+            btnConfirmBooking.FlatAppearance.BorderSize = 0;
+            btnConfirmBooking.FlatStyle = FlatStyle.Flat;
+            btnConfirmBooking.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            btnConfirmBooking.ForeColor = Color.White;
+            btnConfirmBooking.Location = new Point(32, 283);
+            btnConfirmBooking.Margin = new Padding(3, 4, 3, 4);
+            btnConfirmBooking.Name = "btnConfirmBooking";
+            btnConfirmBooking.Size = new Size(363, 51);
+            btnConfirmBooking.TabIndex = 10;
+            btnConfirmBooking.Text = "Confirm Reservation";
+            btnConfirmBooking.UseVisualStyleBackColor = false;
+            btnConfirmBooking.Click += btnConfirmBooking_Click;
             // 
             // btnCancel
             // 
-            this.btnCancel.BackColor = Color.FromArgb(238, 236, 203);
-            this.btnCancel.Cursor = Cursors.Hand;
-            this.btnCancel.FlatAppearance.BorderSize = 0;
-            this.btnCancel.FlatStyle = FlatStyle.Flat;
-            this.btnCancel.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-            this.btnCancel.ForeColor = Color.FromArgb(20, 26, 40);
-            this.btnCancel.Location = new Point(358, 212);
-            this.btnCancel.Name = "btnCancel";
-            this.btnCancel.Size = new Size(124, 38);
-            this.btnCancel.TabIndex = 11;
-            this.btnCancel.Text = "Cancel";
-            this.btnCancel.UseVisualStyleBackColor = false;
-            this.btnCancel.Click += new EventHandler(this.btnCancel_Click);
+            btnCancel.BackColor = Color.FromArgb(238, 236, 203);
+            btnCancel.Cursor = Cursors.Hand;
+            btnCancel.FlatAppearance.BorderSize = 0;
+            btnCancel.FlatStyle = FlatStyle.Flat;
+            btnCancel.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            btnCancel.ForeColor = Color.FromArgb(20, 26, 40);
+            btnCancel.Location = new Point(409, 283);
+            btnCancel.Margin = new Padding(3, 4, 3, 4);
+            btnCancel.Name = "btnCancel";
+            btnCancel.Size = new Size(142, 51);
+            btnCancel.TabIndex = 11;
+            btnCancel.Text = "Cancel";
+            btnCancel.UseVisualStyleBackColor = false;
+            btnCancel.Click += btnCancel_Click;
             // 
             // GuestBookingModal
             // 
-            this.AutoScaleDimensions = new SizeF(7F, 15F);
-            this.AutoScaleMode = AutoScaleMode.Font;
-            this.BackColor = Color.White;
-            this.ClientSize = new Size(510, 274);
-            this.Controls.Add(this.btnCancel);
-            this.Controls.Add(this.btnConfirmBooking);
-            this.Controls.Add(this.lblTotalEstimate);
-            this.Controls.Add(this.dtpCheckOutTime);
-            this.Controls.Add(this.lblCheckOutTime);
-            this.Controls.Add(this.dtpCheckOutDate);
-            this.Controls.Add(this.lblCheckOutDate);
-            this.Controls.Add(this.dtpCheckInTime);
-            this.Controls.Add(this.lblCheckInTime);
-            this.Controls.Add(this.dtpCheckInDate);
-            this.Controls.Add(this.lblCheckInDate);
-            this.Controls.Add(this.pnlBanner);
-            this.FormBorderStyle = FormBorderStyle.FixedDialog;
-            this.MaximizeBox = false;
-            this.MinimizeBox = false;
-            this.Name = "GuestBookingModal";
-            this.StartPosition = FormStartPosition.CenterParent;
-            this.Text = "Reserve Room - InnovaStay";
-            this.pnlBanner.ResumeLayout(false);
-            this.pnlBanner.PerformLayout();
-            this.ResumeLayout(false);
-            this.PerformLayout();
+            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleMode = AutoScaleMode.Font;
+            BackColor = Color.White;
+            ClientSize = new Size(583, 365);
+            Controls.Add(btnCancel);
+            Controls.Add(btnConfirmBooking);
+            Controls.Add(lblTotalEstimate);
+            Controls.Add(dtpCheckOutTime);
+            Controls.Add(lblCheckOutTime);
+            Controls.Add(dtpCheckOutDate);
+            Controls.Add(lblCheckOutDate);
+            Controls.Add(dtpCheckInTime);
+            Controls.Add(lblCheckInTime);
+            Controls.Add(dtpCheckInDate);
+            Controls.Add(lblCheckInDate);
+            Controls.Add(pnlBanner);
+            FormBorderStyle = FormBorderStyle.FixedDialog;
+            Margin = new Padding(3, 4, 3, 4);
+            MaximizeBox = false;
+            MinimizeBox = false;
+            Name = "GuestBookingModal";
+            StartPosition = FormStartPosition.CenterParent;
+            Text = "Reserve Room - InnovaStay";
+            pnlBanner.ResumeLayout(false);
+            pnlBanner.PerformLayout();
+            ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
