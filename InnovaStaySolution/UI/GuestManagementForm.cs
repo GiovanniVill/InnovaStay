@@ -254,7 +254,6 @@ namespace UI
             }
             catch
             {
-                // If status is Checked-In on the grid, block safely
                 if (!string.IsNullOrWhiteSpace(gridStatus) &&
                     gridStatus.Contains("Check-In", StringComparison.OrdinalIgnoreCase))
                 {
@@ -308,6 +307,8 @@ namespace UI
             string address = GetCellString(row, "Address", "address");
             string age = GetCellString(row, "Age", "age");
             string dob = GetCellString(row, "Date of Birth", "date_of_birth", "DateOfBirth");
+            string idType = GetCellString(row, "ID Type", "id_type", "IdType");
+            string idNumber = GetCellString(row, "ID Number", "id_number", "IdNumber");
             string totalStays = GetCellString(row, "Total Stays");
             string room = GetCellString(row, "Room", "room_number", "RoomNumber");
             string roomType = GetCellString(row, "Room Type", "room_type", "RoomType");
@@ -327,6 +328,8 @@ namespace UI
                 contact: contact,
                 age: age,
                 dateOfBirth: dob,
+                idType: idType,
+                idNumber: idNumber,
                 room: room,
                 roomType: roomType,
                 checkIn: checkIn,

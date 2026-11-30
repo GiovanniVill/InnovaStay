@@ -11,13 +11,11 @@ namespace UI
     {
         private System.ComponentModel.IContainer components = null;
 
-        // InnovaStay Theme Colors
+        // InnovaStay Theme Colors (Matched to AdminDashboardForm)
+        private static readonly Color SidebarCream = Color.FromArgb(236, 232, 204);
         private static readonly Color DeepNavy = Color.FromArgb(20, 26, 40);
         private static readonly Color OliveGold = Color.FromArgb(184, 172, 102);
         private static readonly Color OliveDark = Color.FromArgb(145, 134, 75);
-        private static readonly Color NavCheckInGreen = Color.FromArgb(34, 110, 68);
-        private static readonly Color NavLogoutRed = Color.FromArgb(180, 55, 45);
-        private static readonly Color NavSubtleText = Color.FromArgb(195, 200, 212);
         private static readonly Color BorderColor = Color.FromArgb(228, 231, 236);
         private static readonly Color TextDark = Color.FromArgb(28, 34, 46);
         private static readonly Color TextMuted = Color.FromArgb(115, 122, 134);
@@ -63,20 +61,20 @@ namespace UI
 
             if (sidePanel == null) return;
 
-            sidePanel.BackColor = DeepNavy;
+            sidePanel.BackColor = SidebarCream;
 
             foreach (Control c in sidePanel.Controls)
             {
                 if (c is Label lbl)
                 {
                     lbl.ForeColor = lbl.Text.Contains("INNOVASTAY", StringComparison.OrdinalIgnoreCase)
-                        ? Color.White
-                        : NavSubtleText;
+                        ? DeepNavy
+                        : OliveDark;
                 }
             }
 
             int btnWidth = Math.Max(140, sidePanel.ClientSize.Width - 28);
-            int y = 115;
+            int y = 100;
 
             void ApplyNavButtonStyle(Button? btn, Color backColor, bool isLogout = false)
             {
@@ -87,7 +85,7 @@ namespace UI
                 btn.BackColor = backColor;
                 btn.ForeColor = Color.White;
                 btn.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-                btn.Size = new Size(btnWidth, 42);
+                btn.Size = new Size(btnWidth, 40);
                 btn.Cursor = Cursors.Hand;
 
                 if (isLogout)
@@ -99,14 +97,14 @@ namespace UI
                 {
                     btn.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
                     btn.Location = new Point(14, y);
-                    y += 52;
+                    y += 50;
                 }
             }
 
             ApplyNavButtonStyle(btnDashboard, OliveGold);
             ApplyNavButtonStyle(btnBilling, OliveGold);
-            ApplyNavButtonStyle(btnCheckInOut, NavCheckInGreen);
-            ApplyNavButtonStyle(btnLogout, NavLogoutRed, isLogout: true);
+            ApplyNavButtonStyle(btnCheckInOut, OliveGold);
+            ApplyNavButtonStyle(btnLogout, DangerRed, isLogout: true);
         }
 
         private void DgvActivity_CellFormatting(object? sender, DataGridViewCellFormattingEventArgs e)
@@ -232,6 +230,7 @@ namespace UI
             // 
             lblBrandTitle.AutoSize = true;
             lblBrandTitle.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
+            lblBrandTitle.ForeColor = Color.FromArgb(20, 26, 40);
             lblBrandTitle.Location = new Point(20, 22);
             lblBrandTitle.Name = "lblBrandTitle";
             lblBrandTitle.Size = new Size(149, 30);
@@ -242,6 +241,7 @@ namespace UI
             // 
             lblBrandSub.AutoSize = true;
             lblBrandSub.Font = new Font("Segoe UI", 8.25F, FontStyle.Bold);
+            lblBrandSub.ForeColor = Color.FromArgb(145, 134, 75);
             lblBrandSub.Location = new Point(22, 52);
             lblBrandSub.Name = "lblBrandSub";
             lblBrandSub.Size = new Size(123, 13);
@@ -250,6 +250,7 @@ namespace UI
             // 
             // btnDashboard
             // 
+            btnDashboard.BackColor = Color.FromArgb(184, 172, 102);
             btnDashboard.Cursor = Cursors.Hand;
             btnDashboard.FlatAppearance.BorderSize = 0;
             btnDashboard.FlatStyle = FlatStyle.Flat;
@@ -265,6 +266,7 @@ namespace UI
             // 
             // btnBilling
             // 
+            btnBilling.BackColor = Color.FromArgb(184, 172, 102);
             btnBilling.Cursor = Cursors.Hand;
             btnBilling.FlatAppearance.BorderSize = 0;
             btnBilling.FlatStyle = FlatStyle.Flat;
@@ -280,13 +282,13 @@ namespace UI
             // 
             // btnCheckInOut
             // 
-            btnCheckInOut.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            btnCheckInOut.BackColor = Color.FromArgb(184, 172, 102);
             btnCheckInOut.Cursor = Cursors.Hand;
             btnCheckInOut.FlatAppearance.BorderSize = 0;
             btnCheckInOut.FlatStyle = FlatStyle.Flat;
             btnCheckInOut.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
             btnCheckInOut.ForeColor = Color.White;
-            btnCheckInOut.Location = new Point(16, 216);
+            btnCheckInOut.Location = new Point(16, 200);
             btnCheckInOut.Name = "btnCheckInOut";
             btnCheckInOut.Size = new Size(178, 40);
             btnCheckInOut.TabIndex = 3;
@@ -297,6 +299,7 @@ namespace UI
             // btnLogout
             // 
             btnLogout.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            btnLogout.BackColor = Color.FromArgb(220, 53, 69);
             btnLogout.Cursor = Cursors.Hand;
             btnLogout.FlatAppearance.BorderSize = 0;
             btnLogout.FlatStyle = FlatStyle.Flat;

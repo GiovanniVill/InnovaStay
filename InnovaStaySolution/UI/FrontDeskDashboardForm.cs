@@ -38,17 +38,32 @@ namespace UI
             try
             {
                 _liveRooms = _roomController.GetAllRooms() ?? new List<RoomModel>();
+                _liveReservations = _reservationController.GetActiveStays() ?? new List<ReservationModel>();
 
                 int totalRooms = Math.Max(1, _liveRooms.Count);
-                _availableCount = _liveRooms.Count(r => string.Equals(r.Status, "Available", StringComparison.OrdinalIgnoreCase));
-                _checkedInCount = _liveRooms.Count(r => string.Equals(r.Status, "Occupied", StringComparison.OrdinalIgnoreCase));
-                int reservedCount = _liveRooms.Count(r => string.Equals(r.Status, "Reserved", StringComparison.OrdinalIgnoreCase));
+                _availableCount = _liveRooms.Count(r =>
+                    string.Equals(r.Status?.Trim(), "Available", StringComparison.OrdinalIgnoreCase));
+
+                int occupiedRooms = _liveRooms.Count(r =>
+                    string.Equals(r.Status?.Trim(), "Occupied", StringComparison.OrdinalIgnoreCase) ||
+                    string.Equals(r.Status?.Trim(), "Checked-In", StringComparison.OrdinalIgnoreCase) ||
+                    string.Equals(r.Status?.Trim(), "CheckedIn", StringComparison.OrdinalIgnoreCase));
+
+                int checkedInReservations = _liveReservations.Count(r =>
+                    string.Equals(r.Status?.Trim(), "Checked-In", StringComparison.OrdinalIgnoreCase) ||
+                    string.Equals(r.Status?.Trim(), "CheckedIn", StringComparison.OrdinalIgnoreCase) ||
+                    string.Equals(r.Status?.Trim(), "Occupied", StringComparison.OrdinalIgnoreCase));
+
+                _checkedInCount = Math.Max(occupiedRooms, checkedInReservations);
+
+                int reservedCount = _liveRooms.Count(r =>
+                    string.Equals(r.Status?.Trim(), "Reserved", StringComparison.OrdinalIgnoreCase));
 
                 _occupancyPercent = (int)Math.Round(((double)(_checkedInCount + reservedCount) / totalRooms) * 100);
 
-                _liveReservations = _reservationController.GetActiveStays() ?? new List<ReservationModel>();
                 _checkedOutToday = _liveReservations.Count(r =>
-                    string.Equals(r.Status, "Checked-Out", StringComparison.OrdinalIgnoreCase) &&
+                    (string.Equals(r.Status?.Trim(), "Checked-Out", StringComparison.OrdinalIgnoreCase) ||
+                     string.Equals(r.Status?.Trim(), "CheckedOut", StringComparison.OrdinalIgnoreCase)) &&
                     r.CheckOutDate.Date == DateTime.Today);
 
                 dgvActivity.Rows.Clear();

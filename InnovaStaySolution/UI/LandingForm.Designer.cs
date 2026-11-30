@@ -138,7 +138,7 @@ namespace UI
                 _btnClearCart = new Button
                 {
                     Text = "Clear Cart",
-                    Size = new Size(92, 32),
+                    Size = new Size(98, 32),
                     BackColor = Color.FromArgb(62, 70, 88),
                     ForeColor = Color.White,
                     FlatStyle = FlatStyle.Flat,
@@ -151,7 +151,7 @@ namespace UI
                 _btnCheckoutCart = new Button
                 {
                     Text = "Reserve Selected Rooms",
-                    Size = new Size(188, 32),
+                    Size = new Size(232, 32),
                     BackColor = OliveGold,
                     ForeColor = Color.White,
                     FlatStyle = FlatStyle.Flat,
@@ -239,8 +239,13 @@ namespace UI
 
                 if (_btnCheckoutCart != null && _btnClearCart != null)
                 {
-                    _btnCheckoutCart.Left = _pnlRoomCart.Width - _btnCheckoutCart.Width - 14;
+                    _btnCheckoutCart.Width = 232;
+                    _btnCheckoutCart.Left = _pnlRoomCart.Width - _btnCheckoutCart.Width - 16;
+                    _btnCheckoutCart.Top = 10;
+
+                    _btnClearCart.Width = 98;
                     _btnClearCart.Left = _btnCheckoutCart.Left - _btnClearCart.Width - 10;
+                    _btnClearCart.Top = 10;
                 }
 
                 cardsTop = _pnlRoomCart.Bottom + 14;

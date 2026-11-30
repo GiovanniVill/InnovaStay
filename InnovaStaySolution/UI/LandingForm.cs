@@ -15,6 +15,8 @@ namespace UI
         private List<RoomModel> _allRooms = new List<RoomModel>();
         private readonly List<RoomModel> _selectedRoomCart = new List<RoomModel>();
         private bool _isShowingInvalidWindowWarning = false;
+        private bool _stayWindowModified = false;
+        private bool _isInitializingDefaults = false;
 
         public LandingForm()
         {
@@ -25,27 +27,68 @@ namespace UI
 
         private void LandingForm_Load(object sender, EventArgs e)
         {
-            cmbSearchRoomType.SelectedIndex = 0;
+            _isInitializingDefaults = true;
+            try
+            {
+                cmbSearchRoomType.SelectedIndex = 0;
 
-            DateTime now = DateTime.Now;
-            DateTime today = now.Date;
-            DateTime tomorrow = today.AddDays(1);
+                if (_nudAdults != null) _nudAdults.Value = 1;
+                if (_nudChildren != null) _nudChildren.Value = 0;
+                if (_nudRoomsWanted != null) _nudRoomsWanted.Value = 1;
 
-            dtpCheckInDate.MinDate = today;
-            dtpCheckInDate.Value = today;
-            dtpCheckInTime.Value = now;
+                DateTime now = DateTime.Now;
+                DateTime today = now.Date;
+                DateTime tomorrow = today.AddDays(1);
 
-            dtpCheckOutDate.MinDate = tomorrow;
-            dtpCheckOutDate.Value = tomorrow;
-            dtpCheckOutTime.Value = now;
+                dtpCheckInDate.ShowCheckBox = false;
+                dtpCheckInDate.MinDate = today;
+                dtpCheckInDate.Value = today;
+
+                dtpCheckInTime.ShowCheckBox = false;
+                dtpCheckInTime.Value = now;
+
+                dtpCheckOutDate.ShowCheckBox = false;
+                dtpCheckOutDate.MinDate = tomorrow;
+                dtpCheckOutDate.Value = tomorrow;
+
+                dtpCheckOutTime.ShowCheckBox = false;
+                dtpCheckOutTime.Value = now;
+
+                _stayWindowModified = false;
+            }
+            finally
+            {
+                _isInitializingDefaults = false;
+            }
 
             dtpCheckInDate.ValueChanged += (s, ev) =>
             {
+                if (_isInitializingDefaults) return;
+                _stayWindowModified = true;
+
                 DateTime minOut = dtpCheckInDate.Value.Date.AddDays(1);
                 if (dtpCheckOutDate.MinDate != minOut)
                     dtpCheckOutDate.MinDate = minOut;
                 if (dtpCheckOutDate.Value.Date < minOut)
                     dtpCheckOutDate.Value = minOut;
+            };
+
+            dtpCheckInTime.ValueChanged += (s, ev) =>
+            {
+                if (!_isInitializingDefaults)
+                    _stayWindowModified = true;
+            };
+
+            dtpCheckOutDate.ValueChanged += (s, ev) =>
+            {
+                if (!_isInitializingDefaults)
+                    _stayWindowModified = true;
+            };
+
+            dtpCheckOutTime.ValueChanged += (s, ev) =>
+            {
+                if (!_isInitializingDefaults)
+                    _stayWindowModified = true;
             };
 
             this.VisibleChanged += (s, ev) =>
@@ -56,6 +99,11 @@ namespace UI
 
             LoadAvailableRoomCards(suppressWarning: true);
             CenterLandingSections();
+        }
+
+        private bool HasStayWindowSelected()
+        {
+            return _stayWindowModified;
         }
 
         private void HandleRoomsWantedChanged()
@@ -126,8 +174,8 @@ namespace UI
                 return;
             }
 
-            DateTime checkIn = GetSelectedCheckIn();
-            DateTime checkOut = GetSelectedCheckOut();
+            DateTime checkIn = HasStayWindowSelected() ? GetSelectedCheckIn() : DateTime.Now;
+            DateTime checkOut = HasStayWindowSelected() ? GetSelectedCheckOut() : DateTime.Today.AddDays(1).AddHours(12);
 
             using var detailsForm = new ReservationDetailsForm(
                 _selectedRoomCart.ToList(),
@@ -157,7 +205,7 @@ namespace UI
                 .AddMinutes(dtpCheckOutTime.Value.Minute);
         }
 
-        private (HashSet<int> ReservedRoomIds, HashSet<int> CheckedInRoomIds) GetRoomStatusSetsForWindow(DateTime checkIn, DateTime checkOut)
+        private (HashSet<int> ReservedRoomIds, HashSet<int> CheckedInRoomIds) GetRoomStatusSetsForWindow(DateTime checkIn, DateTime checkOut, bool filterByWindow)
         {
             var reservedRoomIds = new HashSet<int>();
             var checkedInRoomIds = new HashSet<int>();
@@ -205,7 +253,7 @@ namespace UI
                     status.Equals("Confirmed", StringComparison.OrdinalIgnoreCase) ||
                     status.Equals("Pending", StringComparison.OrdinalIgnoreCase))
                 {
-                    if (res.CheckInDate < checkOut && res.CheckOutDate > checkIn)
+                    if (!filterByWindow || (res.CheckInDate < checkOut && res.CheckOutDate > checkIn))
                     {
                         reservedRoomIds.Add(res.RoomId);
                     }
@@ -267,29 +315,33 @@ namespace UI
 
         private void LoadAvailableRoomCards(bool suppressWarning = false)
         {
+            bool hasStayWindow = HasStayWindowSelected();
             DateTime checkIn = GetSelectedCheckIn();
             DateTime checkOut = GetSelectedCheckOut();
 
-            if (dtpCheckInDate.Value.Date < DateTime.Today)
+            if (hasStayWindow)
             {
-                ShowInvalidStayWindowWarning("Check-in date cannot be a past date.", suppressWarning);
-                return;
-            }
+                if (dtpCheckInDate.Value.Date < DateTime.Today)
+                {
+                    ShowInvalidStayWindowWarning("Check-in date cannot be a past date.", suppressWarning);
+                    return;
+                }
 
-            if (dtpCheckOutDate.Value.Date < DateTime.Today)
-            {
-                ShowInvalidStayWindowWarning("Check-out date cannot be a past date.", suppressWarning);
-                return;
-            }
+                if (dtpCheckOutDate.Value.Date < DateTime.Today)
+                {
+                    ShowInvalidStayWindowWarning("Check-out date cannot be a past date.", suppressWarning);
+                    return;
+                }
 
-            if (checkOut <= checkIn)
-            {
-                ShowInvalidStayWindowWarning("Check-out date and time must be later than check-in date and time.", suppressWarning);
-                return;
+                if (checkOut <= checkIn)
+                {
+                    ShowInvalidStayWindowWarning("Check-out date and time must be later than check-in date and time.", suppressWarning);
+                    return;
+                }
             }
 
             _allRooms = _roomController.GetAllRooms() ?? new List<RoomModel>();
-            var (reservedRoomIds, checkedInRoomIds) = GetRoomStatusSetsForWindow(checkIn, checkOut);
+            var (reservedRoomIds, checkedInRoomIds) = GetRoomStatusSetsForWindow(checkIn, checkOut, hasStayWindow);
 
             _selectedRoomCart.RemoveAll(c =>
             {
@@ -300,19 +352,18 @@ namespace UI
             });
 
             string typeFilter = cmbSearchRoomType.SelectedItem?.ToString() ?? "All Room Types";
-            int totalGuests = GetTotalGuestsRequested();
-            int roomsWanted = GetRoomsWanted();
-            int minGuestsPerRoom = (int)Math.Ceiling((double)totalGuests / roomsWanted);
 
             var filtered = _allRooms
                 .Where(r => !string.Equals(r.Status, "Maintenance", StringComparison.OrdinalIgnoreCase)
                           && !string.Equals(r.Status, "Out of Service", StringComparison.OrdinalIgnoreCase))
                 .Where(r => !IsRoomCheckedInOrOccupied(r, checkedInRoomIds))
                 .Where(r => typeFilter == "All Room Types" || string.Equals(r.RoomType, typeFilter, StringComparison.OrdinalIgnoreCase))
-                .Where(r => RoomMaintenanceForm.ResolveRoomSpecs(r).MaxGuests >= minGuestsPerRoom)
                 .ToList();
 
-            lblFeaturedTitle.Text = $"Available Rooms ({checkIn:MMM dd, hh:mm tt} → {checkOut:MMM dd, hh:mm tt})";
+            lblFeaturedTitle.Text = hasStayWindow
+                ? $"Available Rooms ({checkIn:MMM dd, hh:mm tt} → {checkOut:MMM dd, hh:mm tt})"
+                : "Available Rooms & Suites";
+
             flpFeaturedRooms.Controls.Clear();
             RefreshRoomCartBar();
 
@@ -320,7 +371,7 @@ namespace UI
             {
                 var emptyLbl = new Label
                 {
-                    Text = "No rooms match your selected date, time, room tier, and guest count.",
+                    Text = "No rooms match your selected criteria.",
                     Font = new Font("Segoe UI", 10.5F),
                     ForeColor = Color.FromArgb(95, 102, 114),
                     AutoSize = true,
@@ -330,6 +381,11 @@ namespace UI
                 CenterLandingSections();
                 return;
             }
+
+            int totalGuests = GetTotalGuestsRequested();
+            int roomsWanted = GetRoomsWanted();
+            DateTime effectiveCheckIn = hasStayWindow ? checkIn : DateTime.Now;
+            DateTime effectiveCheckOut = hasStayWindow ? checkOut : DateTime.Today.AddDays(1).AddHours(12);
 
             foreach (var room in filtered)
             {
@@ -472,8 +528,8 @@ namespace UI
                     {
                         using var detailsForm = new ReservationDetailsForm(
                             new[] { room },
-                            checkIn,
-                            checkOut,
+                            effectiveCheckIn,
+                            effectiveCheckOut,
                             totalGuests);
 
                         if (detailsForm.ShowDialog(this) == DialogResult.OK)
@@ -527,6 +583,7 @@ namespace UI
 
         private void btnHeroSearch_Click(object sender, EventArgs e)
         {
+            _stayWindowModified = true;
             LoadAvailableRoomCards();
             pnlMainScroll.ScrollControlIntoView(lblFeaturedTitle);
         }
