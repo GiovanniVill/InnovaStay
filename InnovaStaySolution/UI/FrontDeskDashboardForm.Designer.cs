@@ -251,12 +251,13 @@ namespace UI
             // 
             // btnDashboard
             // 
+            btnDashboard.BackColor = Color.Olive;
             btnDashboard.Cursor = Cursors.Hand;
             btnDashboard.FlatAppearance.BorderSize = 0;
             btnDashboard.FlatStyle = FlatStyle.Flat;
             btnDashboard.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
             btnDashboard.ForeColor = Color.White;
-            btnDashboard.Location = new Point(18, 133);
+            btnDashboard.Location = new Point(18, 129);
             btnDashboard.Margin = new Padding(3, 4, 3, 4);
             btnDashboard.Name = "btnDashboard";
             btnDashboard.Size = new Size(203, 53);
@@ -267,12 +268,13 @@ namespace UI
             // 
             // btnBilling
             // 
+            btnBilling.BackColor = Color.Olive;
             btnBilling.Cursor = Cursors.Hand;
             btnBilling.FlatAppearance.BorderSize = 0;
             btnBilling.FlatStyle = FlatStyle.Flat;
             btnBilling.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
             btnBilling.ForeColor = Color.White;
-            btnBilling.Location = new Point(18, 200);
+            btnBilling.Location = new Point(18, 196);
             btnBilling.Margin = new Padding(3, 4, 3, 4);
             btnBilling.Name = "btnBilling";
             btnBilling.Size = new Size(203, 53);
@@ -284,12 +286,13 @@ namespace UI
             // btnCheckInOut
             // 
             btnCheckInOut.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            btnCheckInOut.BackColor = Color.Olive;
             btnCheckInOut.Cursor = Cursors.Hand;
             btnCheckInOut.FlatAppearance.BorderSize = 0;
             btnCheckInOut.FlatStyle = FlatStyle.Flat;
             btnCheckInOut.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
             btnCheckInOut.ForeColor = Color.White;
-            btnCheckInOut.Location = new Point(18, 288);
+            btnCheckInOut.Location = new Point(18, 257);
             btnCheckInOut.Margin = new Padding(3, 4, 3, 4);
             btnCheckInOut.Name = "btnCheckInOut";
             btnCheckInOut.Size = new Size(203, 53);
@@ -301,6 +304,7 @@ namespace UI
             // btnLogout
             // 
             btnLogout.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            btnLogout.BackColor = Color.Crimson;
             btnLogout.Cursor = Cursors.Hand;
             btnLogout.FlatAppearance.BorderSize = 0;
             btnLogout.FlatStyle = FlatStyle.Flat;
