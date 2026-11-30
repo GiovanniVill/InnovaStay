@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Data;
 using System.Drawing;
+using System.Globalization;
 using System.Linq;
 using System.Reflection;
 using System.Windows.Forms;
@@ -14,6 +15,7 @@ namespace UI
     public sealed partial class CheckInOutForm : Form
     {
         private const string FallbackConnectionString = @"Server=(localdb)\MSSQLLocalDB;Database=InnovaStayDB;Trusted_Connection=True;TrustServerCertificate=True;";
+        private const decimal ReservationFeeDeduction = 1000.00m;
 
         private readonly GuestController _guestController;
         private readonly RoomController _roomController;
@@ -72,6 +74,7 @@ namespace UI
             public DateTime CheckInDate { get; set; }
             public DateTime CheckOutDate { get; set; }
             public decimal TotalAmount { get; set; }
+            public decimal DisplayTotal { get; set; }
             public string Status { get; set; } = "";
             public List<ReservationModel> Reservations { get; set; } = new List<ReservationModel>();
         }
@@ -87,6 +90,13 @@ namespace UI
             public string? Contact { get; set; }
         }
 
+        private sealed class DbPaymentCheckResult
+        {
+            public bool IsPaidInDatabase { get; set; }
+            public decimal RemainingBalance { get; set; }
+            public string Reason { get; set; } = "";
+        }
+
         public CheckInOutForm(int initialTabIndex = 0)
         {
             InitializeComponent();
@@ -97,6 +107,11 @@ namespace UI
 
             if (initialTabIndex >= 0 && initialTabIndex < tabControl.TabPages.Count)
                 tabControl.SelectedIndex = initialTabIndex;
+
+            dgvCheckInBookings.SelectionChanged += DgvCheckInBookings_SelectionChanged;
+            dgvCheckInBookings.CellClick += (s, e) => UpdateReservationSummaryFromSelection();
+            dgvActiveStays.SelectionChanged += DgvActiveStays_SelectionChanged;
+            dgvActiveStays.CellClick += (s, e) => UpdateSelectedStayCard();
 
             txtPhysicalIdNumber.TextChanged += (s, e) =>
             {
@@ -220,13 +235,11 @@ namespace UI
 
                     guestLookup.TryGetValue(first.GuestId, out var g);
 
-                    string guestName = !string.IsNullOrWhiteSpace(first.GuestName)
-                        ? first.GuestName.Trim()
-                        : (g != null
-                            ? (!string.IsNullOrWhiteSpace(g.FullName)
-                                ? g.FullName.Trim()
-                                : string.Join(" ", new[] { g.FirstName, g.MiddleName, g.LastName }.Where(x => !string.IsNullOrWhiteSpace(x))))
-                            : $"Guest #{first.GuestId}");
+                    string guestName = g != null
+                        ? (!string.IsNullOrWhiteSpace(g.FullName)
+                            ? g.FullName.Trim()
+                            : string.Join(" ", new[] { g.FirstName, g.MiddleName, g.LastName }.Where(x => !string.IsNullOrWhiteSpace(x))))
+                        : (!string.IsNullOrWhiteSpace(first.GuestName) ? first.GuestName.Trim() : $"Guest #{first.GuestId}");
 
                     string contact = GetOptionalString(first, "ContactNumber", "PhoneNumber")
                         ?? g?.PhoneNumber
@@ -302,6 +315,13 @@ namespace UI
                     var items = grp.OrderBy(x => x.ReservationId).ToList();
                     var first = items[0];
 
+                    guestLookup.TryGetValue(first.GuestId, out var g);
+                    string resolvedGuestName = g != null
+                        ? (!string.IsNullOrWhiteSpace(g.FullName)
+                            ? g.FullName.Trim()
+                            : string.Join(" ", new[] { g.FirstName, g.MiddleName, g.LastName }.Where(x => !string.IsNullOrWhiteSpace(x))))
+                        : (!string.IsNullOrWhiteSpace(first.GuestName) ? first.GuestName.Trim() : $"Guest #{first.GuestId}");
+
                     var roomNums = items
                         .Select(x => string.IsNullOrWhiteSpace(x.RoomNumber) ? $"#{x.RoomId}" : $"#{x.RoomNumber.Trim()}")
                         .Distinct(StringComparer.OrdinalIgnoreCase)
@@ -312,20 +332,27 @@ namespace UI
                         .Distinct(StringComparer.OrdinalIgnoreCase)
                         .ToList();
 
+                    string bookingDisplay = items.Count == 1
+                        ? first.ReservationId.ToString()
+                        : string.Join(", ", items.Select(x => x.ReservationId));
+
+                    decimal rawTotal = items.Sum(x => x.TotalAmount);
+                    var groupCheck = CheckDatabasePaymentForStayGroup(items, bookingDisplay);
+                    decimal displayTotal = groupCheck.IsPaidInDatabase ? 0m : groupCheck.RemainingBalance;
+
                     return new ActiveStayGroupRow
                     {
                         GroupKey = grp.Key,
                         PrimaryReservationId = first.ReservationId,
-                        BookingNoDisplay = items.Count == 1
-                            ? first.ReservationId.ToString()
-                            : string.Join(", ", items.Select(x => x.ReservationId)),
+                        BookingNoDisplay = bookingDisplay,
                         GuestId = first.GuestId,
-                        GuestName = string.IsNullOrWhiteSpace(first.GuestName) ? $"Guest #{first.GuestId}" : first.GuestName.Trim(),
+                        GuestName = resolvedGuestName,
                         RoomsDisplay = string.Join(", ", roomNums),
                         RoomTypesDisplay = string.Join(" / ", roomTypes),
                         CheckInDate = first.CheckInDate,
                         CheckOutDate = first.CheckOutDate,
-                        TotalAmount = items.Sum(x => x.TotalAmount),
+                        TotalAmount = rawTotal,
+                        DisplayTotal = displayTotal,
                         Status = first.Status,
                         Reservations = items
                     };
@@ -380,15 +407,25 @@ namespace UI
             if (dgvCheckInBookings.Columns.Contains("CheckOut"))
                 dgvCheckInBookings.Columns["CheckOut"].HeaderText = "Check-Out";
 
+            if (dgvCheckInBookings.Rows.Count > 0 && dgvCheckInBookings.CurrentRow == null)
+            {
+                dgvCheckInBookings.CurrentCell = dgvCheckInBookings.Rows[0].Cells[
+                    dgvCheckInBookings.Columns.Contains("BookingNo") ? dgvCheckInBookings.Columns["BookingNo"].Index : 0];
+            }
+
             UpdateReservationSummaryFromSelection();
         }
 
         private CheckInBookingRow? GetSelectedArrivalRow()
         {
-            if (dgvCheckInBookings.CurrentRow == null || dgvCheckInBookings.CurrentRow.Index < 0)
+            if (dgvCheckInBookings.Rows.Count == 0)
                 return null;
 
-            string bookingText = dgvCheckInBookings.CurrentRow.Cells["BookingNo"]?.Value?.ToString() ?? "";
+            DataGridViewRow? targetRow = (dgvCheckInBookings.CurrentRow != null && dgvCheckInBookings.CurrentRow.Index >= 0)
+                ? dgvCheckInBookings.CurrentRow
+                : dgvCheckInBookings.Rows[0];
+
+            string bookingText = targetRow?.Cells["BookingNo"]?.Value?.ToString() ?? "";
             if (string.IsNullOrWhiteSpace(bookingText))
                 return null;
 
@@ -433,7 +470,7 @@ namespace UI
                 if (row.GuestId > 0)
                 {
                     using var guestCmd = new SqlCommand(
-                        "SELECT TOP 1 * FROM dbo.tbl_Guests WHERE [guest_id] = @GuestId;",
+                        "SELECT TOP 1 * FROM [dbo].[tbl_Guests] WHERE [guest_id] = @GuestId;",
                         conn);
                     guestCmd.Parameters.Add("@GuestId", SqlDbType.Int).Value = row.GuestId;
                     using var reader = guestCmd.ExecuteReader();
@@ -446,26 +483,14 @@ namespace UI
                     foreach (var res in row.Reservations)
                     {
                         if (res.ReservationId <= 0) continue;
-                        foreach (string resKeyCol in new[] { "ReservationId", "reservation_id" })
-                        {
-                            try
-                            {
-                                using var resCmd = new SqlCommand(
-                                    $"SELECT TOP 1 * FROM dbo.Reservations WHERE [{resKeyCol}] = @ReservationId;",
-                                    conn);
-                                resCmd.Parameters.Add("@ReservationId", SqlDbType.Int).Value = res.ReservationId;
-                                using var reader = resCmd.ExecuteReader();
-                                if (reader.Read())
-                                {
-                                    PopulateDetailsFromReader(reader, details);
-                                    break;
-                                }
-                            }
-                            catch
-                            {
-                                // Try next key column
-                            }
-                        }
+                        using var resCmd = new SqlCommand(
+                            "SELECT TOP 1 * FROM [dbo].[Reservations] WHERE [ReservationId] = @ReservationId;",
+                            conn);
+                        resCmd.Parameters.Add("@ReservationId", SqlDbType.Int).Value = res.ReservationId;
+                        using var reader = resCmd.ExecuteReader();
+                        if (reader.Read())
+                            PopulateDetailsFromReader(reader, details);
+
                         if (!string.IsNullOrWhiteSpace(details.IdNumber))
                             break;
                     }
@@ -495,16 +520,12 @@ namespace UI
                     details.IdType = strVal;
                 }
                 else if (col.Equals("id_number", StringComparison.OrdinalIgnoreCase) ||
-                         col.Equals("IdNumber", StringComparison.OrdinalIgnoreCase) ||
-                         col.Equals("IdNo", StringComparison.OrdinalIgnoreCase) ||
-                         col.Equals("GovernmentId", StringComparison.OrdinalIgnoreCase) ||
-                         col.Equals("ValidId", StringComparison.OrdinalIgnoreCase))
+                         col.Equals("IdNumber", StringComparison.OrdinalIgnoreCase))
                 {
                     if (string.IsNullOrWhiteSpace(details.IdNumber))
                         details.IdNumber = strVal;
                 }
-                else if (col.Equals("date_of_birth", StringComparison.OrdinalIgnoreCase) ||
-                         col.Contains("Birth", StringComparison.OrdinalIgnoreCase))
+                else if (col.Equals("date_of_birth", StringComparison.OrdinalIgnoreCase))
                 {
                     details.BirthDateText = val is DateTime dt ? dt.ToString("MM/dd/yyyy") : strVal;
                 }
@@ -754,7 +775,7 @@ namespace UI
                 RoomType = r.RoomTypesDisplay,
                 CheckIn = r.CheckInDate.ToString("MMM dd, yyyy hh:mm tt"),
                 CheckOut = r.CheckOutDate.ToString("MMM dd, yyyy hh:mm tt"),
-                Total = $"PHP {r.TotalAmount:N2}",
+                Total = $"PHP {r.DisplayTotal:N2}",
                 Status = r.Status
             }).ToList();
 
@@ -774,10 +795,14 @@ namespace UI
 
         private ActiveStayGroupRow? GetSelectedActiveStay()
         {
-            if (dgvActiveStays.CurrentRow == null || dgvActiveStays.CurrentRow.Index < 0)
+            if (dgvActiveStays.Rows.Count == 0)
                 return null;
 
-            string bookingText = dgvActiveStays.CurrentRow.Cells["BookingNo"]?.Value?.ToString() ?? "";
+            DataGridViewRow? targetRow = (dgvActiveStays.CurrentRow != null && dgvActiveStays.CurrentRow.Index >= 0)
+                ? dgvActiveStays.CurrentRow
+                : dgvActiveStays.Rows[0];
+
+            string bookingText = targetRow?.Cells["BookingNo"]?.Value?.ToString() ?? "";
             if (string.IsNullOrWhiteSpace(bookingText))
                 return null;
 
@@ -802,11 +827,112 @@ namespace UI
 
             lblOutGuestValue.Text = stay.GuestName;
             lblOutRoomValue.Text = $"{stay.RoomsDisplay} ({stay.RoomTypesDisplay})";
-            lblOutStayValue.Text = $"{stay.CheckInDate:MMM dd, hh:mm tt}  →  {stay.CheckOutDate:MMM dd, hh:mm tt}  |  Total: PHP {stay.TotalAmount:N2}";
+            lblOutStayValue.Text = $"{stay.CheckInDate:MMM dd, hh:mm tt}  →  {stay.CheckOutDate:MMM dd, hh:mm tt}  |  Total: PHP {stay.DisplayTotal:N2}";
         }
 
         private void TxtCheckOutLookup_TextChanged(object? sender, EventArgs e) => FilterActiveStaysGrid();
         private void BtnSearchCheckOut_Click(object? sender, EventArgs e) => FilterActiveStaysGrid();
+
+        private static DbPaymentCheckResult CheckDatabasePaymentForStayGroup(List<ReservationModel> reservations, string bookingDisplay)
+        {
+            var resIds = reservations.Select(r => r.ReservationId).Where(id => id > 0).Distinct().ToList();
+            decimal roomCharges = reservations.Sum(r => Math.Max(0m, r.TotalAmount));
+            decimal otherCharges = 0m;
+            decimal settlementPaid = 0m;
+            bool hasSettlementRow = false;
+            bool skippedInitialReservationFee = false;
+
+            try
+            {
+                using var conn = new SqlConnection(FallbackConnectionString);
+                conn.Open();
+
+                if (resIds.Count > 0)
+                {
+                    var pNames = resIds.Select((_, i) => $"@r{i}").ToList();
+
+                    using (var resCmd = new SqlCommand(
+                        $"SELECT COALESCE(SUM([TotalAmount]), 0) FROM [dbo].[Reservations] WHERE [ReservationId] IN ({string.Join(", ", pNames)});",
+                        conn))
+                    {
+                        for (int i = 0; i < resIds.Count; i++)
+                            resCmd.Parameters.Add(pNames[i], SqlDbType.Int).Value = resIds[i];
+                        decimal dbSum = Convert.ToDecimal(resCmd.ExecuteScalar() ?? 0m);
+                        if (dbSum > 0m) roomCharges = dbSum;
+                    }
+
+                    using (var chgCmd = new SqlCommand(
+                        $"SELECT COALESCE(SUM([Amount]), 0) FROM [dbo].[tbl_RoomCharges] WHERE [ReservationId] IN ({string.Join(", ", pNames)});",
+                        conn))
+                    {
+                        for (int i = 0; i < resIds.Count; i++)
+                            chgCmd.Parameters.Add(pNames[i], SqlDbType.Int).Value = resIds[i];
+                        otherCharges = Convert.ToDecimal(chgCmd.ExecuteScalar() ?? 0m);
+                    }
+
+                    using (var payCmd = new SqlCommand($@"
+                        SELECT [PaymentMethod], [AmountPaid], [PaymentStatus]
+                        FROM [dbo].[tbl_Payments]
+                        WHERE [ReservationId] IN ({string.Join(", ", pNames)})
+                        ORDER BY [PaymentId] ASC;",
+                        conn))
+                    {
+                        for (int i = 0; i < resIds.Count; i++)
+                            payCmd.Parameters.Add(pNames[i], SqlDbType.Int).Value = resIds[i];
+
+                        using var reader = payCmd.ExecuteReader();
+                        while (reader.Read())
+                        {
+                            string method = reader.IsDBNull(0) ? "" : reader.GetString(0).Trim();
+                            decimal amt = reader.IsDBNull(1) ? 0m : Convert.ToDecimal(reader.GetValue(1));
+                            string payStatus = reader.IsDBNull(2) ? "Paid" : reader.GetString(2).Trim();
+
+                            if (amt <= 0m || payStatus.Equals("Failed", StringComparison.OrdinalIgnoreCase) || payStatus.Equals("Cancelled", StringComparison.OrdinalIgnoreCase))
+                                continue;
+
+                            if (!skippedInitialReservationFee &&
+                                amt == ReservationFeeDeduction &&
+                                (method.Contains("Reservation Fee", StringComparison.OrdinalIgnoreCase) ||
+                                 method.Contains("Online", StringComparison.OrdinalIgnoreCase)))
+                            {
+                                skippedInitialReservationFee = true;
+                                continue;
+                            }
+
+                            settlementPaid += amt;
+                            hasSettlementRow = true;
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                return new DbPaymentCheckResult
+                {
+                    IsPaidInDatabase = false,
+                    RemainingBalance = Math.Max(0.01m, (roomCharges + otherCharges) - Math.Min(ReservationFeeDeduction, roomCharges + otherCharges)),
+                    Reason = $"Database payment check failed for Booking #{bookingDisplay}: {ex.Message}"
+                };
+            }
+
+            decimal gross = roomCharges + otherCharges;
+            decimal feeCredit = Math.Min(ReservationFeeDeduction, gross);
+            decimal netDue = Math.Max(0m, gross - feeCredit);
+            decimal remaining = Math.Max(0m, netDue - settlementPaid);
+
+            bool isPaid = remaining <= 0m && (hasSettlementRow || netDue <= 0m);
+            if (!isPaid && remaining <= 0m)
+                remaining = netDue > 0m ? netDue : 0.01m;
+
+            return new DbPaymentCheckResult
+            {
+                IsPaidInDatabase = isPaid,
+                RemainingBalance = remaining,
+                Reason = isPaid
+                    ? ""
+                    : $"Booking #{bookingDisplay} has no confirmed settlement in [dbo].[tbl_Payments] (Balance Due: PHP {remaining:N2})."
+            };
+        }
 
         private void BtnConfirmCheckOut_Click(object? sender, EventArgs e)
         {
@@ -814,6 +940,24 @@ namespace UI
             if (stay == null)
             {
                 MessageBox.Show("Select an active checked-in stay to check out.", "No Active Stay", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            var groupCheck = CheckDatabasePaymentForStayGroup(stay.Reservations, stay.BookingNoDisplay);
+            if (!groupCheck.IsPaidInDatabase || groupCheck.RemainingBalance > 0m)
+            {
+                var openBilling = MessageBox.Show(
+                    $"Check-out blocked: {stay.GuestName} has no confirmed payment in the database.\n\n" +
+                    $"• {groupCheck.Reason}\n\n" +
+                    $"Open Billing / Payment now to record payment in [dbo].[tbl_Payments]?",
+                    "Unpaid — Check-Out Blocked",
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Warning);
+
+                if (openBilling == DialogResult.Yes)
+                {
+                    OpenBillingAfterCheckOut(stay.PrimaryReservationId, stay.GuestName, stay.GuestId);
+                }
                 return;
             }
 
@@ -836,7 +980,6 @@ namespace UI
                     return;
             }
 
-            int primaryReservationId = stay.PrimaryReservationId;
             string guestName = stay.GuestName;
             string roomsDisplay = stay.RoomsDisplay;
 
@@ -854,12 +997,10 @@ namespace UI
             RefreshArrivalsAndStays();
 
             MessageBox.Show(
-                $"Guest {guestName} has been checked out and Room(s) {roomsDisplay} are now Available.\nOpening Billing / Payment...",
+                $"Guest {guestName} has been checked out and Room(s) {roomsDisplay} are now Available.",
                 "Check-Out Complete",
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Information);
-
-            OpenBillingAfterCheckOut(primaryReservationId, guestName, stay.GuestId);
         }
 
         private void OpenBillingAfterCheckOut(int reservationId, string guestName, int guestId = 0)
@@ -970,22 +1111,12 @@ namespace UI
                 conn.Open();
 
                 using var cmd = new SqlCommand(
-                    "UPDATE dbo.Reservations SET status = @Status WHERE ReservationId = @ReservationId;",
+                    "UPDATE [dbo].[Reservations] SET [Status] = @Status WHERE [ReservationId] = @ReservationId;",
                     conn);
                 cmd.Parameters.Add("@Status", SqlDbType.NVarChar, 50).Value = newStatus;
                 cmd.Parameters.Add("@ReservationId", SqlDbType.Int).Value = reservationId;
 
                 int rows = cmd.ExecuteNonQuery();
-                if (rows == 0)
-                {
-                    using var altCmd = new SqlCommand(
-                        "UPDATE dbo.Reservations SET Status = @Status WHERE reservation_id = @ReservationId;",
-                        conn);
-                    altCmd.Parameters.Add("@Status", SqlDbType.NVarChar, 50).Value = newStatus;
-                    altCmd.Parameters.Add("@ReservationId", SqlDbType.Int).Value = reservationId;
-                    rows = altCmd.ExecuteNonQuery();
-                }
-
                 return rows > 0
                     ? (true, string.Empty)
                     : (false, "No reservation row was updated.");
@@ -1003,30 +1134,17 @@ namespace UI
                 using var conn = new SqlConnection(FallbackConnectionString);
                 conn.Open();
 
-                foreach (string idCol in new[] { "ReservationId", "reservation_id" })
+                using var cmd = new SqlCommand(
+                    "UPDATE [dbo].[Reservations] SET [CheckOutDate] = @CheckOutDate, [TotalAmount] = @TotalAmount WHERE [ReservationId] = @ReservationId;",
+                    conn);
+                cmd.Parameters.Add("@CheckOutDate", SqlDbType.DateTime).Value = newCheckOut;
+                cmd.Parameters.Add("@TotalAmount", SqlDbType.Decimal).Value = newTotalAmount;
+                cmd.Parameters.Add("@ReservationId", SqlDbType.Int).Value = res.ReservationId;
+                if (cmd.ExecuteNonQuery() > 0)
                 {
-                    foreach (string totalCol in new[] { "TotalAmount", "total_amount" })
-                    {
-                        try
-                        {
-                            using var cmd = new SqlCommand(
-                                $"UPDATE dbo.Reservations SET CheckOutDate = @CheckOutDate, [{totalCol}] = @TotalAmount WHERE [{idCol}] = @ReservationId;",
-                                conn);
-                            cmd.Parameters.Add("@CheckOutDate", SqlDbType.DateTime).Value = newCheckOut;
-                            cmd.Parameters.Add("@TotalAmount", SqlDbType.Decimal).Value = newTotalAmount;
-                            cmd.Parameters.Add("@ReservationId", SqlDbType.Int).Value = res.ReservationId;
-                            if (cmd.ExecuteNonQuery() > 0)
-                            {
-                                res.CheckOutDate = newCheckOut;
-                                res.TotalAmount = newTotalAmount;
-                                return true;
-                            }
-                        }
-                        catch
-                        {
-                            // Try next column combination
-                        }
-                    }
+                    res.CheckOutDate = newCheckOut;
+                    res.TotalAmount = newTotalAmount;
+                    return true;
                 }
             }
             catch
@@ -1059,7 +1177,7 @@ namespace UI
                         try
                         {
                             using var cmd = new SqlCommand(
-                                $"UPDATE dbo.tbl_Rooms SET [{sCol}] = @Status WHERE [{rCol}] = @RoomNumber;",
+                                $"UPDATE [dbo].[tbl_Rooms] SET [{sCol}] = @Status WHERE [{rCol}] = @RoomNumber;",
                                 conn);
                             cmd.Parameters.Add("@Status", SqlDbType.NVarChar, 50).Value = status;
                             cmd.Parameters.Add("@RoomNumber", SqlDbType.NVarChar, 50).Value = normalizedRoomNo;
@@ -1077,7 +1195,7 @@ namespace UI
                         try
                         {
                             using var cmd = new SqlCommand(
-                                $"UPDATE dbo.tbl_Rooms SET [{sCol}] = @Status WHERE [{idCol}] = @RoomId;",
+                                $"UPDATE [dbo].[tbl_Rooms] SET [{sCol}] = @Status WHERE [{idCol}] = @RoomId;",
                                 conn);
                             cmd.Parameters.Add("@Status", SqlDbType.NVarChar, 50).Value = status;
                             cmd.Parameters.Add("@RoomId", SqlDbType.Int).Value = roomId;

@@ -4,7 +4,6 @@ using System.Data;
 using System.Drawing;
 using System.IO;
 using System.Linq;
-using System.Reflection;
 using System.Windows.Forms;
 using BusinessLogic.Controller;
 using Microsoft.Data.SqlClient;
@@ -14,7 +13,7 @@ namespace UI
 {
     public sealed partial class ReservationDetailsForm : Form
     {
-        private const decimal ReservationDownPaymentPerRoom = 1000.00m;
+        private const decimal FlatReservationFee = 1000.00m;
         private const string FallbackConnectionString = @"Server=(localdb)\MSSQLLocalDB;Database=InnovaStayDB;Trusted_Connection=True;TrustServerCertificate=True;";
 
         private readonly GuestController _guestController;
@@ -54,7 +53,228 @@ namespace UI
             dtpDateOfBirth.Value = DateTime.Today.AddYears(-25);
             UpdateAge();
 
+            txtReturningLookup.KeyDown += TxtReturningLookup_KeyDown;
+            btnLoadReturningGuest.Click += BtnLoadReturningGuest_Click;
+
             PopulateRoomAndStaySummary();
+        }
+
+        private void TxtReturningLookup_KeyDown(object? sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Enter)
+            {
+                e.SuppressKeyPress = true;
+                LoadReturningGuestFromLookup(txtReturningLookup.Text);
+            }
+        }
+
+        private void BtnLoadReturningGuest_Click(object? sender, EventArgs e)
+        {
+            LoadReturningGuestFromLookup(txtReturningLookup.Text);
+        }
+
+        private void LoadReturningGuestFromLookup(string rawQuery)
+        {
+            string query = rawQuery.Trim();
+            if (string.IsNullOrWhiteSpace(query))
+            {
+                MessageBox.Show(
+                    "Enter a returning guest's Email, Contact number, Guest ID, or Name to load their details.",
+                    "Returning Guest Lookup",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
+                txtReturningLookup.Focus();
+                return;
+            }
+
+            string normalizedQuery = query.TrimStart('#').Trim();
+            var guests = _guestController.GetAllGuests() ?? new List<GuestModel>();
+
+            GuestModel? match = null;
+            if (int.TryParse(normalizedQuery, out int guestIdQuery) && guestIdQuery > 0)
+            {
+                match = guests.FirstOrDefault(g => g.GuestId == guestIdQuery);
+            }
+
+            match ??= guests.FirstOrDefault(g =>
+                (!string.IsNullOrWhiteSpace(g.Email) &&
+                 string.Equals(g.Email.Trim(), normalizedQuery, StringComparison.OrdinalIgnoreCase)) ||
+                (!string.IsNullOrWhiteSpace(g.PhoneNumber) &&
+                 string.Equals(g.PhoneNumber.Trim(), normalizedQuery, StringComparison.OrdinalIgnoreCase)) ||
+                (!string.IsNullOrWhiteSpace(g.FullName) &&
+                 g.FullName.Trim().Contains(normalizedQuery, StringComparison.OrdinalIgnoreCase)));
+
+            match ??= TryFindGuestInSql(normalizedQuery);
+
+            if (match == null)
+            {
+                MessageBox.Show(
+                    $"No existing guest record found matching \"{query}\".",
+                    "Guest Not Found",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+                txtReturningLookup.Focus();
+                return;
+            }
+
+            ApplyGuestProfileToForm(match);
+            MessageBox.Show(
+                $"Loaded returning guest #{match.GuestId} ({txtFirstName.Text} {txtLastName.Text}). You can now submit this new stay.",
+                "Returning Guest Loaded",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Information);
+        }
+
+        private static GuestModel? TryFindGuestInSql(string query)
+        {
+            try
+            {
+                using var conn = new SqlConnection(FallbackConnectionString);
+                conn.Open();
+
+                using var cmd = new SqlCommand(@"
+                    SELECT TOP 1 *
+                    FROM [dbo].[tbl_Guests]
+                    WHERE CAST([guest_id] AS NVARCHAR(50)) = @Exact
+                       OR LOWER(LTRIM(RTRIM(ISNULL([email], '')))) = LOWER(@Exact)
+                       OR LTRIM(RTRIM(ISNULL([phone_number], ''))) = @Exact
+                       OR LOWER(ISNULL([first_name], '') + ' ' + ISNULL([last_name], '')) LIKE LOWER(@Like);", conn);
+                cmd.Parameters.Add("@Exact", SqlDbType.NVarChar, 200).Value = query;
+                cmd.Parameters.Add("@Like", SqlDbType.NVarChar, 220).Value = $"%{query}%";
+
+                using var reader = cmd.ExecuteReader();
+                if (!reader.Read()) return null;
+
+                var guest = new GuestModel();
+                for (int i = 0; i < reader.FieldCount; i++)
+                {
+                    string col = reader.GetName(i);
+                    object val = reader.GetValue(i);
+                    if (val == null || val == DBNull.Value) continue;
+
+                    if (col.Equals("guest_id", StringComparison.OrdinalIgnoreCase))
+                        guest.GuestId = Convert.ToInt32(val);
+                    else if (col.Equals("first_name", StringComparison.OrdinalIgnoreCase))
+                        guest.FirstName = val.ToString()!.Trim();
+                    else if (col.Equals("middle_name", StringComparison.OrdinalIgnoreCase))
+                        guest.MiddleName = val.ToString()!.Trim();
+                    else if (col.Equals("last_name", StringComparison.OrdinalIgnoreCase))
+                        guest.LastName = val.ToString()!.Trim();
+                    else if (col.Equals("phone_number", StringComparison.OrdinalIgnoreCase))
+                        guest.PhoneNumber = val.ToString()!.Trim();
+                    else if (col.Equals("email", StringComparison.OrdinalIgnoreCase))
+                        guest.Email = val.ToString()!.Trim();
+                    else if (col.Equals("address", StringComparison.OrdinalIgnoreCase))
+                        guest.Address = val.ToString()!.Trim();
+                    else if (col.Equals("age", StringComparison.OrdinalIgnoreCase))
+                        guest.Age = Convert.ToInt32(val);
+                    else if (col.Equals("date_of_birth", StringComparison.OrdinalIgnoreCase))
+                        guest.DateOfBirth = Convert.ToDateTime(val);
+                    else if (col.Equals("id_type", StringComparison.OrdinalIgnoreCase))
+                        guest.IdType = val.ToString()!.Trim();
+                    else if (col.Equals("id_number", StringComparison.OrdinalIgnoreCase))
+                        guest.IdNumber = val.ToString()!.Trim();
+                }
+
+                return guest;
+            }
+            catch
+            {
+                return null;
+            }
+        }
+
+        private void ApplyGuestProfileToForm(GuestModel guest)
+        {
+            string firstName = (guest.FirstName ?? string.Empty).Trim();
+            string lastName = (guest.LastName ?? string.Empty).Trim();
+            string middle = (guest.MiddleName ?? string.Empty).Trim();
+
+            if (string.IsNullOrWhiteSpace(firstName) && string.IsNullOrWhiteSpace(lastName) && !string.IsNullOrWhiteSpace(guest.FullName))
+            {
+                var parts = guest.FullName.Trim().Split(' ', StringSplitOptions.RemoveEmptyEntries);
+                if (parts.Length == 1)
+                {
+                    firstName = parts[0];
+                }
+                else if (parts.Length == 2)
+                {
+                    firstName = parts[0];
+                    lastName = parts[1];
+                }
+                else if (parts.Length >= 3)
+                {
+                    firstName = parts[0];
+                    middle = parts[1].TrimEnd('.');
+                    lastName = string.Join(" ", parts.Skip(2));
+                }
+            }
+
+            txtFirstName.Text = firstName;
+            txtLastName.Text = lastName;
+            txtMiddleInitial.Text = string.IsNullOrWhiteSpace(middle)
+                ? string.Empty
+                : char.ToUpperInvariant(middle[0]).ToString();
+
+            txtContactNumber.Text = (guest.PhoneNumber ?? string.Empty).Trim();
+            txtEmailAddress.Text = (guest.Email ?? string.Empty).Trim();
+
+            string addr = (guest.Address ?? string.Empty).Trim();
+            if (!string.IsNullOrWhiteSpace(addr))
+            {
+                var addrParts = addr.Split(',', StringSplitOptions.TrimEntries);
+                if (addrParts.Length >= 3)
+                {
+                    txtBarangay.Text = addrParts[0];
+                    txtMunicipality.Text = addrParts[1];
+                    txtProvince.Text = string.Join(", ", addrParts.Skip(2));
+                }
+                else if (addrParts.Length == 2)
+                {
+                    txtBarangay.Text = addrParts[0];
+                    txtMunicipality.Text = addrParts[1];
+                }
+                else
+                {
+                    txtBarangay.Text = addr;
+                }
+            }
+
+            if (guest.DateOfBirth.HasValue &&
+                guest.DateOfBirth.Value.Date > DateTime.Today.AddYears(-120) &&
+                guest.DateOfBirth.Value.Date < DateTime.Today)
+            {
+                dtpDateOfBirth.Value = guest.DateOfBirth.Value.Date;
+                UpdateAge();
+            }
+            else if (guest.Age > 0 && guest.Age < 120)
+            {
+                DateTime approxDob = DateTime.Today.AddYears(-guest.Age);
+                if (approxDob >= dtpDateOfBirth.MinDate && approxDob <= dtpDateOfBirth.MaxDate)
+                {
+                    dtpDateOfBirth.Value = approxDob;
+                    UpdateAge();
+                }
+            }
+
+            string idType = (guest.IdType ?? string.Empty).Trim();
+            if (!string.IsNullOrWhiteSpace(idType))
+            {
+                int idx = cmbIdType.FindStringExact(idType);
+                if (idx >= 0)
+                {
+                    cmbIdType.SelectedIndex = idx;
+                }
+                else
+                {
+                    cmbIdType.Text = idType;
+                }
+            }
+
+            if (!string.IsNullOrWhiteSpace(guest.IdNumber))
+            {
+                txtIdNumber.Text = guest.IdNumber.Trim();
+            }
         }
 
         private void DtpDateOfBirth_ValueChanged(object? sender, EventArgs e)
@@ -90,7 +310,7 @@ namespace UI
             double totalHours = Math.Max(1, (_checkOut - _checkIn).TotalHours);
             int nights = Math.Max(1, (int)Math.Ceiling(totalHours / 24.0));
             decimal totalRoomAmount = nights * _selectedRooms.Sum(r => r.PricePerNight);
-            decimal totalOnlineFee = ReservationDownPaymentPerRoom * _selectedRooms.Count;
+            decimal totalOnlineFee = FlatReservationFee;
 
             lblScheduleLine.Text = $"{_checkIn:MMM dd, yyyy hh:mm tt}  →  {_checkOut:MMM dd, yyyy hh:mm tt}  •  {nights} night(s)";
 
@@ -101,8 +321,8 @@ namespace UI
                 lstSelectedRooms.Items.Add($"Room {r.RoomNumber}  •  {rType}  •  ₱{r.PricePerNight:N2}/night");
             }
 
-            lblTotalsSummary.Text = $"Stay Total: ₱{totalRoomAmount:N2}   |   Online Fee Due Now: ₱{totalOnlineFee:N2}";
-            lblFooterNote.Text = $"Online reservation payment of ₱{totalOnlineFee:N2} is collected next via QR before confirming your reservation.";
+            lblTotalsSummary.Text = $"Stay Total: ₱{totalRoomAmount:N2}   |   Online Fee Due Now: ₱{totalOnlineFee:N2} (Flat)";
+            lblFooterNote.Text = $"Flat online reservation fee of ₱{totalOnlineFee:N2} is collected next via QR regardless of room count.";
         }
 
         private void BtnBackToRooms_Click(object? sender, EventArgs e)
@@ -151,19 +371,10 @@ namespace UI
                 using var conn = new SqlConnection(FallbackConnectionString);
                 conn.Open();
 
-                using (var alterGuestsCmd = new SqlCommand(@"
-                    IF COL_LENGTH('dbo.tbl_Guests', 'id_type') IS NULL
-                        ALTER TABLE dbo.tbl_Guests ADD [id_type] NVARCHAR(80) NULL;
-                    IF COL_LENGTH('dbo.tbl_Guests', 'id_number') IS NULL
-                        ALTER TABLE dbo.tbl_Guests ADD [id_number] NVARCHAR(100) NULL;", conn))
-                {
-                    alterGuestsCmd.ExecuteNonQuery();
-                }
-
                 if (guestId > 0)
                 {
                     using var updateGuestCmd = new SqlCommand(@"
-                        UPDATE dbo.tbl_Guests
+                        UPDATE [dbo].[tbl_Guests]
                         SET [id_type] = @IdType,
                             [id_number] = @IdNumber,
                             [updated_at] = GETDATE()
@@ -174,42 +385,74 @@ namespace UI
                     updateGuestCmd.ExecuteNonQuery();
                 }
 
-                using (var alterResCmd = new SqlCommand(@"
-                    IF COL_LENGTH('dbo.Reservations', 'id_type') IS NULL
-                        ALTER TABLE dbo.Reservations ADD [id_type] NVARCHAR(80) NULL;
-                    IF COL_LENGTH('dbo.Reservations', 'id_number') IS NULL
-                        ALTER TABLE dbo.Reservations ADD [id_number] NVARCHAR(100) NULL;", conn))
-                {
-                    alterResCmd.ExecuteNonQuery();
-                }
-
                 if (reservationId > 0)
                 {
                     using var updateResCmd = new SqlCommand(@"
-                        UPDATE dbo.Reservations
+                        UPDATE [dbo].[Reservations]
                         SET [id_type] = @IdType,
                             [id_number] = @IdNumber
                         WHERE [ReservationId] = @ReservationId;", conn);
                     updateResCmd.Parameters.Add("@IdType", SqlDbType.NVarChar, 80).Value = idType.Trim();
                     updateResCmd.Parameters.Add("@IdNumber", SqlDbType.NVarChar, 100).Value = idNumber.Trim();
                     updateResCmd.Parameters.Add("@ReservationId", SqlDbType.Int).Value = reservationId;
-                    if (updateResCmd.ExecuteNonQuery() == 0)
-                    {
-                        using var altResCmd = new SqlCommand(@"
-                            UPDATE dbo.Reservations
-                            SET [id_type] = @IdType,
-                                [id_number] = @IdNumber
-                            WHERE [reservation_id] = @ReservationId;", conn);
-                        altResCmd.Parameters.Add("@IdType", SqlDbType.NVarChar, 80).Value = idType.Trim();
-                        altResCmd.Parameters.Add("@IdNumber", SqlDbType.NVarChar, 100).Value = idNumber.Trim();
-                        altResCmd.Parameters.Add("@ReservationId", SqlDbType.Int).Value = reservationId;
-                        altResCmd.ExecuteNonQuery();
-                    }
+                    updateResCmd.ExecuteNonQuery();
                 }
             }
             catch
             {
-                // Ignore if optional columns cannot be altered
+                // Ignore if optional update fails
+            }
+        }
+
+        private static void UpdateGuestProfileInSql(
+            int guestId,
+            string firstName,
+            string middleInitial,
+            string lastName,
+            string contact,
+            string email,
+            string address,
+            int age,
+            DateTime dob,
+            string idType,
+            string idNumber)
+        {
+            if (guestId <= 0) return;
+
+            try
+            {
+                using var conn = new SqlConnection(FallbackConnectionString);
+                conn.Open();
+                using var cmd = new SqlCommand(@"
+                    UPDATE [dbo].[tbl_Guests]
+                    SET [first_name] = @FirstName,
+                        [middle_name] = @MiddleName,
+                        [last_name] = @LastName,
+                        [phone_number] = @Phone,
+                        [email] = @Email,
+                        [address] = @Address,
+                        [age] = @Age,
+                        [date_of_birth] = @Dob,
+                        [id_type] = @IdType,
+                        [id_number] = @IdNumber,
+                        [updated_at] = GETDATE()
+                    WHERE [guest_id] = @GuestId;", conn);
+                cmd.Parameters.Add("@FirstName", SqlDbType.NVarChar, 50).Value = firstName.Trim();
+                cmd.Parameters.Add("@MiddleName", SqlDbType.NVarChar, 50).Value = middleInitial.Trim();
+                cmd.Parameters.Add("@LastName", SqlDbType.NVarChar, 50).Value = lastName.Trim();
+                cmd.Parameters.Add("@Phone", SqlDbType.NVarChar, 20).Value = contact.Trim();
+                cmd.Parameters.Add("@Email", SqlDbType.NVarChar, 100).Value = email.Trim();
+                cmd.Parameters.Add("@Address", SqlDbType.NVarChar, 255).Value = address.Trim();
+                cmd.Parameters.Add("@Age", SqlDbType.Int).Value = age;
+                cmd.Parameters.Add("@Dob", SqlDbType.Date).Value = dob.Date;
+                cmd.Parameters.Add("@IdType", SqlDbType.NVarChar, 80).Value = idType.Trim();
+                cmd.Parameters.Add("@IdNumber", SqlDbType.NVarChar, 100).Value = idNumber.Trim();
+                cmd.Parameters.Add("@GuestId", SqlDbType.Int).Value = guestId;
+                cmd.ExecuteNonQuery();
+            }
+            catch
+            {
+                // Ignore if optional update fails
             }
         }
 
@@ -232,17 +475,23 @@ namespace UI
 
             GuestModel? existingMatch = existingGuests.FirstOrDefault(g =>
                 (!string.IsNullOrWhiteSpace(email) &&
-                 string.Equals(g.Email?.Trim(), email, StringComparison.OrdinalIgnoreCase)) ||
-                (string.Equals(g.FirstName?.Trim(), firstName, StringComparison.OrdinalIgnoreCase) &&
-                 string.Equals(g.LastName?.Trim(), lastName, StringComparison.OrdinalIgnoreCase) &&
-                 string.Equals(g.PhoneNumber?.Trim(), contact, StringComparison.OrdinalIgnoreCase)));
+                 string.Equals(g.Email?.Trim(), email, StringComparison.OrdinalIgnoreCase)));
 
             if (existingMatch != null && existingMatch.GuestId > 0)
             {
+                existingMatch.FirstName = firstName;
+                existingMatch.MiddleName = middleInitial;
+                existingMatch.LastName = lastName;
+                existingMatch.PhoneNumber = contact;
+                existingMatch.Email = email;
+                existingMatch.Address = address;
+                existingMatch.Age = age;
+                existingMatch.DateOfBirth = dob;
                 existingMatch.IdType = idType;
                 existingMatch.IdNumber = idNumber;
+
                 _guestController.UpdateGuest(existingMatch);
-                PersistGuestAndReservationId(existingMatch.GuestId, 0, idType, idNumber);
+                UpdateGuestProfileInSql(existingMatch.GuestId, firstName, middleInitial, lastName, contact, email, address, age, dob, idType, idNumber);
                 return existingMatch.GuestId;
             }
 
@@ -271,10 +520,18 @@ namespace UI
 
                 if (emailOwner != null && emailOwner.GuestId > 0)
                 {
+                    emailOwner.FirstName = firstName;
+                    emailOwner.MiddleName = middleInitial;
+                    emailOwner.LastName = lastName;
+                    emailOwner.PhoneNumber = contact;
+                    emailOwner.Address = address;
+                    emailOwner.Age = age;
+                    emailOwner.DateOfBirth = dob;
                     emailOwner.IdType = idType;
                     emailOwner.IdNumber = idNumber;
+
                     _guestController.UpdateGuest(emailOwner);
-                    PersistGuestAndReservationId(emailOwner.GuestId, 0, idType, idNumber);
+                    UpdateGuestProfileInSql(emailOwner.GuestId, firstName, middleInitial, lastName, contact, email, address, age, dob, idType, idNumber);
                     return emailOwner.GuestId;
                 }
 
@@ -282,25 +539,16 @@ namespace UI
                 return 0;
             }
 
-            if (newGuest.GuestId > 0)
-            {
-                PersistGuestAndReservationId(newGuest.GuestId, 0, idType, idNumber);
-                return newGuest.GuestId;
-            }
-
             var refreshedGuests = _guestController.GetAllGuests() ?? new List<GuestModel>();
             var createdGuest = refreshedGuests
                 .OrderByDescending(g => g.GuestId)
                 .FirstOrDefault(g =>
-                    (!string.IsNullOrWhiteSpace(email) &&
-                     string.Equals(g.Email?.Trim(), email, StringComparison.OrdinalIgnoreCase)) ||
-                    (string.Equals(g.FirstName?.Trim(), firstName, StringComparison.OrdinalIgnoreCase) &&
-                     string.Equals(g.LastName?.Trim(), lastName, StringComparison.OrdinalIgnoreCase) &&
-                     string.Equals(g.PhoneNumber?.Trim(), contact, StringComparison.OrdinalIgnoreCase)));
+                    !string.IsNullOrWhiteSpace(email) &&
+                    string.Equals(g.Email?.Trim(), email, StringComparison.OrdinalIgnoreCase));
 
             if (createdGuest != null && createdGuest.GuestId > 0)
             {
-                PersistGuestAndReservationId(createdGuest.GuestId, 0, idType, idNumber);
+                UpdateGuestProfileInSql(createdGuest.GuestId, firstName, middleInitial, lastName, contact, email, address, age, dob, idType, idNumber);
                 return createdGuest.GuestId;
             }
 
@@ -349,126 +597,26 @@ namespace UI
 
         private void RecordOnlineReservationPayment(int reservationId, int guestId, decimal paidAmount, string paymentChannel, string referenceNumber)
         {
-            string methodLabel = $"{paymentChannel} (Ref: {referenceNumber})";
-
-            var paymentControllerType = Type.GetType("BusinessLogic.Controller.PaymentController, BusinessLogic");
-            if (paymentControllerType != null)
-            {
-                try
-                {
-                    object? controller = Activator.CreateInstance(paymentControllerType);
-                    var addMethod = paymentControllerType.GetMethods(BindingFlags.Public | BindingFlags.Instance)
-                        .FirstOrDefault(m => m.Name.Contains("Add", StringComparison.OrdinalIgnoreCase) &&
-                                             m.Name.Contains("Payment", StringComparison.OrdinalIgnoreCase));
-
-                    if (controller != null && addMethod != null)
-                    {
-                        var parameters = addMethod.GetParameters();
-                        if (parameters.Length == 1)
-                        {
-                            object? model = Activator.CreateInstance(parameters[0].ParameterType);
-                            if (model != null)
-                            {
-                                void SetProp(string name, object val)
-                                {
-                                    var p = model.GetType().GetProperty(name, BindingFlags.Public | BindingFlags.Instance | BindingFlags.IgnoreCase);
-                                    if (p != null && p.CanWrite)
-                                    {
-                                        Type t = Nullable.GetUnderlyingType(p.PropertyType) ?? p.PropertyType;
-                                        p.SetValue(model, Convert.ChangeType(val, t));
-                                    }
-                                }
-
-                                SetProp("ReservationId", reservationId);
-                                SetProp("GuestId", guestId);
-                                SetProp("Amount", paidAmount);
-                                SetProp("AmountPaid", paidAmount);
-                                SetProp("PaymentMethod", methodLabel);
-                                SetProp("ReferenceNumber", referenceNumber);
-                                SetProp("PaymentDate", DateTime.Now);
-                                SetProp("Status", "Paid");
-
-                                addMethod.Invoke(controller, new[] { model });
-                                return;
-                            }
-                        }
-                    }
-                }
-                catch
-                {
-                    // Fall back to direct SQL insert into dbo.tbl_Payments
-                }
-            }
+            string methodLabel = $"Online Reservation Fee - {paymentChannel} (Ref: {referenceNumber})";
+            if (methodLabel.Length > 50)
+                methodLabel = methodLabel.Substring(0, 50);
 
             try
             {
                 using var conn = new SqlConnection(FallbackConnectionString);
                 conn.Open();
 
-                var columns = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-                using (var colCmd = new SqlCommand(
-                    "SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = 'dbo' AND TABLE_NAME = 'tbl_Payments'",
-                    conn))
-                using (var reader = colCmd.ExecuteReader())
-                {
-                    while (reader.Read())
-                        columns.Add(reader.GetString(0));
-                }
-
-                if (columns.Count == 0) return;
-
-                var insertCols = new List<string>();
-                var insertVals = new List<string>();
-                using var cmd = new SqlCommand { Connection = conn };
-
-                void TryAddCol(string colName, object val, SqlDbType dbType)
-                {
-                    if (!columns.Contains(colName)) return;
-                    insertCols.Add(colName);
-                    string param = "@" + colName;
-                    insertVals.Add(param);
-                    cmd.Parameters.Add(param, dbType).Value = val;
-                }
-
-                if (reservationId > 0)
-                {
-                    TryAddCol("reservation_id", reservationId, SqlDbType.Int);
-                    TryAddCol("ReservationId", reservationId, SqlDbType.Int);
-                }
-
-                if (guestId > 0)
-                {
-                    TryAddCol("guest_id", guestId, SqlDbType.Int);
-                    TryAddCol("GuestId", guestId, SqlDbType.Int);
-                }
-
-                TryAddCol("amount", paidAmount, SqlDbType.Decimal);
-                TryAddCol("Amount", paidAmount, SqlDbType.Decimal);
-                TryAddCol("amount_paid", paidAmount, SqlDbType.Decimal);
-                TryAddCol("AmountPaid", paidAmount, SqlDbType.Decimal);
-
-                TryAddCol("payment_method", methodLabel, SqlDbType.NVarChar);
-                TryAddCol("PaymentMethod", methodLabel, SqlDbType.NVarChar);
-
-                TryAddCol("reference_number", referenceNumber, SqlDbType.NVarChar);
-                TryAddCol("ReferenceNumber", referenceNumber, SqlDbType.NVarChar);
-
-                TryAddCol("payment_date", DateTime.Now, SqlDbType.DateTime);
-                TryAddCol("PaymentDate", DateTime.Now, SqlDbType.DateTime);
-                TryAddCol("created_at", DateTime.Now, SqlDbType.DateTime);
-
-                TryAddCol("status", "Paid", SqlDbType.NVarChar);
-                TryAddCol("Status", "Paid", SqlDbType.NVarChar);
-
-                if (insertCols.Count > 0)
-                {
-                    cmd.CommandText = $"INSERT INTO dbo.tbl_Payments ({string.Join(", ", insertCols)}) VALUES ({string.Join(", ", insertVals)});";
-                    cmd.ExecuteNonQuery();
-                }
+                using var cmd = new SqlCommand(@"
+                    INSERT INTO [dbo].[tbl_Payments] ([ReservationId], [PaymentMethod], [AmountPaid], [PaymentDate], [PaymentStatus])
+                    VALUES (@ReservationId, @PaymentMethod, @AmountPaid, GETDATE(), 'Paid');", conn);
+                cmd.Parameters.Add("@ReservationId", SqlDbType.Int).Value = reservationId;
+                cmd.Parameters.Add("@PaymentMethod", SqlDbType.NVarChar, 50).Value = methodLabel;
+                cmd.Parameters.Add("@AmountPaid", SqlDbType.Decimal).Value = paidAmount;
+                cmd.ExecuteNonQuery();
             }
             catch
             {
-                // Ignore if optional payment columns differ
+                // Ignore if payment row cannot be written
             }
         }
 
@@ -488,7 +636,7 @@ namespace UI
             string municipality = txtMunicipality.Text.Trim();
             string province = txtProvince.Text.Trim();
 
-            string idType = cmbIdType.SelectedItem?.ToString() ?? string.Empty;
+            string idType = cmbIdType.SelectedItem?.ToString() ?? cmbIdType.Text.Trim();
             string idNumber = txtIdNumber.Text.Trim();
 
             if (string.IsNullOrWhiteSpace(lastName))
@@ -567,7 +715,7 @@ namespace UI
             double totalHours = Math.Max(1, (_checkOut - _checkIn).TotalHours);
             int nights = Math.Max(1, (int)Math.Ceiling(totalHours / 24.0));
             decimal total = nights * _selectedRooms.Sum(r => r.PricePerNight);
-            decimal totalOnlineFee = ReservationDownPaymentPerRoom * _selectedRooms.Count;
+            decimal totalOnlineFee = FlatReservationFee;
             decimal remainingBalance = Math.Max(0m, total - totalOnlineFee);
 
             string roomLabel = _selectedRooms.Count > 1
@@ -606,6 +754,7 @@ namespace UI
                 return;
             }
 
+            bool feeRecordedOnce = false;
             foreach (var room in _selectedRooms)
             {
                 decimal roomTotal = nights * room.PricePerNight;
@@ -635,12 +784,16 @@ namespace UI
                 int createdReservationId = ResolveCreatedReservationId(realGuestId, room.RoomId);
                 PersistGuestAndReservationId(realGuestId, createdReservationId, idType, idNumber);
 
-                RecordOnlineReservationPayment(
-                    createdReservationId,
-                    realGuestId,
-                    ReservationDownPaymentPerRoom,
-                    paymentChannel,
-                    referenceNumber);
+                if (!feeRecordedOnce && createdReservationId > 0)
+                {
+                    RecordOnlineReservationPayment(
+                        createdReservationId,
+                        realGuestId,
+                        FlatReservationFee,
+                        paymentChannel,
+                        referenceNumber);
+                    feeRecordedOnce = true;
+                }
             }
 
             MessageBox.Show(
@@ -654,7 +807,7 @@ namespace UI
                 $"Check-In: {_checkIn:MMM dd, yyyy hh:mm tt}\n" +
                 $"Check-Out: {_checkOut:MMM dd, yyyy hh:mm tt}\n" +
                 $"Total: PHP {total:N2} ({nights} {(nights == 1 ? "night" : "nights")})\n" +
-                $"Online Payment Paid: PHP {totalOnlineFee:N2} ({paymentChannel} | Ref: {referenceNumber})\n" +
+                $"Online Payment Paid: PHP {totalOnlineFee:N2} (Flat • {paymentChannel} | Ref: {referenceNumber})\n" +
                 $"Remaining Balance: PHP {remainingBalance:N2}",
                 "Reservation & Online Payment Saved",
                 MessageBoxButtons.OK,

@@ -1,27 +1,34 @@
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Drawing;
 using System.Globalization;
 using System.Windows.Forms;
+using BusinessLogic.Controller;
 using BusinessLogic.Repository;
+using Microsoft.Data.SqlClient;
 
 namespace UI
 {
     public partial class GuestManagementForm : Form
     {
+        private const string FallbackConnectionString = @"Server=(localdb)\MSSQLLocalDB;Database=InnovaStayDB;Trusted_Connection=True;TrustServerCertificate=True;";
         private const string ViewColumnName = "colViewGuest";
 
         private readonly GuestRepository _guestRepository;
+        private readonly GuestController _guestController;
         private Label? _lblHeader;
         private Label? _lblSearchCaption;
         private TextBox? _txtSearch;
         private Button? _btnRefresh;
+        private Button? _btnDelete;
         private DataGridView? _dgvGuests;
 
         public GuestManagementForm()
         {
             InitializeComponent();
             _guestRepository = new GuestRepository();
+            _guestController = new GuestController();
             BindInventoryControls();
             LoadGuestInventory();
         }
@@ -51,6 +58,11 @@ namespace UI
             LoadGuestInventory();
         }
 
+        private void btnDeleteGuest_Click(object? sender, EventArgs e)
+        {
+            DeleteSelectedGuest();
+        }
+
         private void DgvGuests_CellContentClick(object? sender, DataGridViewCellEventArgs e)
         {
             if (_dgvGuests == null || e.RowIndex < 0 || e.ColumnIndex < 0)
@@ -64,8 +76,9 @@ namespace UI
 
         private void BindInventoryControls()
         {
-            _txtSearch ??= FindControlRecursive<TextBox>(this);
-            _dgvGuests ??= FindControlRecursive<DataGridView>(this);
+            _txtSearch ??= txtSearch ?? FindControlRecursive<TextBox>(this);
+            _dgvGuests ??= dgvGuests ?? FindControlRecursive<DataGridView>(this);
+            _btnDelete ??= btnDeleteGuest;
 
             foreach (var lbl in FindAllControlsRecursive<Label>(this))
             {
@@ -82,7 +95,8 @@ namespace UI
             foreach (var btn in FindAllControlsRecursive<Button>(this))
             {
                 if (_btnRefresh == null &&
-                    (string.Equals(btn.Name, "btnRefresh", StringComparison.OrdinalIgnoreCase) ||
+                    (string.Equals(btn.Name, "btnClearSearch", StringComparison.OrdinalIgnoreCase) ||
+                     string.Equals(btn.Name, "btnRefresh", StringComparison.OrdinalIgnoreCase) ||
                      string.Equals(btn.Text?.Trim(), "Refresh", StringComparison.OrdinalIgnoreCase)))
                 {
                     _btnRefresh = btn;
@@ -99,10 +113,20 @@ namespace UI
                 Control topBar = _btnRefresh.Parent;
                 _btnRefresh.Left = topBar.ClientSize.Width - _btnRefresh.Width - 16;
 
+                if (_btnDelete != null)
+                {
+                    _btnDelete.Top = _btnRefresh.Top;
+                    _btnDelete.Height = _btnRefresh.Height;
+                    _btnDelete.Left = _btnRefresh.Left - _btnDelete.Width - 8;
+                    _btnDelete.Click -= btnDeleteGuest_Click;
+                    _btnDelete.Click += btnDeleteGuest_Click;
+                }
+
+                Control rightmostAction = _btnDelete ?? _btnRefresh;
                 if (_txtSearch != null)
                 {
                     _txtSearch.Width = 190;
-                    _txtSearch.Left = _btnRefresh.Left - _txtSearch.Width - 10;
+                    _txtSearch.Left = rightmostAction.Left - _txtSearch.Width - 10;
 
                     if (_lblSearchCaption != null)
                     {
@@ -133,6 +157,113 @@ namespace UI
                 _dgvGuests.CellContentClick -= DgvGuests_CellContentClick;
                 _dgvGuests.CellContentClick += DgvGuests_CellContentClick;
             }
+        }
+
+        private void DeleteSelectedGuest()
+        {
+            if (_dgvGuests == null || _dgvGuests.CurrentRow == null || _dgvGuests.CurrentRow.Index < 0)
+            {
+                MessageBox.Show("Select a guest row first.", "No Guest Selected", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            DataGridViewRow row = _dgvGuests.CurrentRow;
+            string idText = GetCellString(row, "Guest ID", "guest_id", "GuestId");
+            string guestName = GetCellString(row, "Guest Name", "FullName");
+            string rowStatus = GetCellString(row, "Status", "status").Trim();
+
+            if (!int.TryParse(idText, NumberStyles.Integer, CultureInfo.InvariantCulture, out int guestId) || guestId <= 0)
+            {
+                MessageBox.Show("Could not determine a valid Guest ID for the selected row.", "Invalid Guest", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            if (HasActiveStayInDatabase(guestId, rowStatus, out string blockingStatus))
+            {
+                MessageBox.Show(
+                    $"Cannot delete {guestName} (Guest ID #{guestId}) because their stay is currently \"{blockingStatus}\".\n" +
+                    "Only guests who have already checked out can be deleted.",
+                    "Delete Blocked — Active Stay",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+                return;
+            }
+
+            var confirm = MessageBox.Show(
+                $"Delete checked-out guest \"{guestName}\" (Guest ID #{guestId}) from the database?",
+                "Confirm Delete Guest",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question);
+
+            if (confirm != DialogResult.Yes)
+                return;
+
+            var (success, message) = _guestController.DeleteGuest(guestId);
+            if (!success)
+            {
+                MessageBox.Show(
+                    string.IsNullOrWhiteSpace(message) ? "Failed to delete guest." : message,
+                    "Delete Failed",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+                return;
+            }
+
+            LoadGuestInventory();
+            MessageBox.Show(
+                $"Guest \"{guestName}\" (Guest ID #{guestId}) has been deleted.",
+                "Guest Deleted",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Information);
+        }
+
+        private static bool HasActiveStayInDatabase(int guestId, string gridStatus, out string activeStatus)
+        {
+            activeStatus = string.Empty;
+
+            if (!string.IsNullOrWhiteSpace(gridStatus) &&
+                !gridStatus.Equals("Checked-Out", StringComparison.OrdinalIgnoreCase) &&
+                !gridStatus.Equals("CheckedOut", StringComparison.OrdinalIgnoreCase) &&
+                !gridStatus.Equals("Checked Out", StringComparison.OrdinalIgnoreCase) &&
+                !gridStatus.Equals("Registered", StringComparison.OrdinalIgnoreCase))
+            {
+                activeStatus = gridStatus;
+                return true;
+            }
+
+            try
+            {
+                using var conn = new SqlConnection(FallbackConnectionString);
+                conn.Open();
+
+                using var cmd = new SqlCommand(@"
+                    SELECT TOP 1 [Status]
+                    FROM [dbo].[Reservations]
+                    WHERE [GuestId] = @GuestId
+                      AND LTRIM(RTRIM(ISNULL([Status], ''))) NOT IN ('Checked-Out', 'CheckedOut', 'Checked Out', 'Cancelled', 'Canceled')
+                    ORDER BY [ReservationId] DESC;",
+                    conn);
+                cmd.Parameters.Add("@GuestId", SqlDbType.Int).Value = guestId;
+
+                object? scalar = cmd.ExecuteScalar();
+                if (scalar != null && scalar != DBNull.Value)
+                {
+                    activeStatus = scalar.ToString()!.Trim();
+                    return true;
+                }
+            }
+            catch
+            {
+                // If status is Checked-In on the grid, block safely
+                if (!string.IsNullOrWhiteSpace(gridStatus) &&
+                    gridStatus.Contains("Check-In", StringComparison.OrdinalIgnoreCase))
+                {
+                    activeStatus = gridStatus;
+                    return true;
+                }
+            }
+
+            return false;
         }
 
         private void EnsureViewButtonColumn()

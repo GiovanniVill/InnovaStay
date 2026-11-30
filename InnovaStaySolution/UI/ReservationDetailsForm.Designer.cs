@@ -43,6 +43,8 @@ namespace UI
             pnlRight = new Panel();
             lblGuestHeading = new Label();
             lblBookingAs = new Label();
+            txtReturningLookup = new TextBox();
+            btnLoadReturningGuest = new Button();
 
             lblFullNameCaption = new Label();
             txtLastName = new TextBox();
@@ -243,6 +245,8 @@ namespace UI
             pnlRight.BorderStyle = BorderStyle.FixedSingle;
             pnlRight.Controls.Add(lblGuestHeading);
             pnlRight.Controls.Add(lblBookingAs);
+            pnlRight.Controls.Add(txtReturningLookup);
+            pnlRight.Controls.Add(btnLoadReturningGuest);
             pnlRight.Controls.Add(lblFullNameCaption);
             pnlRight.Controls.Add(txtLastName);
             pnlRight.Controls.Add(txtFirstName);
@@ -273,7 +277,7 @@ namespace UI
             lblGuestHeading.AutoSize = true;
             lblGuestHeading.Font = new Font("Segoe UI", 13F, FontStyle.Bold);
             lblGuestHeading.ForeColor = NavyDark;
-            lblGuestHeading.Location = new Point(22, 14);
+            lblGuestHeading.Location = new Point(22, 12);
             lblGuestHeading.Name = "lblGuestHeading";
             lblGuestHeading.Text = "Your guest information";
 
@@ -283,12 +287,33 @@ namespace UI
             lblBookingAs.AutoSize = true;
             lblBookingAs.Font = new Font("Segoe UI", 8.5F);
             lblBookingAs.ForeColor = Color.FromArgb(95, 102, 114);
-            lblBookingAs.Location = new Point(22, 42);
+            lblBookingAs.Location = new Point(22, 38);
             lblBookingAs.Name = "lblBookingAs";
             lblBookingAs.Text = "Booking reservation  •  Your ID will be verified at check-in.";
 
-            int y = 72;
-            int gap = 64;
+            // 
+            // Returning Guest Lookup Row
+            // 
+            txtReturningLookup.Font = new Font("Segoe UI", 8.75F);
+            txtReturningLookup.Location = new Point(22, 60);
+            txtReturningLookup.Name = "txtReturningLookup";
+            txtReturningLookup.PlaceholderText = "Returning guest: Email, Contact #, or Guest ID...";
+            txtReturningLookup.Size = new Size(324, 24);
+
+            btnLoadReturningGuest.BackColor = NavyDark;
+            btnLoadReturningGuest.Cursor = Cursors.Hand;
+            btnLoadReturningGuest.FlatAppearance.BorderSize = 0;
+            btnLoadReturningGuest.FlatStyle = FlatStyle.Flat;
+            btnLoadReturningGuest.Font = new Font("Segoe UI", 8.25F, FontStyle.Bold);
+            btnLoadReturningGuest.ForeColor = Color.White;
+            btnLoadReturningGuest.Location = new Point(354, 59);
+            btnLoadReturningGuest.Name = "btnLoadReturningGuest";
+            btnLoadReturningGuest.Size = new Size(136, 26);
+            btnLoadReturningGuest.Text = "Find Returning Guest";
+            btnLoadReturningGuest.UseVisualStyleBackColor = false;
+
+            int y = 94;
+            int gap = 60;
 
             // Row 1: Full Name (Last *, First *, M.I. optional)
             lblFullNameCaption.AutoSize = true;
@@ -531,6 +556,8 @@ namespace UI
         private Panel pnlRight;
         private Label lblGuestHeading;
         private Label lblBookingAs;
+        private TextBox txtReturningLookup;
+        private Button btnLoadReturningGuest;
         private Label lblFullNameCaption;
         private TextBox txtLastName;
         private TextBox txtFirstName;

@@ -27,6 +27,7 @@ namespace UI
             this.pnlRightContent = new Panel();
             this.dgvGuests = new DataGridView();
             this.pnlHeaderBar = new Panel();
+            this.btnDeleteGuest = new Button();
             this.btnClearSearch = new Button();
             this.txtSearch = new TextBox();
             this.lblSearch = new Label();
@@ -94,6 +95,7 @@ namespace UI
             // pnlHeaderBar
             // 
             this.pnlHeaderBar.BackColor = Color.FromArgb(195, 198, 202);
+            this.pnlHeaderBar.Controls.Add(this.btnDeleteGuest);
             this.pnlHeaderBar.Controls.Add(this.btnClearSearch);
             this.pnlHeaderBar.Controls.Add(this.txtSearch);
             this.pnlHeaderBar.Controls.Add(this.lblSearch);
@@ -103,6 +105,23 @@ namespace UI
             this.pnlHeaderBar.Name = "pnlHeaderBar";
             this.pnlHeaderBar.Size = new Size(1120, 46);
             this.pnlHeaderBar.TabIndex = 0;
+            // 
+            // btnDeleteGuest
+            // 
+            this.btnDeleteGuest.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            this.btnDeleteGuest.BackColor = Color.FromArgb(180, 55, 45);
+            this.btnDeleteGuest.Cursor = Cursors.Hand;
+            this.btnDeleteGuest.FlatAppearance.BorderSize = 0;
+            this.btnDeleteGuest.FlatStyle = FlatStyle.Flat;
+            this.btnDeleteGuest.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            this.btnDeleteGuest.ForeColor = Color.White;
+            this.btnDeleteGuest.Location = new Point(961, 10);
+            this.btnDeleteGuest.Name = "btnDeleteGuest";
+            this.btnDeleteGuest.Size = new Size(72, 26);
+            this.btnDeleteGuest.TabIndex = 4;
+            this.btnDeleteGuest.Text = "Delete";
+            this.btnDeleteGuest.UseVisualStyleBackColor = false;
+            this.btnDeleteGuest.Click += new EventHandler(this.btnDeleteGuest_Click);
             // 
             // btnClearSearch
             // 
@@ -126,7 +145,7 @@ namespace UI
             this.txtSearch.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             this.txtSearch.BorderStyle = BorderStyle.FixedSingle;
             this.txtSearch.Font = new Font("Segoe UI", 9.5F);
-            this.txtSearch.Location = new Point(803, 10);
+            this.txtSearch.Location = new Point(725, 10);
             this.txtSearch.Name = "txtSearch";
             this.txtSearch.Size = new Size(230, 24);
             this.txtSearch.TabIndex = 2;
@@ -138,7 +157,7 @@ namespace UI
             this.lblSearch.AutoSize = true;
             this.lblSearch.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             this.lblSearch.ForeColor = Color.FromArgb(20, 26, 40);
-            this.lblSearch.Location = new Point(747, 14);
+            this.lblSearch.Location = new Point(669, 14);
             this.lblSearch.Name = "lblSearch";
             this.lblSearch.Size = new Size(48, 15);
             this.lblSearch.TabIndex = 1;
@@ -181,6 +200,7 @@ namespace UI
         private Label lblDirectoryTitle;
         private Label lblSearch;
         private TextBox txtSearch;
+        private Button btnDeleteGuest;
         private Button btnClearSearch;
         private DataGridView dgvGuests;
     }
